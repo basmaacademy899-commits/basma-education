@@ -123,10 +123,28 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
   });
  }
  window.openBasmaTab=openTab;
+ // Independent upload click/error guard: works even if the main dashboard script fails.
+ window.addEventListener('error',function(event){
+  const n=document.getElementById('notice');
+  if(n){n.textContent='حصل خطأ في تشغيل لوحة المدرس: '+(event.message||'خطأ JavaScript غير معروف')+'. جرّب تحديث الصفحة، وإذا استمر أرسل لنا نص الرسالة.';n.classList.remove('hidden');}
+ });
+ window.addEventListener('unhandledrejection',function(event){
+  const n=document.getElementById('notice');
+  const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||'');
+  if(n){n.textContent='تعذر إكمال العملية: '+reason;n.classList.remove('hidden');}
+ });
  document.addEventListener('click',function(event){
+  const uploadButton=event.target.closest('#saveNote');
+  if(uploadButton){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   if(typeof window.__basmaSaveNote==='function') window.__basmaSaveNote();
+   else {const n=document.getElementById('notice');if(n){n.textContent='زر الرفع لم يكتمل تجهيزه بسبب خطأ في تحميل لوحة المدرس. حدّث الصفحة؛ وإذا تكرر سنظهر سبب الخطأ هنا.';n.classList.remove('hidden');}}
+   return;
+  }
   const button=event.target.closest('[data-tab]');
   if(button){event.preventDefault();openTab(button.getAttribute('data-tab'));}
- });
+ },true);
  document.addEventListener('DOMContentLoaded',function(){openTab('lectures');});
  if(document.readyState!=='loading') openTab('lectures');
 })();
@@ -160,7 +178,7 @@ async function loadAll(){
 }
 $('saveLecture').onclick=async()=>{let uploadedPath=null,uploaded=false;const btn=$('saveLecture');try{const f=$('l_file').files[0];if(!val('l_title')||!val('l_grade')||(!val('l_url')&&!f))throw Error('اكتب العنوان والصف، ثم ضع رابط فيديو أو اختر فيديو من الموبايل.');let videoUrl=val('l_url');if(f){if(!f.type.startsWith('video/'))throw Error('اختاري ملف فيديو صالحًا.');if(f.size>50*1024*1024)throw Error('حجم الفيديو أكبر من 50 ميجابايت. اختاري فيديو أقصر أو قللي حجمه.');btn.disabled=true;btn.textContent='جاري رفع الفيديو...';const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=teacherId+'/'+Date.now()+'-'+safe;const up=await sb.storage.from('basma-videos-private').upload(uploadedPath,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;uploaded=true;videoUrl=uploadedPath;}const {error}=await sb.from('lectures').insert({title:val('l_title'),grade:val('l_grade'),subject:$('l_subject').value,unit:val('l_unit'),minutes:Number($('l_minutes').value)||0,video_url:videoUrl,description:val('l_desc'),is_free:$('l_free').checked,is_published:$('l_pub').checked,position:0});if(error)throw error;msg(f?'تم رفع الفيديو وحفظ المحاضرة.':'تم حفظ المحاضرة.');$('l_title').value='';$('l_url').value='';$('l_file').value='';await loadAll()}catch(e){if(uploaded&&uploadedPath)await sb.storage.from('basma-videos-private').remove([uploadedPath]);msg('لم يتم الحفظ: '+e.message)}finally{btn.disabled=false;btn.textContent='حفظ المحاضرة'}};
 $('saveNote').type='button';
-$('saveNote').onclick=async()=>{
+window.__basmaSaveNote=async()=>{
  const btn=$('saveNote');let path=null,uploaded=false;
  try{
   const file=$('n_file').files[0];
