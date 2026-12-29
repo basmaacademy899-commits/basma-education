@@ -56,6 +56,11 @@ button,.tab,.tabs button{transition:transform .18s ease,box-shadow .18s ease}
 button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 
 </style>
+
+<meta name="theme-color" content="#4a3426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg">
+<link rel="apple-touch-icon" href="icons/basma-icon.svg">
 </head>
 <body>
 <main>
@@ -163,6 +168,11 @@ $('authForm').addEventListener('submit',async e=>{
     showMessage(friendly[err.message]||err.message||'حصل خطأ غير متوقع.');
   } finally { $('submitBtn').disabled=false; }
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
