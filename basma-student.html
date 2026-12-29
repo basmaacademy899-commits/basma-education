@@ -130,9 +130,48 @@ header .sub{color:#f5e8d1!important}
  .topup-form{padding:12px}
 }
 
+
+/* BASMA_BOLD_VIBRANT_STUDENT_UI_V1 */
+:root{
+ --bg:#26160f!important;--paper:#fff8e9!important;--ink:#2f1b10!important;
+ --muted:#654b36!important;--gold:#e0b75f!important;--line:#d8bd8e!important;
+ --brown:#56321d!important;
+}
+body{font-size:16px!important;font-weight:600!important}
+header{background:linear-gradient(125deg,#24130c 0%,#56351f 52%,#825a2d 100%)!important}
+header .brand{color:#ffdc91!important;text-shadow:0 3px 14px #160b05;font-size:clamp(37px,9vw,48px)!important}
+header .sub{font-size:clamp(17px,4.2vw,20px)!important;font-weight:800!important;color:#fff5df!important;line-height:2!important}
+.teacher-name-marker{
+ display:inline-block;padding:3px 12px 5px;margin:2px 0;
+ color:#3a2414!important;font-weight:900!important;
+ background:linear-gradient(transparent 18%,#f2cf7e 18%,#f2cf7e 88%,transparent 88%);
+ border-radius:9px;transform:rotate(-.5deg);
+ text-shadow:none;box-shadow:0 3px 0 rgba(33,18,8,.16);
+}
+.teacher-caption{font-size:15px!important;font-weight:800!important;color:#f5dfb7!important}
+main{font-size:16px!important}
+.welcome h1,.panel h2,.panel h3{font-weight:900!important;font-size:clamp(21px,5vw,25px)!important}
+.welcome .muted,.panel .muted,.panel label,.item .muted,.muted{font-size:15px!important;font-weight:600!important;line-height:1.9!important}
+.stat b{font-size:23px!important;font-weight:900!important}
+.stat span{font-size:14px!important;font-weight:800!important}
+.tabs .tab,.tab{font-size:15px!important;font-weight:800!important}
+.item strong{font-size:17px!important;font-weight:900!important}
+.notice{font-size:15px!important;font-weight:700!important;line-height:1.9!important}
+.field label{font-size:15px!important;font-weight:900!important}
+.field input,.field select,.field textarea{font-size:16px!important;font-weight:600!important}
+button{font-weight:800!important}
+.panel,.welcome{background:linear-gradient(145deg,#fffaf0,#f6e9d1)!important;border-color:#d7b875!important}
+.eyebrow{font-size:13px!important;font-weight:900!important;color:#8b5c20!important}
+.pill{font-weight:800!important}
+@media(max-width:560px){
+ body{font-size:16px!important}
+ .welcome .muted,.panel .muted,.item .muted,.muted{font-size:15px!important}
+ .tabs .tab{font-size:14px!important}
+}
+
 </style></head>
 <body>
-<header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="sub">أهلاً بك في منصة مستر أحمد سمير<br><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
+<header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="sub">أهلاً بك في <span class="teacher-name-marker">منصة مستر أحمد سمير</span><br><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap">
 <section class="welcome"><h1 id="greeting">أهلاً بيك في منصة مستر أحمد سمير</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
 <div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
