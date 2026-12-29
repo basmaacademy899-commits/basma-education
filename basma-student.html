@@ -359,9 +359,34 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline
  #items{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+
+/* BASMA_SIGNATURE_HERO_V2 */
+.student-hero{isolation:isolate;min-height:310px!important;padding:24px 18px 64px!important;border-radius:0 0 42px 42px!important;background:linear-gradient(118deg,#24150e 0%,#49301f 48%,#76532f 100%)!important;position:relative!important;overflow:hidden!important}
+.student-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.20;background-image:linear-gradient(45deg,transparent 47%,#e4c17b 48%,transparent 49%),linear-gradient(-45deg,transparent 47%,#e4c17b 48%,transparent 49%);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.student-hero:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;left:-115px;bottom:-190px;border:1px solid #d9b66c66;border-radius:50%;box-shadow:0 0 0 24px #d9b66c0b,0 0 0 48px #d9b66c09}
+.hero-wrap{max-width:1080px!important}
+.hero-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-topline .brand{display:flex;align-items:center;gap:12px}
+.brand-seal{width:62px;height:62px;display:grid;place-items:center;border-radius:21px;background:linear-gradient(145deg,#f2d99f,#b9873f);border:1px solid #f8e8c3;box-shadow:0 8px 24px #130b06a8,inset 0 1px 0 #fff3d4}
+.brand-seal .fingerprint-logo{width:43px!important;height:43px!important;color:#432817!important;filter:none!important}
+.hero-edition{font-size:11px;font-weight:800;color:#ead4a8;border:1px solid #d8b87566;border-radius:99px;padding:8px 12px;background:#fff1d00d;white-space:nowrap}
+.hero-message{max-width:720px;margin:32px auto 0;text-align:center;position:relative}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#e5c27f;font-size:13px;font-weight:900;letter-spacing:.3px;margin-bottom:13px}
+.hero-kicker span{width:22px;height:1px;background:#d7b36d;display:inline-block}
+.hero-message .sub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 11px;margin:0!important;color:#fff0d5!important;line-height:1.65!important}
+.hero-welcome{flex-basis:100%;font-size:clamp(22px,5vw,30px);font-weight:700;color:#f7ead2;letter-spacing:.1px}
+.hero-teacher-label{font-size:15px;font-weight:700;color:#dfc69c}
+.hero-message .teacher-name-marker{font-size:clamp(29px,7vw,42px)!important;padding:3px 17px 7px!important;margin:3px 0!important;border-radius:13px!important;background:linear-gradient(135deg,#f0d99e,#c99b50)!important;border:1px solid #f8e7bd!important;box-shadow:0 7px 22px #160d07a6,inset 0 1px 0 #fff4d8!important;transform:rotate(-1deg)}
+.hero-message .teacher-caption{flex-basis:100%;font-size:14px!important;font-weight:700!important;color:#e7d2ad!important;margin-top:2px}
+.hero-footnote{margin-top:18px;color:#d8c09a;font-size:13px;font-weight:600;letter-spacing:.1px}
+.student-hero .logout{display:block;margin:20px auto 0!important;padding:9px 18px!important;border:1px solid #d8b87588!important;background:#fff9ed0d!important;color:#f7e7c6!important;font-size:13px!important}
+.student-hero .logout span{margin-right:5px;color:#e5c27f}
+@media(max-width:560px){.student-hero{min-height:300px!important;padding:18px 14px 56px!important}.brand-seal{width:52px;height:52px;border-radius:17px}.brand-seal .fingerprint-logo{width:37px!important;height:37px!important}.hero-edition{font-size:10px;padding:7px 9px}.hero-message{margin-top:30px}.hero-footnote{font-size:12px}}
+@media(max-width:370px){.hero-edition{display:none}.hero-message .teacher-name-marker{font-size:27px!important}}
+
 </style></head>
 <body>
-<header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="sub">أهلاً بك في منصة <span class="teacher-name-marker">مستر أحمد سمير</span><br><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
+<header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">مع الأستاذ</span><span class="teacher-name-marker">مستر أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
 <section class="welcome"><h1 id="greeting">أهلاً بيك في منصة مستر أحمد سمير</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
 <div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
