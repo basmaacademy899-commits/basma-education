@@ -469,6 +469,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline
  .hero-footnote{font-size:13px!important;margin-top:18px!important}
 }
 
+
+/* Upright, balanced Basma fingerprint emblem */
+.brand-seal{transform:none!important;width:74px!important;height:74px!important;flex:0 0 74px!important;border-radius:50%!important;background:radial-gradient(circle at 34% 27%,#fff1c9 0%,#e7c77f 48%,#b9873f 100%)!important;border:2px solid #f6e4b5!important;box-shadow:0 10px 26px rgba(10,6,3,.34),inset 0 2px 3px #fff9e4!important}
+.brand-seal:before{inset:5px!important;border-radius:50%!important;border-color:#79532388!important}
+.brand-seal:after{inset:-6px!important;border-radius:50%!important;border-color:#e2c17d66!important}
+.brand-seal .fingerprint-logo{width:55px!important;height:55px!important;color:#432817!important;filter:drop-shadow(0 1px 1px #fff1c2)!important;transform:none!important}
+.hero-topline .brand>span:last-child{line-height:1.15!important}
+@media(max-width:560px){.brand-seal{width:58px!important;height:58px!important;flex-basis:58px!important}.brand-seal .fingerprint-logo{width:44px!important;height:44px!important}}
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest">
@@ -476,7 +484,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline
 <link rel="apple-touch-icon" href="icons/basma-icon.svg">
 </head>
 <body>
-<header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
+<header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M256 82c-91 0-157 66-157 158 0 63-11 116-34 163"/><path d="M256 122c-69 0-119 49-119 118 0 63-10 111-31 153"/><path d="M256 162c-47 0-81 34-81 81 0 61-10 105-29 145"/><path d="M256 202c-25 0-42 17-42 42 0 54-8 96-24 133"/><path d="M256 82c91 0 157 66 157 158 0 63-11 116-34 163"/><path d="M256 122c69 0 119 49 119 118 0 63-10 111-31 153"/><path d="M256 162c47 0 81 34 81 81 0 61-10 105-29 145"/><path d="M256 242c24 0 42 17 42 42 0 43-6 77-19 108"/><path d="M256 282c11 0 19 9 19 21 0 30-4 55-12 77"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
 <section class="welcome"><h1 id="greeting">أهلاً بيك في منصة مستر أحمد سمير</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
 <div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
