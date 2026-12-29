@@ -94,6 +94,34 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 <section class="panel hidden" id="students"><h2>إدارة الطلاب</h2><div id="studentList" class="muted">جاري التحميل...</div></section>
 </main>
 <script>
+/* تبويبات لوحة المدرس تعمل بصورة مستقلة عن تحميل Supabase */
+(function(){
+ const ids=['lectures','notes','exams','prices','topups','students'];
+ function openTab(id){
+  if(!ids.includes(id)) return;
+  document.querySelectorAll('[data-tab]').forEach(function(b){
+   const active=b.getAttribute('data-tab')===id;
+   b.classList.toggle('active',active);
+   b.setAttribute('aria-selected',active?'true':'false');
+  });
+  ids.forEach(function(key){
+   const panel=document.getElementById(key);
+   if(!panel) return;
+   const active=key===id;
+   panel.classList.toggle('hidden',!active);
+   panel.hidden=!active;
+   panel.style.setProperty('display',active?'block':'none','important');
+  });
+ }
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('[data-tab]');
+  if(button){event.preventDefault();openTab(button.getAttribute('data-tab'));}
+ });
+ document.addEventListener('DOMContentLoaded',function(){openTab('lectures');});
+ if(document.readyState!=='loading') openTab('lectures');
+})();
+</script>
+<script>
 const URL='https://blczfnjszsppvxwsetpx.supabase.co',KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV',sb=window.supabase.createClient(URL,KEY),$=x=>document.getElementById(x);
 let teacherId=null;
 function msg(t){$('notice').textContent=t;$('notice').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
