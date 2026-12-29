@@ -61,8 +61,33 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 }
 #studentList:empty:after{content:"لم تظهر بيانات الطلاب بعد. إذا استمر هذا النص فسنراجع صلاحيات عرض بيانات الطلاب.";color:#60452e}
 
+
+/* BASMA_TEACHER_BOLD_VIBRANT_UI_V1 */
+:root{--bg:#26160f!important;--paper:#fff8e9!important;--ink:#2f1b10!important;--muted:#654b36!important;--gold:#e0b75f!important;--line:#d8bd8e!important;--brown:#56321d!important}
+body{font-size:16px!important;font-weight:600!important;background:radial-gradient(ellipse at 12% 8%,rgba(201,161,90,.16),transparent 28%),linear-gradient(145deg,#2b1a12 0%,#3b2619 48%,#24150f 100%)!important}
+header{background:linear-gradient(125deg,#24130c 0%,#56351f 52%,#825a2d 100%)!important;padding:26px 16px 30px!important}
+.brand.basma-brand{display:flex;align-items:center;gap:12px;font-size:clamp(37px,9vw,48px)!important;font-weight:900!important;color:#ffdc91!important;text-shadow:0 3px 14px #160b05}
+.fingerprint-logo{width:48px;height:48px;flex:0 0 48px;color:#e6c47f;filter:drop-shadow(0 2px 5px #120b08)}
+.teacher-welcome{font-size:clamp(17px,4.2vw,20px)!important;font-weight:800!important;color:#fff5df!important;line-height:2!important;margin-top:8px}
+.teacher-name-marker{display:inline-block;padding:2px 11px 4px;color:#3a2414!important;font-weight:900!important;background:linear-gradient(transparent 18%,#f2cf7e 18%,#f2cf7e 88%,transparent 88%);border-radius:9px;box-shadow:0 3px 0 rgba(33,18,8,.16)}
+.panel{background:linear-gradient(145deg,#fffaf0,#f6e9d1)!important;border:1px solid #d7b875!important;border-radius:20px!important;box-shadow:0 12px 30px rgba(15,8,3,.18)!important;padding:clamp(16px,3vw,23px)!important}
+.panel h2,.panel h3{font-size:clamp(20px,4.8vw,24px)!important;font-weight:900!important;color:#4b2d1c!important}
+label{font-size:15px!important;font-weight:900!important;color:#563720!important}
+input,select,textarea{font-size:16px!important;font-weight:600!important;background:#fffdf8!important;color:#352116!important;border:1px solid #cfb78e!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#a87932!important;box-shadow:0 0 0 3px #c9a15a33}
+.muted{font-size:14px!important;font-weight:700!important;color:#654b36!important;line-height:1.9!important}
+.item{font-size:15px!important;font-weight:600!important;line-height:1.9!important;color:#49301e!important;background:#fffaf1;border:1px solid #dfcba8!important;border-radius:12px;padding:13px!important;margin:9px 0!important}
+.item b{font-size:16px!important;font-weight:900!important;color:#3e2818!important}
+.tabs .tab,.tab{font-size:15px!important;font-weight:800!important;background:#f7eddd!important;color:#54351f!important;border:1px solid #d9c39d!important;border-radius:12px!important}
+.tabs .tab.active,.tab.active,button.primary{background:linear-gradient(120deg,#79502e,#4b2d1c)!important;color:#fff8eb!important;border-color:#bd9657!important;font-weight:900!important}
+button.primary{min-height:46px;box-shadow:0 4px 10px rgba(72,43,23,.15)}
+button.ghost{font-size:15px!important;font-weight:800!important;border:1px solid #e2c47f!important;color:#fff5df!important}
+.notice{font-size:15px!important;font-weight:700!important;line-height:1.9!important;background:#fff1d5!important;color:#56391e!important;border:1px solid #e3c68f!important}
+.tag{font-size:12px!important;font-weight:800!important;background:#ead8b8!important;color:#56381f!important}
+@media(max-width:560px){.tabs .tab{font-size:14px!important;padding:10px 12px!important}.panel{padding:15px!important}}
+
 </style></head><body>
-<header><div class="wrap"><div class="brand">منصة مستر أحمد سمير</div><div>أهلاً بيك يا مستر أحمد في لوحة إدارة المنصة</div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
+<header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="teacher-welcome">أهلاً بيك يا مستر أحمد<br><span class="teacher-name-marker">لوحة إدارة منصة مستر أحمد سمير</span></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div><div class="tabs">
 <button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures">المحاضرات</button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams">الامتحانات</button><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices">أسعار الاشتراكات</button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups">المحافظ والشحن</button><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students">الطلاب</button>
 </div>
