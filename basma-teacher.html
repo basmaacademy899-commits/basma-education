@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بَصمة | لوحة المدرس</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بَصمة | لوحة المدرس</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <style>
 :root{--bg:#f3eadb;--paper:#fffaf1;--ink:#3b281b;--muted:#806b55;--gold:#b8893d;--line:#dfceb2;--brown:#5a3823}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}header{background:linear-gradient(135deg,#5a3823,#8a5b27);color:#fff;padding:22px 16px;border-radius:0 0 24px 24px}.wrap{max-width:950px;margin:auto;padding:0 14px}.brand{font-size:24px;color:#f0cf8a;font-weight:bold}.muted{color:var(--muted);font-size:13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin:14px 0}.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}.tab,button{font:inherit;cursor:pointer}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:10px 14px;color:var(--brown)}.tab.active,button.primary{background:var(--brown);color:#fff}.tab.active{border-color:var(--brown)}label{display:block;font-size:13px;margin:12px 0 6px;color:#65452a}input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffaf1;color:var(--ink)}textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:650px){.grid{grid-template-columns:1fr 1fr}}button.primary{border:0;border-radius:11px;padding:12px 16px;margin-top:14px;width:100%}button.ghost{border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:10px;padding:8px 12px;margin-top:12px}.notice{padding:12px;background:#fff1d4;border:1px solid #ead3a3;border-radius:11px;line-height:1.7;margin:12px 0}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}.tag{font-size:11px;background:#efe2c9;border-radius:20px;padding:4px 8px;margin-inline-start:6px}.hidden{display:none!important}[hidden]{display:none!important}.danger{background:#8d352c!important}.small{width:auto!important;padding:7px 11px!important;margin:8px 0!important}
 
@@ -136,7 +136,42 @@ $('examList').innerHTML=(exams||[]).map(x=>`<div class="item"><b>${esc(x.title)}
 $('q_exam').innerHTML='<option value="">اختر امتحانًا</option>'+(exams||[]).map(x=>`<option value="${x.id}">${esc(x.title)} — ${esc(x.grade)}</option>`).join('');
 }
 $('saveLecture').onclick=async()=>{let uploadedPath=null,uploaded=false;const btn=$('saveLecture');try{const f=$('l_file').files[0];if(!val('l_title')||!val('l_grade')||(!val('l_url')&&!f))throw Error('اكتب العنوان والصف، ثم ضع رابط فيديو أو اختر فيديو من الموبايل.');let videoUrl=val('l_url');if(f){if(!f.type.startsWith('video/'))throw Error('اختاري ملف فيديو صالحًا.');if(f.size>50*1024*1024)throw Error('حجم الفيديو أكبر من 50 ميجابايت. اختاري فيديو أقصر أو قللي حجمه.');btn.disabled=true;btn.textContent='جاري رفع الفيديو...';const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=teacherId+'/'+Date.now()+'-'+safe;const up=await sb.storage.from('basma-videos-private').upload(uploadedPath,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;uploaded=true;videoUrl=uploadedPath;}const {error}=await sb.from('lectures').insert({title:val('l_title'),grade:val('l_grade'),subject:$('l_subject').value,unit:val('l_unit'),minutes:Number($('l_minutes').value)||0,video_url:videoUrl,description:val('l_desc'),is_free:$('l_free').checked,is_published:$('l_pub').checked,position:Math.floor(Date.now()/1000)});if(error)throw error;msg(f?'تم رفع الفيديو وحفظ المحاضرة.':'تم حفظ المحاضرة.');$('l_title').value='';$('l_url').value='';$('l_file').value='';await loadAll()}catch(e){if(uploaded&&uploadedPath)await sb.storage.from('basma-videos-private').remove([uploadedPath]);msg('لم يتم الحفظ: '+e.message)}finally{btn.disabled=false;btn.textContent='حفظ المحاضرة'}};
-$('saveNote').onclick=async()=>{try{const f=$('n_file').files[0];if(!val('n_title')||!val('n_grade')||!f)throw Error('اكتب العنوان والصف واختر ملف PDF.');if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))throw Error('ارفع ملف PDF فقط.');if(f.size>20*1024*1024)throw Error('الحد الحالي للملف 20 ميجابايت.');const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=`${teacherId}/${Date.now()}-${safe}`;const up=await sb.storage.from('basma-notes-private').upload(path,f,{contentType:'application/pdf',upsert:false});if(up.error)throw up.error;const {error}=await sb.from('notes').insert({title:val('n_title'),grade:val('n_grade'),subject:$('n_subject').value,pages:0,size_mb:f.size/1048576,file_path:path,is_free:$('n_free').checked,is_published:$('n_pub').checked,position:Math.floor(Date.now()/1000)});if(error){await sb.storage.from('basma-notes-private').remove([path]);throw error}msg('تم رفع المذكرة وحفظها.');$('n_title').value='';$('n_file').value='';await loadAll()}catch(e){msg('لم يتم رفع المذكرة: '+e.message)}};
+$('saveNote').onclick=async()=>{
+ const btn=$('saveNote');let path=null,uploaded=false;
+ try{
+  const f=$('n_file').files[0];
+  if(!val('n_title')||!val('n_grade')||!f)throw Error('اكتب العنوان والصف واختر ملف PDF.');
+  if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))throw Error('ارفع ملف PDF فقط.');
+  if(f.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
+  if(!window.tus?.Upload)throw Error('تعذر تشغيل خدمة الرفع. حدّث الصفحة وحاول مرة أخرى.');
+  btn.disabled=true;btn.textContent='جاري تجهيز الرفع...';
+  const {data:{session},error:sessionError}=await sb.auth.getSession();
+  if(sessionError||!session?.access_token)throw Error('انتهت جلسة الدخول. سجّل الدخول مرة أخرى.');
+  const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  path=teacherId+'/'+Date.now()+'-'+safe;
+  await new Promise((resolve,reject)=>{
+   const upload=new tus.Upload(f,{
+    endpoint:'https://blczfnjszsppvxwsetpx.storage.supabase.co/storage/v1/upload/resumable',
+    retryDelays:[0,3000,5000,10000,20000],
+    headers:{authorization:'Bearer '+session.access_token,apikey:KEY},
+    uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,
+    chunkSize:6*1024*1024,
+    metadata:{bucketName:'basma-notes-private',objectName:path,contentType:'application/pdf',cacheControl:'3600'},
+    onError:error=>reject(error),
+    onProgress:(sent,total)=>{btn.textContent='جاري رفع المذكرة '+Math.floor(sent/total*100)+'٪';},
+    onSuccess:()=>resolve()
+   });
+   upload.start();
+  });
+  uploaded=true;btn.textContent='جاري حفظ بيانات المذكرة...';
+  const {error}=await sb.from('notes').insert({title:val('n_title'),grade:val('n_grade'),subject:$('n_subject').value,pages:0,size_mb:f.size/1048576,file_path:path,is_free:$('n_free').checked,is_published:$('n_pub').checked,position:Math.floor(Date.now()/1000)});
+  if(error)throw error;
+  msg('تم رفع المذكرة وحفظها بنجاح.');$('n_title').value='';$('n_file').value='';await loadAll();
+ }catch(e){
+  if(uploaded&&path)await sb.storage.from('basma-notes-private').remove([path]);
+  msg('لم يتم رفع المذكرة: '+(e.message||String(e)));
+ }finally{btn.disabled=false;btn.textContent='رفع وحفظ المذكرة';}
+};
 $('saveExam').onclick=async()=>{try{if(!val('e_title')||!val('e_grade'))throw Error('اكتب عنوان الامتحان واختر الصف.');const {error}=await sb.from('exams').insert({title:val('e_title'),grade:val('e_grade'),subject:$('e_subject').value,minutes:Number($('e_minutes').value)||30,description:val('e_desc'),is_free:$('e_free').checked,is_published:$('e_pub').checked,question_count:0,position:Math.floor(Date.now()/1000)});if(error)throw error;msg('تم إنشاء الامتحان. أضف الأسئلة في خطوة إعداد الامتحان التالية قبل الاعتماد عليه.');$('e_title').value='';await loadAll()}catch(e){msg('لم يتم إنشاء الامتحان: '+e.message)}};
 $('q_exam').onchange=loadQuestions;
 async function loadQuestions(){const id=$('q_exam').value;if(!id){$('questionList').textContent='اختر امتحانًا لعرض أسئلته.';return}const {data,error}=await sb.from('exam_questions').select('id,position,text,options').eq('exam_id',id).order('position');if(error){$('questionList').textContent='تعذر تحميل الأسئلة: '+error.message;return}$('questionList').innerHTML=(data||[]).map((q,i)=>`<div class="item"><b>${i+1}. ${esc(q.text)}</b><div class="muted">${(q.options||[]).map((o,j)=>`${j+1}) ${esc(o)}`).join(' · ')}</div></div>`).join('')||'لم تضف أسئلة لهذا الامتحان بعد.'}
