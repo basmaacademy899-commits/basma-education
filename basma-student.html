@@ -340,18 +340,19 @@ window.beginExam=async function(id){
   const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');
   const started=await sb.rpc('start_exam',{_exam_id:id}); if(started.error)throw started.error;
   if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
-  const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options').eq('exam_id',id).order('position');
+  const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options,question_type,points').eq('exam_id',id).order('position');
   if(error)throw error;if(!qs?.length)throw Error('الامتحان لم تتم إضافة أسئلته بعد.');
   activeExam=exam;examQuestions=qs;examAnswers={};
   const seconds=Number(started.data?.remaining_seconds||0);
   deadline=seconds>0?Date.now()+seconds*1000:null;
   $('runnerTitle').textContent=exam.title;$('examResult').classList.add('hidden');
-  $('questionArea').innerHTML=qs.map((q,i)=>`<div class="item"><strong>${i+1}. ${esc(q.text)}</strong>${(q.options||[]).map((o,j)=>`<label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="radio" name="q_${q.id}" value="${j}" onchange="chooseAnswer('${q.id}',${j})">${esc(o)}</label>`).join('')}</div>`).join('');
+  $('questionArea').innerHTML=qs.map((q,i)=>`<div class="item"><strong>${i+1}. ${esc(q.text)}</strong><div class="muted">الدرجة: ${q.points||1} · ${q.question_type==='essay'?'سؤال مقالي':'اختيار من متعدد'}</div>${q.question_type==='essay'?'<textarea rows="5" placeholder="اكتب إجابتك هنا..." oninput="writeEssayAnswer(\''+q.id+'\',this.value)"></textarea>':(q.options||[]).map((o,j)=>`<label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="radio" name="q_${q.id}" value="${j}" onchange="chooseAnswer('${q.id}',${j})">${esc(o)}</label>`).join('')}</div>`).join('');
   $('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
   if(timerHandle)clearInterval(timerHandle);updateTimer();timerHandle=setInterval(updateTimer,1000);
  }catch(e){showNotice('تعذر بدء الامتحان: '+e.message)}
 };
 window.chooseAnswer=(qid,index)=>{examAnswers[qid]=index};
+window.writeEssayAnswer=(qid,value)=>{examAnswers[qid]=value};
 function updateTimer(){if(!deadline){$('timerText').textContent='لا يوجد حد زمني لهذا الامتحان.';return}
  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timerText').textContent=`الوقت المتبقي: ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
  if(left===0){clearInterval(timerHandle);submitCurrentExam(true)}
@@ -364,6 +365,7 @@ async function submitCurrentExam(auto=false){
   if(result.error)throw result.error;
   const d=result.data||{};
   if(d.status==='time_expired')$('examResult').textContent='انتهى الوقت. تم تسجيل محاولة متأخرة للمراجعة من المدرس ولم تُحتسب درجة تلقائية.';
+  else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
   else $('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;
   $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');
   if(timerHandle)clearInterval(timerHandle);
