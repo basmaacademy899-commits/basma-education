@@ -216,4 +216,21 @@ async function loadStudents(){
 window.setStudentStatus=async(id,status)=>{const {error}=await sb.from('profiles').update({status}).eq('id',id);if(error){msg('تعذر تحديث حالة الطالب: '+error.message);return}msg('تم تحديث حالة الطالب.');await loadStudents()};
 
 $('logout').onclick=async()=>{await sb.auth.signOut();location.href='basma-auth.html'};init().catch(e=>msg(e.message));
+</script>
+<script>
+document.addEventListener('click',function(event){
+ const button=event.target.closest('#saveNote');
+ if(!button)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ if(button.disabled)return;
+ const handler=button.onclick;
+ if(typeof handler!=='function'){
+  const n=document.getElementById('notice');
+  if(n){n.textContent='زر الرفع لم يكتمل تجهيزه. حدّث الصفحة ثم حاول مرة أخرى.';n.classList.remove('hidden');}
+  return;
+ }
+ button.disabled=true;button.textContent='تم الضغط — جاري بدء الرفع...';
+ try{const result=handler.call(button,event);if(result&&typeof result.catch==='function')result.catch(error=>{const n=document.getElementById('notice');if(n){n.textContent='تعذر بدء الرفع: '+(error.message||error);n.classList.remove('hidden');}});}
+ catch(error){const n=document.getElementById('notice');if(n){n.textContent='تعذر بدء الرفع: '+(error.message||error);n.classList.remove('hidden');}}
+},true);
 </script></body></html>
