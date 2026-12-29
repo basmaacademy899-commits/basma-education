@@ -325,7 +325,7 @@ async function init(){
  const [l,n,e,s]=await Promise.all([
   sb.from('lectures').select('id,title,subject,unit,minutes,video_url,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
   sb.from('notes').select('id,title,subject,pages,is_free,grade,file_path').eq('grade',profile.grade).eq('is_published',true).order('position'),
-  sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
+  sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at').eq('grade',profile.grade).eq('is_published',true).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
  data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const attempts=await sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false});data.attempts=attempts.data||[];
@@ -337,7 +337,7 @@ async function init(){
 let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null;
 window.beginExam=async function(id){
  try{
-  const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');
+  const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');if(exam.expires_at&&new Date(exam.expires_at)<=new Date())throw Error('انتهت مدة إتاحة هذا الامتحان ولم يعد متاحًا.');
   const started=await sb.rpc('start_exam',{_exam_id:id}); if(started.error)throw started.error;
   if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
   const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options,question_type,points').eq('exam_id',id).order('position');
