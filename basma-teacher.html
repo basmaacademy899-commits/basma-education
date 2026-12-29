@@ -51,6 +51,15 @@ header,.brand{
 }
 button,.tab,.tabs button{transition:transform .18s ease,box-shadow .18s ease}
 button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
+/* Improve visibility of dynamic dashboard data on the light panels */
+#lectureList,#noteList,#examList,#questionList,#priceList,#topupList,#studentList{
+ color:#49301e!important;font-size:14px!important;line-height:1.9!important;
+}
+#lectureList .muted,#noteList .muted,#examList .muted,#studentList .muted{color:#60452e!important}
+#studentList .item,#noteList .item,#lectureList .item,#topupList .item,#priceList .item{
+ color:#49301e!important;background:#fffaf1;border:1px solid #dfcba8;border-radius:10px;padding:12px;margin:8px 0;
+}
+#studentList:empty:after{content:"لم تظهر بيانات الطلاب بعد. إذا استمر هذا النص فسنراجع صلاحيات عرض بيانات الطلاب.";color:#60452e}
 
 </style></head><body>
 <header><div class="wrap"><div class="brand">منصة مستر أحمد سمير</div><div>أهلاً بيك يا مستر أحمد في لوحة إدارة المنصة</div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
@@ -200,6 +209,7 @@ async function loadTopups(){
 }
 window.reviewTopup=async(id,decision)=>{if(!confirm(decision==='approved'?'هل تحققت من وصول المبلغ فعلًا وتريد إضافة الرصيد؟':'هل تريد رفض طلب الشحن؟'))return;const {error}=await sb.rpc('review_wallet_topup',{p_request_id:id,p_decision:decision,p_admin_note:null});if(error){msg('تعذر تحديث الطلب: '+error.message);return}msg(decision==='approved'?'تم اعتماد الطلب وإضافة الرصيد.':'تم رفض الطلب.');await loadTopups()};
 async function loadStudents(){
+ $('studentList').textContent='جاري تحميل بيانات الطلاب...';
  const {data,error}=await sb.from('profiles').select('id,full_name,phone,grade,status,created_at').order('created_at',{ascending:false});
  if(error){$('studentList').textContent='تعذر تحميل الطلاب: '+error.message;return}
  $('studentList').innerHTML=(data||[]).map(p=>`<div class="item"><b>${esc(p.full_name)}</b><div>${esc(p.phone)} · ${esc(p.grade)} · الحالة: ${esc(p.status)}</div>${p.status!=='active'?`<button class="primary small" onclick="setStudentStatus('${p.id}','active')">تفعيل الحساب</button>`:''}${p.status!=='suspended'?` <button class="primary small danger" onclick="setStudentStatus('${p.id}','suspended')">إيقاف الحساب</button>`:''}</div>`).join('')||'لا يوجد طلاب مسجلون.'}
