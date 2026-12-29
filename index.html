@@ -138,16 +138,25 @@ input,select{background:#fffdf8!important;border-color:#cfb68b!important}
 .foot{color:#f1dfc1!important}
 @media(max-width:420px){body{padding:20px 13px!important}.mark{width:106px!important;height:106px!important}.fingerprint-mark{width:72px!important;height:72px!important}.brand{padding:26px 16px 23px!important}body:after{inset:16px}}
 
+
+/* BASMA ENTRY BRAND HIERARCHY — ICON, NAME, WELCOME */
+.brand{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:0!important}
+.brand .mark{display:grid!important;place-items:center!important;margin:0 auto 15px!important;border-radius:50%!important;transform:none!important;rotate:none!important}
+.brand .fingerprint-mark{display:block!important;transform:none!important;rotate:none!important}
+.brand h1{margin:0!important;font-size:clamp(42px,10vw,54px)!important;font-weight:1000!important;letter-spacing:0!important;line-height:1.2!important;color:#f4d797!important}
+.brand p{margin:13px 0 0!important;font-size:clamp(16px,4vw,19px)!important;font-weight:800!important;line-height:1.8!important;color:#fff0d7!important}
+@media(max-width:420px){.brand .mark{width:106px!important;height:106px!important}.brand .fingerprint-mark{width:73px!important;height:73px!important}}
+
 </style>
 
 <meta name="theme-color" content="#4a3426">
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg?v=4">
-<link rel="apple-touch-icon" href="icons/basma-icon.svg?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg?v=5">
+<link rel="apple-touch-icon" href="icons/basma-icon.svg?v=5">
 </head>
 <body>
 <main>
-  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg class="fingerprint-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></div><h1>منصة مستر أحمد سمير</h1><p>أهلاً بيك في منصة مستر أحمد سمير<br>مستر أحمد سمير · تاريخ وجغرافيا</p></header>
+  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg class="fingerprint-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></div><h1>بَصمة</h1><p>أهلاً بك في منصة مستر أحمد سمير</p></header>
   <section class="card">
     <div class="tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
     <form id="authForm">
