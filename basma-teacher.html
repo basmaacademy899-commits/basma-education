@@ -159,35 +159,22 @@ async function loadAll(){
  }catch(e){$('examList').textContent='تعذر تحميل الامتحانات: '+(e.message||String(e));}
 }
 $('saveLecture').onclick=async()=>{let uploadedPath=null,uploaded=false;const btn=$('saveLecture');try{const f=$('l_file').files[0];if(!val('l_title')||!val('l_grade')||(!val('l_url')&&!f))throw Error('اكتب العنوان والصف، ثم ضع رابط فيديو أو اختر فيديو من الموبايل.');let videoUrl=val('l_url');if(f){if(!f.type.startsWith('video/'))throw Error('اختاري ملف فيديو صالحًا.');if(f.size>50*1024*1024)throw Error('حجم الفيديو أكبر من 50 ميجابايت. اختاري فيديو أقصر أو قللي حجمه.');btn.disabled=true;btn.textContent='جاري رفع الفيديو...';const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');uploadedPath=teacherId+'/'+Date.now()+'-'+safe;const up=await sb.storage.from('basma-videos-private').upload(uploadedPath,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;uploaded=true;videoUrl=uploadedPath;}const {error}=await sb.from('lectures').insert({title:val('l_title'),grade:val('l_grade'),subject:$('l_subject').value,unit:val('l_unit'),minutes:Number($('l_minutes').value)||0,video_url:videoUrl,description:val('l_desc'),is_free:$('l_free').checked,is_published:$('l_pub').checked,position:0});if(error)throw error;msg(f?'تم رفع الفيديو وحفظ المحاضرة.':'تم حفظ المحاضرة.');$('l_title').value='';$('l_url').value='';$('l_file').value='';await loadAll()}catch(e){if(uploaded&&uploadedPath)await sb.storage.from('basma-videos-private').remove([uploadedPath]);msg('لم يتم الحفظ: '+e.message)}finally{btn.disabled=false;btn.textContent='حفظ المحاضرة'}};
+$('saveNote').type='button';
 $('saveNote').onclick=async()=>{
  const btn=$('saveNote');let path=null,uploaded=false;
  try{
-  const f=$('n_file').files[0];
-  if(!val('n_title')||!val('n_grade')||!f)throw Error('اكتب العنوان والصف واختر ملف PDF.');
-  if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))throw Error('ارفع ملف PDF فقط.');
-  if(f.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
-  if(!window.tus?.Upload)throw Error('تعذر تشغيل خدمة الرفع. حدّث الصفحة وحاول مرة أخرى.');
-  btn.disabled=true;btn.textContent='جاري تجهيز الرفع...';
-  const {data:{session},error:sessionError}=await sb.auth.getSession();
-  if(sessionError||!session?.access_token)throw Error('انتهت جلسة الدخول. سجّل الدخول مرة أخرى.');
-  const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-  path=teacherId+'/'+Date.now()+'-'+safe;
-  await new Promise((resolve,reject)=>{
-   const upload=new tus.Upload(f,{
-    endpoint:'https://blczfnjszsppvxwsetpx.storage.supabase.co/storage/v1/upload/resumable',
-    retryDelays:[0,3000,5000,10000,20000],
-    headers:{authorization:'Bearer '+session.access_token,apikey:KEY},
-    uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,
-    chunkSize:6*1024*1024,
-    metadata:{bucketName:'basma-notes-private',objectName:path,contentType:'application/pdf',cacheControl:'3600'},
-    onError:error=>reject(error),
-    onProgress:(sent,total)=>{btn.textContent='جاري رفع المذكرة '+Math.floor(sent/total*100)+'٪';},
-    onSuccess:()=>resolve()
-   });
-   upload.start();
-  });
+  const file=$('n_file').files[0];
+  const title=val('n_title'),grade=val('n_grade');
+  if(!title||!grade||!file)throw Error('اكتب عنوان المذكرة واختر الصف وملف PDF.');
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('اختاري ملف PDF فقط.');
+  if(file.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
+  btn.disabled=true;btn.textContent='جاري رفع الملف...';
+  if(!teacherId)throw Error('جلسة المدرس غير جاهزة. سجّلي الخروج ثم الدخول مرة أخرى.');
+  path=teacherId+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const up=await sb.storage.from('basma-notes-private').upload(path,file,{contentType:'application/pdf',cacheControl:'3600',upsert:false});
+  if(up.error)throw up.error;
   uploaded=true;btn.textContent='جاري حفظ بيانات المذكرة...';
-  const {error}=await sb.from('notes').insert({title:val('n_title'),grade:val('n_grade'),subject:$('n_subject').value,pages:0,size_mb:f.size/1048576,file_path:path,is_free:$('n_free').checked,is_published:$('n_pub').checked,position:0});
+  const {error}=await sb.from('notes').insert({title,grade,subject:$('n_subject').value,pages:0,size_mb:file.size/1048576,file_path:path,is_free:$('n_free').checked,is_published:$('n_pub').checked,position:0});
   if(error)throw error;
   msg('تم رفع المذكرة وحفظها بنجاح.');$('n_title').value='';$('n_file').value='';await loadAll();
  }catch(e){
