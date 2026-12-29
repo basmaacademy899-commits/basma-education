@@ -384,9 +384,92 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline
 @media(max-width:560px){.student-hero{min-height:300px!important;padding:18px 14px 56px!important}.brand-seal{width:52px;height:52px;border-radius:17px}.brand-seal .fingerprint-logo{width:37px!important;height:37px!important}.hero-edition{font-size:10px;padding:7px 9px}.hero-message{margin-top:30px}.hero-footnote{font-size:12px}}
 @media(max-width:370px){.hero-edition{display:none}.hero-message .teacher-name-marker{font-size:27px!important}}
 
+
+/* BASMA_SIGNATURE_HERO_V3 — refined teacher identity */
+.student-hero{
+ min-height:360px!important;
+ padding:24px 18px 66px!important;
+ background:
+ radial-gradient(ellipse at 50% 110%,rgba(221,183,111,.20),transparent 43%),
+ linear-gradient(132deg,#21130d 0%,#3c2618 46%,#76532f 100%)!important;
+}
+.student-hero:before{
+ opacity:.13!important;
+ background-image:repeating-linear-gradient(135deg,transparent 0 18px,rgba(231,198,132,.5) 19px,transparent 20px 38px)!important;
+ background-size:auto!important;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%)!important;
+}
+.hero-topline{padding-bottom:15px;border-bottom:1px solid rgba(224,190,125,.22)}
+.brand-seal{
+ width:68px!important;height:68px!important;border-radius:23px!important;
+ transform:rotate(-5deg);
+ background:linear-gradient(145deg,#f6e6bc 0%,#d7ad60 58%,#a87936 100%)!important;
+ box-shadow:0 12px 30px rgba(12,7,3,.38),inset 0 2px 2px rgba(255,255,255,.55)!important;
+}
+.hero-topline .brand>span:last-child{
+ font-size:clamp(42px,10vw,55px)!important;font-weight:1000!important;
+ color:#f2d28f!important;letter-spacing:-1.5px;
+ text-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+.hero-edition{
+ border-color:#d8b87566!important;background:rgba(255,244,218,.07)!important;
+ color:#f1dfbd!important;letter-spacing:.15px;
+}
+.hero-message{margin-top:37px!important;max-width:760px!important}
+.hero-kicker{
+ padding:7px 15px;border:1px solid rgba(224,190,125,.28);
+ border-radius:999px;background:rgba(255,246,225,.055);
+ color:#edcd8c!important;letter-spacing:.4px;
+}
+.hero-welcome{
+ font-size:clamp(25px,5.8vw,36px)!important;font-weight:900!important;
+ color:#fff3dc!important;line-height:1.55!important;
+ text-shadow:0 3px 18px rgba(0,0,0,.22);
+}
+.hero-teacher-label{
+ flex-basis:100%;margin-top:16px;
+ color:#d9c09a!important;font-size:14px!important;font-weight:700!important;
+}
+.hero-message .teacher-name-marker{
+ position:relative;display:inline-block;
+ padding:7px 25px 11px!important;margin:5px auto 2px!important;
+ border-radius:16px 16px 5px 16px!important;
+ color:#382313!important;
+ background:linear-gradient(120deg,#f4dfaa 0%,#d7ae64 52%,#c18d3e 100%)!important;
+ border:1px solid #f8e8bf!important;
+ box-shadow:0 13px 28px rgba(9,5,2,.3),inset 0 2px 1px rgba(255,255,255,.55)!important;
+ font-size:clamp(35px,8vw,49px)!important;font-weight:1000!important;
+ line-height:1.35!important;letter-spacing:-.8px;
+ transform:none!important;
+}
+.hero-message .teacher-name-marker:after{
+ content:"";position:absolute;inset:5px;border:1px solid rgba(86,55,25,.22);
+ border-radius:11px 11px 3px 11px;pointer-events:none;
+}
+.hero-message .teacher-caption{
+ margin-top:10px!important;font-size:15px!important;
+ color:#f0dcb7!important;font-weight:800!important;
+}
+.hero-footnote{
+ margin:22px auto 0!important;max-width:520px;
+ color:#d9c39f!important;font-size:14px!important;
+ line-height:1.9!important;font-weight:600!important;
+}
+.student-hero .logout{
+ margin-top:23px!important;border-radius:12px!important;
+ background:rgba(255,246,225,.06)!important;
+}
+@media(max-width:560px){
+ .student-hero{min-height:345px!important;padding:18px 14px 58px!important}
+ .hero-topline{padding-bottom:12px}
+ .hero-message{margin-top:32px!important}
+ .hero-message .teacher-name-marker{font-size:clamp(33px,9vw,42px)!important;padding:6px 20px 9px!important}
+ .hero-footnote{font-size:13px!important;margin-top:18px!important}
+}
+
 </style></head>
 <body>
-<header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">مع الأستاذ</span><span class="teacher-name-marker">مستر أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
+<header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">رحلتك التعليمية مع</span><span class="teacher-name-marker">أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
 <section class="welcome"><h1 id="greeting">أهلاً بيك في منصة مستر أحمد سمير</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
 <div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
