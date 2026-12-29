@@ -69,6 +69,60 @@ header,.brand{
 button,.tab,.tabs button{transition:transform .18s ease,box-shadow .18s ease}
 button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 
+
+/* STUDENT_DASHBOARD_POLISH_V3 */
+:root{--bg:#281910;--paper:#fffaf1;--ink:#352116;--muted:#725b45;--gold:#b8893d;--line:#e5d4b5;--brown:#4b2d1c}
+body{color:#f7eddd!important}
+main.wrap{max-width:980px;padding:0 18px 42px}
+header{padding:28px 18px 38px!important}
+header .sub{color:#f5e8d1!important}
+.welcome,.panel{background:#fffaf1!important;color:#352116!important;border:1px solid #d9c39d!important;border-radius:20px!important;padding:clamp(16px,3vw,24px)!important;box-shadow:0 12px 30px rgba(15,8,3,.18)!important}
+.welcome{margin-bottom:16px}
+.welcome h1,.panel h2,.panel h3{color:#4b2d1c!important}
+.welcome .muted,.panel .muted,.panel label,.item .muted{color:#725b45!important}
+.stats{gap:12px}
+.stat{background:#f0e3cc!important;border:1px solid #e0cba5;color:#432a19!important;border-radius:15px;padding:15px}
+.stat b{color:#4b2d1c;font-size:21px}
+.tabs{display:flex;flex-wrap:nowrap;gap:9px;margin:18px 0 14px;padding:3px 1px 8px}
+.tabs .tab{flex:0 0 auto;background:#f7eddd!important;color:#54351f!important;border:1px solid #d9c39d!important;border-radius:12px!important;padding:11px 16px!important}
+.tabs .tab.active{background:#563720!important;color:#fff8eb!important;border-color:#bd9657!important}
+.panel .notice{background:#fff1d5!important;color:#56391e!important;border:1px solid #e3c68f!important;line-height:1.9}
+.wallet-panel{overflow:hidden}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-heading h2{margin:3px 0 0!important}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.2px;color:#a27635!important}
+.section-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f0e2c7;color:#563720;font-weight:900;border:1px solid #ddc69b}
+.wallet-notice{margin-bottom:16px}
+.topup-form{background:#f8f0e2;border:1px solid #ead9b9;border-radius:16px;padding:15px;margin:14px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0;margin-bottom:12px}
+.field label{display:block!important;color:#563720!important;font-size:14px;font-weight:800;margin:0 0 7px}
+.field input,.field select{display:block;width:100%;min-height:46px;padding:11px 12px;border:1px solid #cfb78e!important;border-radius:11px;background:#fffdf8!important;color:#352116!important;font:inherit;outline:none}
+.field input:focus,.field select:focus{border-color:#a87932!important;box-shadow:0 0 0 3px #c9a15a33}
+.field input::placeholder{color:#927e68!important}
+.primary-action{width:100%;min-height:48px;padding:12px 16px;border:1px solid #b78c4a;border-radius:12px;background:linear-gradient(120deg,#79502e,#4b2d1c);color:#fff8eb;font-weight:800}
+.topup-history{color:#563720!important;font-size:14px;line-height:1.8;margin-top:10px;overflow-wrap:anywhere}
+.topup-history .item{color:#563720!important;border-color:#e2d0ad!important}
+.courses-block{margin-top:20px}
+.courses-list{display:grid;gap:10px}
+.courses-list .item{padding:14px;background:#fbf4e8;border:1px solid #e7d6b6;border-radius:13px;color:#352116;line-height:1.8}
+.courses-list .item b{color:#4b2d1c}
+.courses-list .tab{margin:8px 0 0;background:#563720!important;color:#fff8eb!important;border:1px solid #bd9657!important;border-radius:10px;padding:8px 12px}
+.item{line-height:1.8;overflow-wrap:anywhere}
+.item strong{color:#432a19}
+.pill{background:#eee0c3!important;color:#56391e!important;border:1px solid #e1cda6}
+.panel button.tab.active{background:#563720!important;color:#fff8eb!important}
+.empty{color:#725b45!important}
+.notice.hidden{display:none!important}
+@media(max-width:560px){
+ main.wrap{padding-inline:12px}
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat:last-child{grid-column:1/-1}
+ .tabs .tab{padding:10px 13px!important;font-size:14px}
+ .topup-form{padding:12px}
+}
+
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand">منصة مستر أحمد سمير</div><div class="sub">أهلاً بيك في منصة مستر أحمد سمير<br>مستر أحمد سمير · تاريخ وجغرافيا</div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
@@ -76,13 +130,18 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 <section class="welcome"><h1 id="greeting">أهلاً بيك في منصة مستر أحمد سمير</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
 <div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
 <div id="statusNotice" class="notice hidden"></div>
-<section class="panel"><h2>محفظتي والاشتراكات</h2>
-<div class="notice">اشحن رصيدك بعد التحويل الفعلي، وسيُراجع المدرس وصول المبلغ قبل إضافته للمحفظة.</div>
-<div class="grid"><div><label>مبلغ الشحن بالجنيه</label><input id="topupAmount" type="number" min="1" step="0.01" placeholder="حدد المبلغ بنفسك"></div>
-<div><label>طريقة التحويل</label><select id="topupMethod"><option value="Vodafone Cash">فودافون كاش</option><option value="InstaPay">إنستاباي</option></select></div></div>
-<label>رقم مرجع التحويل (بعد التحويل)</label><input id="transferRef" placeholder="اكتب رقم العملية من تطبيق التحويل">
-<button class="tab active" id="createTopup">إنشاء طلب شحن</button><div id="topupStatus" class="muted"></div>
-<h3>الاشتراكات المتاحة</h3><div id="availableCourses" class="muted">جاري التحميل...</div>
+<section class="panel wallet-panel"><div class="section-heading"><div><span class="eyebrow">الرصيد والدفع</span><h2>محفظتي والاشتراكات</h2></div><span class="section-icon">ج.م</span></div>
+<div class="notice wallet-notice">حوّل المبلغ أولًا، ثم سجّل بيانات العملية هنا. سيُراجع المدرس التحويل ويضيف الرصيد بعد التأكد من وصوله.</div>
+<div class="topup-form">
+ <div class="grid">
+  <div class="field"><label for="topupAmount">مبلغ الشحن بالجنيه</label><input id="topupAmount" type="number" min="1" step="0.01" placeholder="مثال: 200"></div>
+  <div class="field"><label for="topupMethod">طريقة التحويل</label><select id="topupMethod"><option value="Vodafone Cash">فودافون كاش</option><option value="InstaPay">إنستاباي</option></select></div>
+ </div>
+ <div class="field"><label for="transferRef">رقم مرجع التحويل</label><input id="transferRef" placeholder="اكتب رقم العملية بعد التحويل"></div>
+ <button class="primary-action" id="createTopup">تسجيل طلب الشحن</button>
+ <div id="topupStatus" class="topup-history"></div>
+</div>
+<div class="courses-block"><div class="section-heading"><div><span class="eyebrow">اختار المادة المناسبة</span><h2>الاشتراكات المتاحة</h2></div></div><div id="availableCourses" class="courses-list">جاري تحميل الاشتراكات...</div></div>
 </section>
 <div class="tabs">
 <button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
