@@ -145,6 +145,15 @@ input,select{background:#fffdf8!important;border-color:#cfb68b!important}
 .brand .fingerprint-mark{display:block!important;transform:none!important;rotate:none!important}
 .brand h1{margin:0!important;font-size:clamp(42px,10vw,54px)!important;font-weight:1000!important;letter-spacing:0!important;line-height:1.2!important;color:#f4d797!important}
 .brand p{margin:13px 0 0!important;font-size:clamp(16px,4vw,19px)!important;font-weight:800!important;line-height:1.8!important;color:#fff0d7!important}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900;1000&display=swap');
+body{font-family:'Cairo',Tahoma,Arial,sans-serif!important}
+.brand h1{font-family:'Amiri','Cairo',serif!important;font-size:clamp(48px,11vw,60px)!important;letter-spacing:.2px!important}
+.brand .tagline{font-family:'Amiri','Cairo',serif!important;font-size:clamp(19px,4.8vw,23px)!important;font-weight:700!important;line-height:1.8!important;color:#f7e6c2!important;margin-top:10px!important}
+.brand .welcome{font-size:13px!important;font-weight:600!important;color:#d9c4a2!important;margin-top:3px!important}
+.entry-intro{text-align:center;margin:0 0 18px;padding:0 4px}
+.entry-intro h2{margin:0;color:#624326;font-size:20px;font-weight:900;line-height:1.6}
+.entry-intro p{margin:4px 0 0;color:#806b55;font-size:13px;font-weight:600;line-height:1.8}
+@media(max-width:420px){.brand h1{font-size:51px!important}.brand .tagline{font-size:20px!important}.entry-intro h2{font-size:18px}}
 @media(max-width:420px){.brand .mark{width:106px!important;height:106px!important}.brand .fingerprint-mark{width:73px!important;height:73px!important}}
 
 </style>
@@ -156,8 +165,9 @@ input,select{background:#fffdf8!important;border-color:#cfb68b!important}
 </head>
 <body>
 <main>
-  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg class="fingerprint-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></div><h1>بَصمة</h1><p>أهلاً بك في منصة مستر أحمد سمير</p></header>
+  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg class="fingerprint-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></div><h1>بَصمة</h1><p class="tagline">لكل معرفة أثر، ولكل خطوة حكاية من التميّز.</p><p class="welcome">أهلاً بك في منصة مستر أحمد سمير</p></header>
   <section class="card">
+    <div class="entry-intro"><h2>هنا تبدأ حكايتك مع المعرفة</h2><p>مذكراتك وامتحاناتك ومتابعة تقدّمك… كلها في مكان واحد.</p></div>
     <div class="tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
     <form id="authForm">
       <div id="nameWrap" class="hidden"><label for="fullName">اسم الطالب بالكامل</label><input id="fullName" maxlength="120" autocomplete="name" placeholder="اكتب اسمك بالكامل"></div>
