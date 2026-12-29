@@ -9,14 +9,20 @@
   "scope": "/basma-education/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#4a3426",
-  "theme_color": "#4a3426",
+  "background_color": "#2b1b12",
+  "theme_color": "#49301f",
   "icons": [
     {
-      "src": "icons/basma-icon.svg?v=5",
+      "src": "icons/basma-icon.svg?v=6",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/basma-icon.svg?v=6",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
