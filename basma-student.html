@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بَصمة | حساب الطالب</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f4efe6;--paper:#fffaf1;--ink:#30251b;--muted:#806f5d;--gold:#b58a42;--line:#e8dcc8;--brown:#4a3020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#392719,#65452a);color:#fff;padding:24px 18px 34px;border-radius:0 0 26px 26px}
+.wrap{max-width:900px;margin:auto;padding:0 16px} .brand{font-size:25px;font-weight:800;color:#f0cf8a}.sub{color:#e8d7bd;margin-top:7px}
+main{margin-top:-18px;padding-bottom:36px}.welcome,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #3927190b}
+h1{font-size:21px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.stat{background:#f4ead9;border-radius:14px;padding:13px}.stat b{display:block;font-size:19px;margin-bottom:5px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab{border:1px solid var(--line);background:var(--paper);color:var(--brown);padding:10px 15px;border-radius:999px;white-space:nowrap;font-weight:700}.tab.active{background:var(--brown);color:#fff}
+.item{padding:13px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item strong{display:block;margin-bottom:6px}.pill{display:inline-block;background:#efe2c9;color:#674a27;padding:4px 9px;border-radius:20px;font-size:12px;margin-left:5px}
+button{font:inherit;cursor:pointer}.logout{background:transparent;color:#fff;border:1px solid #ffffff77;border-radius:10px;padding:9px 13px;margin-top:16px}
+.notice{background:#fff2d7;border:1px solid #e9d2a2;padding:13px;border-radius:12px;color:#674a27;line-height:1.7}
+.empty{color:var(--muted);padding:14px 0}.hidden{display:none!important}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">بَصمة</div><div class="sub">تاريخ • جغرافيا | منصة مستر أحمد سمير</div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
+<main class="wrap">
+<section class="welcome"><h1 id="greeting">أهلاً بيك في بَصمة</h1><div class="muted" id="studentMeta">بنحمّل بيانات حسابك...</div>
+<div class="stats"><div class="stat"><b id="wallet">—</b><span class="muted">رصيد المحفظة</span></div><div class="stat"><b id="subsCount">—</b><span class="muted">اشتراكات نشطة</span></div><div class="stat"><b id="contentCount">—</b><span class="muted">محتوى متاح</span></div></div></section>
+<div id="statusNotice" class="notice hidden"></div>
+<section class="panel"><h2>محفظتي والاشتراكات</h2>
+<div class="notice">اشحن رصيدك بعد التحويل الفعلي، وسيُراجع المدرس وصول المبلغ قبل إضافته للمحفظة.</div>
+<div class="grid"><div><label>مبلغ الشحن بالجنيه</label><input id="topupAmount" type="number" min="1" step="0.01" placeholder="حدد المبلغ بنفسك"></div>
+<div><label>طريقة التحويل</label><select id="topupMethod"><option value="Vodafone Cash">فودافون كاش</option><option value="InstaPay">إنستاباي</option></select></div></div>
+<label>رقم مرجع التحويل (بعد التحويل)</label><input id="transferRef" placeholder="اكتب رقم العملية من تطبيق التحويل">
+<button class="tab active" id="createTopup">إنشاء طلب شحن</button><div id="topupStatus" class="muted"></div>
+<h3>الاشتراكات المتاحة</h3><div id="availableCourses" class="muted">جاري التحميل...</div>
+</section>
+<div class="tabs">
+<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
+</div>
+<section class="panel" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
+<section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الإجابات</button><div id="examResult" class="notice hidden"></div></section>
+<section class="panel"><h2>تنبيه</h2><div class="muted">المحتوى الظاهر بيتحدد حسب صفك وحالة حسابك وصلاحيات اشتراكك. لو حسابك لسه قيد المراجعة، اطلب من المدرس تفعيله.</div></section>
+</main>
+<script>
+const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
+const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[]}, current='lectures';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
+function render(){
+ const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
+ $('sectionTitle').textContent=titles[current];
+ const arr=data[current]||[];
+ if(!arr.length){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
+ $('items').innerHTML=arr.map(x=>{
+  if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
+  const meta=current==='lectures'?`${esc(x.subject)} · ${esc(x.unit||'محاضرة')} · ${esc(x.minutes||0)} دقيقة`:current==='notes'?`${esc(x.subject)} · ${esc(x.pages||0)} صفحة`: `${esc(x.subject)} · ${esc(x.question_count||0)} سؤال · ${esc(x.minutes||0)} دقيقة`;
+  const access=x.is_free?'<span class="pill">مجاني</span>':'<span class="pill">للمشتركين</span>';
+  const action=current==='lectures'&&x.video_url?`<a href="${esc(x.video_url)}" target="_blank" rel="noopener">فتح الفيديو</a>`:current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
+  return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
+ }).join('');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;render()}));
+
+async function loadWalletFeatures(uid){
+ const {data:requests,error}=await sb.from('wallet_topup_requests').select('amount,reference_code,status,created_at').eq('student_id',uid).order('created_at',{ascending:false}).limit(8);
+ $('topupStatus').innerHTML=error?'تعذر تحميل طلبات الشحن.':(requests||[]).map(x=>`<div class="item">${Number(x.amount).toFixed(2)} جنيه · كود الطلب <b>${esc(x.reference_code)}</b> · ${esc(x.status)}</div>`).join('');
+ const {data:prices}=await sb.from('course_prices').select('grade,subject,price,duration_days,is_available').eq('grade',profile.grade).eq('is_available',true);
+ $('availableCourses').innerHTML=(prices||[]).map(x=>`<div class="item"><b>${esc(x.subject==='تاريخ'?'التاريخ':'الجغرافيا')}</b> · ${Number(x.price).toFixed(2)} جنيه / ${x.duration_days} يوم <button class="tab active" onclick="buyCourse('${x.subject}')">اشترك من المحفظة</button></div>`).join('')||'لا توجد اشتراكات متاحة لصفك حاليًا.';
+}
+$('createTopup').onclick=async()=>{try{
+ const amount=Number($('topupAmount').value),method=$('topupMethod').value,transfer=$('transferRef').value.trim();
+ if(!Number.isFinite(amount)||amount<=0)throw Error('اكتب مبلغ شحن صحيحًا.');
+ if(!transfer)throw Error('أدخل رقم مرجع التحويل بعد إتمام التحويل.');
+ const {data:{user}}=await sb.auth.getUser();
+ const {data,error}=await sb.from('wallet_topup_requests').insert({student_id:user.id,amount,payment_method:method,transfer_reference:transfer,status:'pending'}).select('reference_code').single();
+ if(error)throw error;$('topupStatus').textContent='تم تسجيل الطلب. كود طلبك: '+data.reference_code+' — الرصيد لن يُضاف إلا بعد مراجعة التحويل.';$('topupAmount').value='';$('transferRef').value='';
+ }catch(e){$('topupStatus').textContent='تعذر إنشاء الطلب: '+e.message}};
+window.buyCourse=async(subject)=>{if(!confirm('هل تريد شراء اشتراك هذه المادة باستخدام رصيد محفظتك؟'))return;const {data,error}=await sb.rpc('purchase_course',{p_subject:subject});if(error){showNotice('لم يتم الاشتراك: '+error.message);return}showNotice('تم الاشتراك بنجاح. الرصيد المتبقي: '+data.balance+' جنيه.');await init()};
+window.openNote=async(path)=>{try{if(!path)throw Error('رابط الملف غير متاح.');const {data,error}=await sb.storage.from('basma-notes-private').createSignedUrl(path,300);if(error)throw error;window.open(data.signedUrl,'_blank','noopener')}catch(e){showNotice('تعذر فتح المذكرة: '+e.message)}};
+
+async function init(){
+ const {data:{session},error}=await sb.auth.getSession();
+ if(error||!session){location.replace('basma-auth.html');return}
+ const uid=session.user.id;
+ const [p,r,w]=await Promise.all([
+  sb.from('profiles').select('full_name,phone,grade,status').eq('id',uid).single(),
+  sb.from('user_roles').select('role').eq('user_id',uid).maybeSingle(),
+  sb.from('wallet_accounts').select('balance,currency').eq('student_id',uid).maybeSingle()
+ ]);
+ if(p.error||!p.data){showNotice('تعذر تحميل بيانات الحساب. جرّب تسجيل الخروج والدخول مرة أخرى.');$('studentMeta').textContent=p.error?.message||'لا توجد بيانات ملف شخصي.';return}
+ profile=p.data;
+ if(r.data?.role==='teacher'){showNotice('هذا حساب مدرس. افتح لوحة المدرس بدل صفحة الطالب.');return}
+ $('greeting').textContent='أهلاً يا '+(profile.full_name||'طالب بَصمة');
+ $('studentMeta').textContent=`${profile.grade||'الصف غير محدد'} · ${profile.phone||''}`;
+ $('wallet').textContent=w.data?`${Number(w.data.balance).toFixed(2)} ${w.data.currency||'EGP'}`:'غير متاحة';
+ if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')}
+ const [l,n,e,s]=await Promise.all([
+  sb.from('lectures').select('id,title,subject,unit,minutes,video_url,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
+  sb.from('notes').select('id,title,subject,pages,is_free,grade,file_path').eq('grade',profile.grade).eq('is_published',true).order('position'),
+  sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
+  sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
+ ]);
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];
+ $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
+ $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
+ render();await loadWalletFeatures(uid);
+}
+
+let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null;
+window.beginExam=async function(id){
+ try{
+  const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');
+  const started=await sb.rpc('start_exam',{_exam_id:id}); if(started.error)throw started.error;
+  if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
+  const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options').eq('exam_id',id).order('position');
+  if(error)throw error;if(!qs?.length)throw Error('الامتحان لم تتم إضافة أسئلته بعد.');
+  activeExam=exam;examQuestions=qs;examAnswers={};
+  const seconds=Number(started.data?.remaining_seconds||0);
+  deadline=seconds>0?Date.now()+seconds*1000:null;
+  $('runnerTitle').textContent=exam.title;$('examResult').classList.add('hidden');
+  $('questionArea').innerHTML=qs.map((q,i)=>`<div class="item"><strong>${i+1}. ${esc(q.text)}</strong>${(q.options||[]).map((o,j)=>`<label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="radio" name="q_${q.id}" value="${j}" onchange="chooseAnswer('${q.id}',${j})">${esc(o)}</label>`).join('')}</div>`).join('');
+  $('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
+  if(timerHandle)clearInterval(timerHandle);updateTimer();timerHandle=setInterval(updateTimer,1000);
+ }catch(e){showNotice('تعذر بدء الامتحان: '+e.message)}
+};
+window.chooseAnswer=(qid,index)=>{examAnswers[qid]=index};
+function updateTimer(){if(!deadline){$('timerText').textContent='لا يوجد حد زمني لهذا الامتحان.';return}
+ const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timerText').textContent=`الوقت المتبقي: ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ if(left===0){clearInterval(timerHandle);submitCurrentExam(true)}
+}
+async function submitCurrentExam(auto=false){
+ if(!activeExam)return;
+ $('submitExam').disabled=true;
+ try{
+  const result=await sb.rpc('submit_exam',{_exam_id:activeExam.id,_answers:examAnswers});
+  if(result.error)throw result.error;
+  const d=result.data||{};
+  if(d.status==='time_expired')$('examResult').textContent='انتهى الوقت. تم تسجيل محاولة متأخرة للمراجعة من المدرس ولم تُحتسب درجة تلقائية.';
+  else $('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;
+  $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');
+  if(timerHandle)clearInterval(timerHandle);
+ }catch(e){$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false}
+}
+$('submitExam').addEventListener('click',()=>submitCurrentExam(false));
+
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.replace('basma-auth.html')});
+init().catch(e=>showNotice('حصل خطأ أثناء تحميل الصفحة: '+e.message));
+</script></body></html>

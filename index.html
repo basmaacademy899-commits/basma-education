@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24180f">
+<title>بَصمة | دخول الطالب</title>
+<style>
+:root{--bg:#17110c;--panel:#24180f;--panel2:#302116;--gold:#d6ad62;--gold2:#f0d79f;--ink:#f8f0df;--muted:#c4b49a;--line:#59432b;--danger:#ffb6a8;--ok:#bce3b7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#49321b 0,#21160f 42%,#120d09 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,460px)}.brand{text-align:center;margin-bottom:22px}.mark{width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold2);font-size:34px;box-shadow:0 0 35px #d6ad6220}.brand h1{margin:0;color:var(--gold2);font-size:32px;letter-spacing:1px}.brand p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.card{background:linear-gradient(160deg,#302116,#21160f);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 22px 65px #0008}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#160f0a;padding:5px;border-radius:12px;margin-bottom:20px}.tabs button{border:0;background:transparent;color:var(--muted);padding:12px;border-radius:9px;font-weight:bold;font-size:15px}.tabs button.active{background:var(--gold);color:#21160f}
+label{display:block;font-size:13px;color:var(--gold2);margin:14px 0 7px}input,select{width:100%;padding:14px 13px;border-radius:10px;border:1px solid var(--line);background:#160f0a;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}.hint{color:var(--muted);font-size:11px;margin-top:6px;line-height:1.7}.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#b8893d,#e4c47f);color:#21160f;font-weight:bold;font-size:16px;padding:15px;margin-top:21px}.primary:disabled{opacity:.55}.message{display:none;padding:12px;border-radius:10px;margin-top:15px;font-size:13px;line-height:1.7}.message.show{display:block}.message.error{background:#542a25;color:#ffe0d9}.message.success{background:#243e2a;color:#d8f4d3}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:16px;line-height:1.8}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand"><div class="mark">ب</div><h1>بَصمة</h1><p>منصة مستر أحمد سمير · تاريخ وجغرافيا</p></header>
+  <section class="card">
+    <div class="tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
+    <form id="authForm">
+      <div id="nameWrap" class="hidden"><label for="fullName">اسم الطالب بالكامل</label><input id="fullName" maxlength="120" autocomplete="name" placeholder="اكتب اسمك بالكامل"></div>
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+      <div class="hint">اكتب رقمك المصري. مش هنطلب منك SMS أو بريد إلكتروني؛ رقمك هو اسم الدخول.</div>
+      <div id="gradeWrap" class="hidden">
+        <label for="grade">الصف الدراسي</label>
+        <select id="grade">
+          <option value="">اختر الصف الدراسي</option>
+          <option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option>
+          <option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option>
+        </select>
+      </div>
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل" required>
+      <button id="submitBtn" class="primary" type="submit">دخول إلى المنصة</button>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <p class="foot">حساب الطالب يبدأ بصلاحيات طالب فقط. تفعيل الحساب والوصول للمحتوى يخضعان لإعدادات المنصة وموافقة المدرس.</p>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://blczfnjszsppvxwsetpx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = id => document.getElementById(id);
+let mode = 'login';
+function showMessage(text, kind='error') {
+  const box=$('message'); box.textContent=text; box.className=`message show ${kind}`;
+}
+function setMode(next) {
+  mode=next;
+  $('loginTab').classList.toggle('active',mode==='login');
+  $('signupTab').classList.toggle('active',mode==='signup');
+  $('nameWrap').classList.toggle('hidden',mode!=='signup');
+  $('gradeWrap').classList.toggle('hidden',mode!=='signup');
+  $('fullName').required=mode==='signup'; $('grade').required=mode==='signup';
+  $('submitBtn').textContent=mode==='signup'?'إنشاء حساب الطالب':'دخول إلى المنصة';
+  $('password').autocomplete=mode==='signup'?'new-password':'current-password';
+  $('message').className='message';
+}
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('signupTab').addEventListener('click',()=>setMode('signup'));
+function normalizeEgyptPhone(raw) {
+  let n=raw.replace(/[^\d+]/g,'');
+  if(n.startsWith('+')) return n;
+  n=n.replace(/\D/g,'');
+  if(n.startsWith('0020')) return '+'+n.slice(2);
+  if(n.startsWith('20')) return '+'+n;
+  if(n.startsWith('0')) return '+20'+n.slice(1);
+  if(n.length===10 && n.startsWith('1')) return '+20'+n;
+  return '';
+}
+// Supabase Auth does not offer password-only phone login without an SMS phone provider.
+// Use a deterministic internal email identifier while showing the student's phone in the UI.
+// The reserved .invalid domain is not a real mailbox and must never be used for email delivery.
+function internalLoginEmail(phone) {
+  return phone.replace(/\D/g,'') + '@students.basma-login.invalid';
+}
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  $('submitBtn').disabled=true; $('message').className='message';
+  try {
+    const phone=normalizeEgyptPhone($('phone').value.trim());
+    const password=$('password').value;
+    if(!phone || !/^\+20\d{10}$/.test(phone)) throw new Error('اكتب رقم موبايل مصري صحيح، مثال 01012345678.');
+    if(password.length<8) throw new Error('كلمة المرور لازم تكون 8 أحرف على الأقل.');
+    const email=internalLoginEmail(phone);
+    let result;
+    if(mode==='signup') {
+      const full_name=$('fullName').value.trim(), grade=$('grade').value;
+      if(!full_name || !grade) throw new Error('اكتب اسمك واختر الصف الدراسي.');
+      result=await supabase.auth.signUp({
+        email,password,
+        options:{data:{full_name,phone,grade}}
+      });
+      if(result.error) throw result.error;
+      if(result.data.session) {
+        showMessage('تم إنشاء الحساب بنجاح. جاري فتح حسابك...', 'success'); setTimeout(()=>location.href='basma-student.html',900);
+      } else {
+        showMessage('تم إرسال طلب إنشاء الحساب، لكن لم يتم فتح جلسة دخول. راجع إعداد Confirm email في Supabase وتأكد أنه مقفول، ثم جرّب مرة أخرى.', 'success');
+      }
+    } else {
+      result=await supabase.auth.signInWithPassword({email,password});
+      if(result.error) throw result.error;
+      const {data:roleRow}=await supabase.from('user_roles').select('role').eq('user_id',result.data.user.id).maybeSingle();
+      showMessage('تم تسجيل الدخول بنجاح. جاري فتح حسابك...', 'success');
+      setTimeout(()=>location.href=roleRow?.role==='teacher'?'basma-teacher.html':'basma-student.html',700);
+    }
+  } catch(err) {
+    const friendly={
+      'User already registered':'الرقم مسجل بالفعل. جرّب تسجيل الدخول.',
+      'Invalid login credentials':'رقم الموبايل أو كلمة المرور غير صحيحة.',
+      'Password should be at least 6 characters':'كلمة المرور قصيرة جدًا.'
+    };
+    showMessage(friendly[err.message]||err.message||'حصل خطأ غير متوقع.');
+  } finally { $('submitBtn').disabled=false; }
+});
+</script>
+</body>
+</html>
