@@ -270,21 +270,21 @@ const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
 const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[]}, current='lectures';
+let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[]}, current='lectures';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
 function render(){
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
  const arr=data[current]||[];
- if(!arr.length){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
+ if(!arr.length&&!(current==='exams'&&data.attempts.length)){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
  $('items').innerHTML=arr.map(x=>{
   if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
   const meta=current==='lectures'?`${esc(x.subject)} · ${esc(x.unit||'محاضرة')} · ${esc(x.minutes||0)} دقيقة`:current==='notes'?`${esc(x.subject)} · ${esc(x.pages||0)} صفحة`: `${esc(x.subject)} · ${esc(x.question_count||0)} سؤال · ${esc(x.minutes||0)} دقيقة`;
   const access=x.is_free?'<span class="pill">مجاني</span>':'<span class="pill">للمشتركين</span>';
   const action=current==='lectures'&&x.video_url?(x.video_url.startsWith('http')?`<a href="${esc(x.video_url)}" target="_blank" rel="noopener">فتح الفيديو</a>`:`<button class="tab active" onclick="openLectureVideo('${encodeURIComponent(x.video_url)}')">مشاهدة الفيديو</button>`):current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
- }).join('');
+ }).join('')+(current==='exams'?'<h3>نتائج امتحاناتك السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=data.exams.find(x=>x.id===a.exam_id);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">إجاباتك المقالية قيد التصحيح</span>':'<b>النتيجة: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'</div>'}).join(''):'');
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;render()}));
 
@@ -328,7 +328,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const attempts=await sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false});data.attempts=attempts.data||[];
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
