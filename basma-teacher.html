@@ -161,13 +161,24 @@ button.ghost,.logout{
 }
 .empty{color:#65472f!important}
 
+
+/* BASMA TEACHER SIGNATURE HEADER */
+header{position:relative!important;overflow:hidden!important;padding:25px 16px 34px!important;border-bottom:1px solid #d9b66c!important;background:radial-gradient(ellipse at 82% 0%,rgba(232,197,125,.22),transparent 38%),linear-gradient(125deg,#25160f 0%,#513520 56%,#795632 100%)!important}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.20;background:radial-gradient(circle at 82% 24%,#f2d38d 0 2px,transparent 3px),radial-gradient(circle at 70% 72%,#f2d38d 0 1.5px,transparent 3px);background-size:48px 48px,67px 67px}
+header .wrap{position:relative;z-index:1}
+.brand.basma-brand{gap:15px!important;align-items:center!important;padding-bottom:15px;border-bottom:1px solid #e4c17b33}
+.brand-seal{width:68px;height:68px;flex:0 0 68px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fff1c9,#e7c77f 50%,#b9873f);border:2px solid #f6e4b5;box-shadow:0 10px 26px #130b06a0,inset 0 2px 3px #fff9e4}
+.brand-seal .fingerprint-logo{width:52px!important;height:52px!important;color:#432817!important;filter:drop-shadow(0 1px 1px #fff1c2)}
+.teacher-welcome{margin-top:17px!important;line-height:1.9!important}
+header .ghost{margin-top:15px!important;border-radius:999px!important;padding:10px 18px!important;background:#fff8e90d!important}
+@media(max-width:560px){.brand.basma-brand{font-size:38px!important}.brand-seal{width:58px;height:58px;flex-basis:58px}.brand-seal .fingerprint-logo{width:44px!important;height:44px!important}}
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg">
 <link rel="apple-touch-icon" href="icons/basma-icon.svg">
 </head><body>
-<header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="teacher-welcome">أهلاً بيك يا مستر أحمد<br>لوحة إدارة منصة <span class="teacher-name-marker">مستر أحمد سمير</span></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
+<header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M256 82c-91 0-157 66-157 158 0 63-11 116-34 163"/><path d="M256 122c-69 0-119 49-119 118 0 63-10 111-31 153"/><path d="M256 162c-47 0-81 34-81 81 0 61-10 105-29 145"/><path d="M256 202c-25 0-42 17-42 42 0 54-8 96-24 133"/><path d="M256 82c91 0 157 66 157 158 0 63-11 116-34 163"/><path d="M256 122c69 0 119 49 119 118 0 63-10 111-31 153"/><path d="M256 162c47 0 81 34 81 81 0 61-10 105-29 145"/><path d="M256 242c24 0 42 17 42 42 0 43-6 77-19 108"/><path d="M256 282c11 0 19 9 19 21 0 30-4 55-12 77"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome">أهلاً بيك يا مستر أحمد<br>لوحة إدارة منصة <span class="teacher-name-marker">مستر أحمد سمير</span></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div><div class="tabs">
 <button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures">المحاضرات</button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams">الامتحانات</button><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices">أسعار الاشتراكات</button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups">المحافظ والشحن</button><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students">الطلاب</button>
 </div>
