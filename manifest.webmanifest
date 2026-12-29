@@ -12,6 +12,6 @@
   "background_color": "#4a3426",
   "theme_color": "#4a3426",
   "icons": [
-    {"src": "icons/basma-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "icons/basma-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
