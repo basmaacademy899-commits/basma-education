@@ -286,7 +286,7 @@ function render(){
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
  }).join('')+(current==='exams'?'<h3>نتائج امتحاناتك السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=data.exams.find(x=>x.id===a.exam_id);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">إجاباتك المقالية قيد التصحيح</span>':'<b>النتيجة: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'</div>'}).join(''):'');
 }
-setInterval(()=>{if(current==='exams'){const now=Date.now();const after=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>now).length;if(after!==document.querySelectorAll('#items > .item').length)render()}},30000);
+let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;render()}));
 
 async function loadWalletFeatures(uid){
