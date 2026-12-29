@@ -469,7 +469,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline
  .hero-footnote{font-size:13px!important;margin-top:18px!important}
 }
 
-</style></head>
+</style>
+<meta name="theme-color" content="#4a3426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg">
+<link rel="apple-touch-icon" href="icons/basma-icon.svg">
+</head>
 <body>
 <header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg></span><span>بَصمة</span></div><span class="hero-edition">منصة تعليمية • تاريخ وجغرافيا</span></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
@@ -607,4 +612,9 @@ $('submitExam').addEventListener('click',()=>submitCurrentExam(false));
 
 $('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.replace('basma-auth.html')});
 init().catch(e=>showNotice('حصل خطأ أثناء تحميل الصفحة: '+e.message));
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
