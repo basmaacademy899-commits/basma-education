@@ -18,6 +18,26 @@ button{font:inherit;cursor:pointer}.logout{background:transparent;color:#fff;bor
 .notice{background:#fff2d7;border:1px solid #e9d2a2;padding:13px;border-radius:12px;color:#674a27;line-height:1.7}
 .empty{color:var(--muted);padding:14px 0}.hidden{display:none!important}
 @media(min-width:650px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* BASMA_EGYPTIAN_THEME_V1 */
+
+:root{--bg:#2b1a12;--paper:#f8efdf;--ink:#352116;--muted:#806a54;--gold:#c9a15a;--line:#dfcba8;--brown:#432719}
+body{background:radial-gradient(ellipse at 50% -15%,#68432a 0,#382319 44%,#24150f 100%)!important;color:#f7eddd}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#28170f 0%,#50311e 58%,#6a482a 100%)!important;border-bottom:1px solid #c9a15a66;box-shadow:0 16px 36px #120b08aa}
+header:after{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:min(68%,650px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20900%20260%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23d9b66c%27%20stroke-width=%273%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%20opacity=%27.8%27%3E%3Cpath%20d=%27M20%20220L190%2025l170%20195z%20M115%20220L190%2025l75%20195%20M275%20220L410%2070l135%20150z%20M365%20220l45-150%2045%20150%27/%3E%3Cpath%20d=%27M0%20222h900%27/%3E%3Cpath%20d=%27M590%20190c30-35%2075-40%20112-22l36%2018%2040%204%2022%2018-7%2013H595z%27/%3E%3Cpath%20d=%27M650%20170l-12-30%2034%2019%2025-20%2013%2030%20M755%20185l18-25%2020%2020%20M795%20205l20-8%2012%209%27/%3E%3Cpath%20d=%27M585%20222c55-8%20140-8%20225%200%27/%3E%3C/g%3E%3Cg%20fill=%27%23d9b66c%27%20opacity=%27.25%27%3E%3Cpath%20d=%27M20%20220L190%2025l170%20195z%27/%3E%3Cpath%20d=%27M275%20220L410%2070l135%20150z%27/%3E%3C/g%3E%3C/svg%3E ");background-repeat:no-repeat;background-position:center right;background-size:contain;opacity:.88;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+.brand{color:#e6c47f!important;text-shadow:0 2px 18px #120b08}
+.panel,.welcome,.card,main>section{background:var(--paper)!important;color:var(--ink);border:1px solid #c9a15a55;box-shadow:0 12px 30px #160d08aa}
+.tabs .tab,.tab{background:#efe2cc!important;color:#54351f!important;border-color:#d8c29d!important}
+.tabs .tab.active,.tab.active,button.primary{background:linear-gradient(120deg,#79502e,#4b2d1c)!important;color:#fff6e8!important;border-color:#c9a15a!important}
+input,select,textarea{background:#fffaf1!important;color:#352116!important;border-color:#d7c19a!important}
+label{color:#79532e!important}
+.notice{background:#f2e2c3!important;color:#55391f!important;border-color:#d2b476!important}
+.muted,.sub{color:#e2cfad!important}
+.item{border-color:#dfcba8!important}
+button.ghost,.logout{border-color:#d6b978!important;color:#f7e8c9!important}
+.tag,.pill,.stat{background:#ead8b8!important;color:#56381f!important}
+
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand">بَصمة</div><div class="sub">تاريخ • جغرافيا | منصة مستر أحمد سمير</div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
