@@ -55,6 +55,23 @@ header,.brand{
 button,.tab,.tabs button{transition:transform .18s ease,box-shadow .18s ease}
 button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 
+
+/* BASMA SIGNATURE ENTRY */
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#80603b 0%,#4b3020 42%,#24170f 100%)!important;padding:clamp(18px,5vw,34px)}
+body:before{content:"";position:fixed;inset:14px;border:1px solid #e2be7738;border-radius:28px;pointer-events:none;z-index:-1}
+main{width:min(100%,490px)}
+.brand{padding:28px 22px 24px!important;margin-bottom:18px!important;border:1px solid #e2be7755;border-radius:28px;background:linear-gradient(145deg,#23160eeF,#5b3d23eF);box-shadow:0 20px 45px #140b06a6,inset 0 1px 0 #fff1d51c}
+.mark{width:104px!important;height:104px!important;border-radius:50%!important;margin-bottom:17px!important;background:radial-gradient(circle at 35% 28%,#fff4d5,#dfbd78 58%,#a97835)!important;border:2px solid #f2dca7!important;box-shadow:0 0 0 7px #d8b36c18,0 14px 30px #140b06a0,inset 0 2px 3px #fff8e4!important;color:#432918!important}
+.fingerprint-mark{width:76px!important;height:76px!important;display:block;filter:drop-shadow(0 2px 2px #fff1c0)}
+.brand h1{font-size:clamp(27px,7vw,36px)!important;font-weight:900!important;color:#f2d28f!important;text-shadow:0 3px 14px #140b06;line-height:1.4}
+.brand p{font-size:14px!important;color:#f4e5c9!important;font-weight:700;line-height:1.9}
+.card{padding:clamp(19px,5vw,27px)!important;border-radius:24px!important;background:linear-gradient(145deg,#fff9ec,#ead8b7)!important;border:1px solid #d7b875!important;box-shadow:0 22px 55px #130a0580,inset 0 1px 0 #fff!important}
+.tabs{padding:6px!important;border-radius:14px!important;background:#e6d3b0!important}
+.tabs button{border-radius:10px!important}
+input,select{border-radius:12px!important;min-height:49px!important}
+.primary{border-radius:13px!important;min-height:52px!important;background:linear-gradient(115deg,#8c602f,#d7ad60)!important;box-shadow:0 8px 18px #77512633,inset 0 1px 0 #fff5d0!important}
+.foot{max-width:390px;margin:17px auto 0!important;color:#ead8b9!important;font-weight:600}
+@media(max-width:420px){body:before{inset:8px;border-radius:20px}.brand{padding:23px 16px 20px!important}.mark{width:92px!important;height:92px!important}.fingerprint-mark{width:68px!important;height:68px!important}}
 </style>
 
 <meta name="theme-color" content="#4a3426">
@@ -64,7 +81,7 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 </head>
 <body>
 <main>
-  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true"><path d="M32 7C18 7 8 18 8 32c0 8-2 15-5 21"/><path d="M32 13c-11 0-18 8-18 19 0 9-2 17-6 25"/><path d="M32 19c-8 0-12 6-12 14 0 10-2 18-6 26"/><path d="M32 25c-4 0-6 3-6 8 0 11-2 19-5 27"/><path d="M32 7c14 0 24 11 24 25 0 8-2 16-5 22"/><path d="M32 13c11 0 18 8 18 19 0 9-2 17-6 25"/><path d="M32 19c8 0 12 6 12 14 0 10-2 18-6 26"/><path d="M32 31c4 0 6 3 6 7 0 8-1 15-3 22"/></svg></div><h1>منصة مستر أحمد سمير</h1><p>أهلاً بيك في منصة مستر أحمد سمير<br>مستر أحمد سمير · تاريخ وجغرافيا</p></header>
+  <header class="brand"><div class="mark" aria-label="شعار بصمة"><svg class="fingerprint-mark" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M256 82c-91 0-157 66-157 158 0 63-11 116-34 163"/><path d="M256 122c-69 0-119 49-119 118 0 63-10 111-31 153"/><path d="M256 162c-47 0-81 34-81 81 0 61-10 105-29 145"/><path d="M256 202c-25 0-42 17-42 42 0 54-8 96-24 133"/><path d="M256 82c91 0 157 66 157 158 0 63-11 116-34 163"/><path d="M256 122c69 0 119 49 119 118 0 63-10 111-31 153"/><path d="M256 162c47 0 81 34 81 81 0 61-10 105-29 145"/><path d="M256 242c24 0 42 17 42 42 0 43-6 77-19 108"/><path d="M256 282c11 0 19 9 19 21 0 30-4 55-12 77"/></g></svg></div><h1>منصة مستر أحمد سمير</h1><p>أهلاً بيك في منصة مستر أحمد سمير<br>مستر أحمد سمير · تاريخ وجغرافيا</p></header>
   <section class="card">
     <div class="tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
     <form id="authForm">
