@@ -101,6 +101,20 @@ input:focus,select:focus{border-color:#a97935!important;box-shadow:0 0 0 4px #c9
 .message{border-radius:13px!important}
 @media(max-width:420px){body{padding:15px!important}body:after{inset:7px;border-radius:20px}.brand{padding:22px 15px 20px!important}.mark{width:96px!important;height:96px!important;border-radius:31px!important}.fingerprint-mark{width:69px!important;height:69px!important}.card{padding:19px!important}}
 
+/* BASMA CREATIVE EXPERIENCE — FINAL PASS */
+body{padding:clamp(14px,4vw,42px)!important}
+main{width:min(100%,560px)!important}
+.brand{margin-bottom:22px!important}
+.brand h1{letter-spacing:-.8px!important}
+.mark{width:118px!important;height:118px!important;border-radius:34px!important;transform:rotate(-4deg);box-shadow:0 0 0 8px #d9b66c18,0 20px 42px #12090499,inset 0 2px 4px #fff9df!important}
+.fingerprint-mark{width:84px!important;height:84px!important;transform:rotate(4deg);stroke-width:1.1}
+.card{backdrop-filter:blur(8px);border-radius:28px!important}
+.card:after{content:"";position:absolute;right:22px;bottom:18px;width:72px;height:72px;border:1px solid #b98a4b24;border-radius:50%;box-shadow:0 0 0 10px #b98a4b08;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.primary{letter-spacing:.1px}
+@media(min-width:760px){main{width:min(100%,590px)!important}.brand{padding:30px 26px 26px!important}.card{padding:32px!important}}
+@media(prefers-reduced-motion:no-preference){.mark{animation:basmaSealIn .7s cubic-bezier(.2,.8,.2,1) both}@keyframes basmaSealIn{from{opacity:0;transform:translateY(12px) rotate(-9deg) scale(.88)}to{opacity:1;transform:rotate(-4deg) scale(1)}}}
+
 </style>
 
 <meta name="theme-color" content="#4a3426">
