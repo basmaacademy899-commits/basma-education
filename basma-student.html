@@ -108,7 +108,7 @@ function render(){
   if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
   const meta=current==='lectures'?`${esc(x.subject)} · ${esc(x.unit||'محاضرة')} · ${esc(x.minutes||0)} دقيقة`:current==='notes'?`${esc(x.subject)} · ${esc(x.pages||0)} صفحة`: `${esc(x.subject)} · ${esc(x.question_count||0)} سؤال · ${esc(x.minutes||0)} دقيقة`;
   const access=x.is_free?'<span class="pill">مجاني</span>':'<span class="pill">للمشتركين</span>';
-  const action=current==='lectures'&&x.video_url?`<a href="${esc(x.video_url)}" target="_blank" rel="noopener">فتح الفيديو</a>`:current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
+  const action=current==='lectures'&&x.video_url?(x.video_url.startsWith('http')?`<a href="${esc(x.video_url)}" target="_blank" rel="noopener">فتح الفيديو</a>`:`<button class="tab active" onclick="openLectureVideo('${encodeURIComponent(x.video_url)}')">مشاهدة الفيديو</button>`):current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
  }).join('');
 }
@@ -130,6 +130,7 @@ $('createTopup').onclick=async()=>{try{
  }catch(e){$('topupStatus').textContent='تعذر إنشاء الطلب: '+e.message}};
 window.buyCourse=async(subject)=>{if(!confirm('هل تريد شراء اشتراك هذه المادة باستخدام رصيد محفظتك؟'))return;const {data,error}=await sb.rpc('purchase_course',{p_subject:subject});if(error){showNotice('لم يتم الاشتراك: '+error.message);return}showNotice('تم الاشتراك بنجاح. الرصيد المتبقي: '+data.balance+' جنيه.');await init()};
 window.openNote=async(path)=>{try{if(!path)throw Error('رابط الملف غير متاح.');const {data,error}=await sb.storage.from('basma-notes-private').createSignedUrl(path,300);if(error)throw error;window.open(data.signedUrl,'_blank','noopener')}catch(e){showNotice('تعذر فتح المذكرة: '+e.message)}};
+window.openLectureVideo=async(encodedPath=>{const tab=window.open('about:blank','_blank');try{if(!tab)throw Error('اسمح بفتح نافذة جديدة لمشاهدة الفيديو.');const path=decodeURIComponent(encodedPath);if(/^https?:\\/\\//i.test(path)){tab.location.href=path;return;}const {data,error}=await sb.storage.from('basma-videos-private').createSignedUrl(path,3600);if(error)throw error;tab.location.href=data.signedUrl;}catch(e){if(tab)tab.close();showNotice('تعذر تشغيل الفيديو: '+e.message)}};
 
 async function init(){
  const {data:{session},error}=await sb.auth.getSession();
