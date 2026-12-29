@@ -126,8 +126,16 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
  // Independent upload click/error guard: works even if the main dashboard script fails.
  window.addEventListener('error',function(event){
   const n=document.getElementById('notice');
-  if(n){const source=event.target&&event.target.tagName==='SCRIPT'?(event.target.src||'ملف JavaScript خارجي'):'';n.textContent='حصل خطأ في تشغيل لوحة المدرس: '+(event.message||'خطأ JavaScript غير معروف')+(source?' — '+source:'')+'. جرّب تحديث الصفحة، وإذا استمر أرسل لنا نص الرسالة.';n.classList.remove('hidden');}
- });
+  if(!n)return;
+  const target=event.target;
+  const source=target&&target.tagName==='SCRIPT'?(target.src||'ملف JavaScript خارجي'):(event.filename||'');
+  const line=event.lineno?' — السطر '+event.lineno+(event.colno?':'+event.colno:''):'';
+  const detail=event.message||((target&&target.tagName==='SCRIPT')?'فشل تحميل ملف JavaScript':'خطأ JavaScript غير معروف');
+  n.textContent='تشخيص خطأ لوحة المدرس: '+detail+(source?' — المصدر: '+source:'')+line+'.';
+  n.classList.remove('hidden');
+ },true);
+ const sdk=document.querySelector('script[src*="supabase-js"]');
+ if(sdk)sdk.addEventListener('error',function(){const n=document.getElementById('notice');if(n){n.textContent='تعذر تحميل مكتبة Supabase من خادم المكتبات. تحقق من الاتصال أو حجب الموقع للمكتبات الخارجية.';n.classList.remove('hidden');}});
  window.addEventListener('unhandledrejection',function(event){
   const n=document.getElementById('notice');
   const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||'');
