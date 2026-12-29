@@ -238,6 +238,127 @@ button.ghost,.logout{
 }
 .empty{color:#65472f!important}
 
+
+/* BASMA_STUDENT_CREATIVE_REFRESH_2026 */
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 90% 2%,rgba(222,183,112,.19),transparent 30%),
+ radial-gradient(ellipse at 5% 38%,rgba(222,183,112,.10),transparent 25%),
+ linear-gradient(155deg,#493222 0%,#352318 48%,#281a12 100%)!important;
+}
+header{
+ position:relative!important;overflow:hidden!important;
+ padding:26px 18px 54px!important;
+ border-radius:0 0 34px 34px!important;
+ background:linear-gradient(118deg,#2c1a11 0%,#533722 55%,#765333 100%)!important;
+}
+header:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+ background:radial-gradient(circle at 82% 20%,#e6c47f 0 2px,transparent 3px),
+ radial-gradient(circle at 75% 58%,#e6c47f 0 1.5px,transparent 3px),
+ radial-gradient(circle at 92% 72%,#e6c47f 0 2px,transparent 3px);
+ background-size:54px 54px,42px 42px,66px 66px;
+}
+header .wrap{position:relative;z-index:1}
+.basma-brand{gap:13px!important}
+.fingerprint-logo{width:52px!important;height:52px!important}
+header .brand{font-size:clamp(39px,9vw,52px)!important;letter-spacing:-1px}
+header .sub{margin-top:16px!important;line-height:1.9!important}
+.logout{border-radius:999px!important;padding:10px 17px!important;background:#ffffff0d!important}
+main.wrap{max-width:1080px!important;margin-top:-27px!important;padding-inline:16px!important}
+.welcome{
+ position:relative;overflow:hidden;
+ border-radius:26px!important;padding:24px!important;
+ background:linear-gradient(135deg,#f6e8cd 0%,#e5c99b 100%)!important;
+ border:1px solid #d8b777!important;
+ box-shadow:0 18px 42px rgba(15,8,3,.24)!important;
+}
+.welcome:after{
+ content:"بَصمة";position:absolute;left:-14px;bottom:-30px;
+ font-size:clamp(72px,18vw,145px);font-weight:900;line-height:1;
+ color:rgba(105,70,35,.055);pointer-events:none;transform:rotate(-8deg)
+}
+.welcome>*{position:relative;z-index:1}
+.welcome h1{font-size:clamp(25px,5.5vw,36px)!important;line-height:1.5!important;margin-bottom:8px!important}
+#studentMeta{font-size:15px!important;font-weight:800!important;color:#745638!important}
+.stats{display:flex!important;justify-content:flex-start!important;margin-top:17px!important}
+.stats .stat:nth-child(1),.stats .stat:nth-child(2){display:none!important}
+.stats .stat:last-child{
+ display:flex!important;align-items:center;gap:12px;
+ width:max-content;max-width:100%;padding:10px 15px!important;
+ border-radius:14px!important;background:#d6b77f!important;
+}
+.stats .stat:last-child b{font-size:22px!important;margin:0!important}
+.stats .stat:last-child span{font-size:13px!important}
+.wallet-panel{display:none!important}
+.tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px!important;margin:20px 0 15px!important;overflow:visible!important;
+}
+.tabs .tab{
+ position:relative;min-height:94px;white-space:normal!important;
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+ gap:8px;padding:15px!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#f1dfbf,#dfc397)!important;
+ color:#4b2d1c!important;border:1px solid #c5a16b!important;
+ box-shadow:0 8px 20px rgba(15,8,3,.13)!important;
+ text-align:right;font-size:15px!important;font-weight:900!important;
+}
+.tabs .tab:before{font-size:25px;line-height:1}
+.tabs .tab[data-tab="lectures"]:before{content:"▶"}
+.tabs .tab[data-tab="notes"]:before{content:"▤"}
+.tabs .tab[data-tab="exams"]:before{content:"✦"}
+.tabs .tab[data-tab="subscriptions"]{display:none!important}
+.tabs .tab.active{
+ background:linear-gradient(145deg,#80552f,#4b2d1c)!important;
+ color:#fff1d3!important;border-color:#d9b66c!important;
+ transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,8,3,.24)!important;
+}
+#contentPanel{
+ border-radius:24px!important;padding:22px!important;
+ background:linear-gradient(145deg,#f7ead2,#e9d2aa)!important;
+ border:1px solid #c6a16b!important;
+ box-shadow:0 16px 36px rgba(15,8,3,.18)!important;
+}
+#contentPanel h2{font-size:23px!important;margin-bottom:18px!important}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#items>.item{
+ min-width:0;padding:17px!important;margin:0!important;
+ border:1px solid #d0b487!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#fff8e9,#ead7b5)!important;
+ box-shadow:0 7px 17px rgba(63,39,19,.08)!important;
+}
+#items>.item strong{font-size:17px!important;line-height:1.7!important}
+#items>.item .muted{color:#76583b!important}
+#items>.item button,#items>.item a{
+ display:inline-flex;align-items:center;justify-content:center;
+ margin-top:8px;padding:10px 15px;border-radius:11px;
+ background:#563720;color:#fff4dc;text-decoration:none;
+ border:1px solid #bd9657;font-weight:800
+}
+#items>.item .pill{margin-top:9px}
+#examRunner{border-radius:22px!important}
+main>section:last-child{
+ border-radius:18px!important;background:#e3c99e!important;
+ border:1px solid #b99568!important;color:#49301e!important;
+}
+main>section:last-child h2{color:#49301e!important}
+button:focus-visible,a:focus-visible{outline:3px solid #e2b95f!important;outline-offset:3px}
+@media(max-width:620px){
+ main.wrap{padding-inline:12px!important}
+ header{padding-bottom:48px!important}
+ .welcome{padding:19px!important}
+ .tabs{gap:8px!important}
+ .tabs .tab{min-height:88px;padding:12px 10px!important;font-size:14px!important}
+ #items{grid-template-columns:1fr}
+ #contentPanel{padding:17px!important}
+}
+@media(min-width:900px){
+ .tabs .tab{min-height:108px;padding:19px!important;font-size:17px!important}
+ #items{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand basma-brand"><svg class="fingerprint-logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 8c-13 0-23 10-23 23"/><path d="M32 16c-9 0-16 7-16 16 0 8-2 15-5 20"/><path d="M32 24c-5 0-9 4-9 9 0 10-2 17-5 23"/><path d="M32 8c13 0 23 10 23 23 0 10-2 19-6 26"/><path d="M32 16c9 0 16 7 16 16 0 8-1 15-4 22"/><path d="M32 24c5 0 9 4 9 9 0 10-1 17-3 23"/><path d="M32 32v25"/></g></svg><span>بَصمة</span></div><div class="sub">أهلاً بك في منصة <span class="teacher-name-marker">مستر أحمد سمير</span><br><span class="teacher-caption">مدرس التاريخ والجغرافيا</span></div><button class="logout" id="logout">تسجيل الخروج</button></div></header>
