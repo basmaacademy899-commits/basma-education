@@ -319,6 +319,97 @@ input:focus,select:focus{border-color:#a97935!important;box-shadow:0 0 0 4px #c9
 }
 </style>
 
+<style id="basma-full-entry-rebuild">
+/* BASMA FULL ENTRY REBUILD — split editorial layout */
+html,body{min-height:100%;background:#eee3cf!important}
+body{
+ display:grid!important;place-items:center!important;padding:34px!important;
+ background:
+ radial-gradient(circle at 8% 12%,#d7bd8d55 0 2px,transparent 3px),
+ radial-gradient(circle at 92% 88%,#d7bd8d44 0 2px,transparent 3px),
+ linear-gradient(135deg,#f2e8d7 0%,#e6d6bc 100%)!important;
+}
+body:before,body:after{display:none!important;content:none!important}
+main{
+ width:min(100%,1050px)!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+ align-items:stretch!important;gap:0!important;
+ direction:rtl!important;border-radius:34px!important;overflow:hidden!important;
+ background:#fffaf0!important;border:1px solid #d4bd94!important;
+ box-shadow:0 28px 80px #49331c30!important;
+}
+.brand{
+ min-height:640px!important;margin:0!important;padding:58px 42px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:center!important;text-align:center!important;position:relative!important;isolation:isolate!important;
+ background:
+ radial-gradient(circle at 15% 18%,#d9b66c20 0 2px,transparent 3px),
+ radial-gradient(circle at 85% 82%,#d9b66c1c 0 2px,transparent 3px),
+ repeating-linear-gradient(45deg,transparent 0 38px,#f0d49a09 38px 39px,transparent 39px 78px),
+ linear-gradient(155deg,#20140e 0%,#3d281a 52%,#65482b 100%)!important;
+}
+.brand:before{
+ content:"";display:block!important;position:absolute!important;inset:18px!important;
+ border:1px solid #d9b66c55!important;border-radius:23px!important;pointer-events:none!important;z-index:-1!important;
+}
+.brand:after{content:"✦  بَصمة المعرفة  ✦"!important;display:block!important;position:static!important;
+ margin-top:32px!important;color:#d9b66c!important;font-family:'Cairo',sans-serif!important;
+ font-size:12px!important;letter-spacing:2px!important;background:none!important;opacity:.9!important}
+.brand .mark{
+ width:128px!important;height:128px!important;margin:0 auto 25px!important;border-radius:50%!important;
+ background:radial-gradient(circle at 30% 25%,#fff6db,#e4c276 52%,#a87632)!important;
+ border:2px solid #f4dfad!important;box-shadow:0 0 0 8px #d9b66c1c,0 18px 38px #12090480!important;
+}
+.brand .mark:after{inset:8px!important;border-radius:50%!important;border:1px solid #79532388!important}
+.brand .fingerprint-mark{width:88px!important;height:88px!important;color:#432918!important}
+.brand h1{font-family:'Amiri','Cairo',serif!important;font-size:clamp(58px,7vw,76px)!important;
+ line-height:1.2!important;margin:0!important;color:#f3d28f!important;text-shadow:0 4px 18px #100804!important}
+.brand .tagline{max-width:430px!important;margin:19px auto 0!important;
+ font-family:'Amiri','Cairo',serif!important;font-size:clamp(22px,2.7vw,27px)!important;
+ line-height:1.9!important;color:#fff0d6!important}
+.brand .welcome{margin-top:14px!important;color:#dfc9a5!important;font-size:15px!important;font-weight:700!important}
+.card{
+ min-height:640px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+ margin:0!important;padding:clamp(30px,5vw,64px)!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(150deg,#fffdf8 0%,#f7eedf 100%)!important;box-shadow:none!important;overflow:hidden!important;
+}
+.card:before,.card:after{content:none!important;display:none!important}
+.entry-intro{text-align:right!important;padding:0 0 24px!important;margin:0 0 24px!important;
+ border-bottom:1px solid #dfceb0!important}
+.entry-intro:before{content:"مساحتك التعليمية";display:inline-block;margin-bottom:13px;padding:6px 13px;
+ border-radius:30px;background:#ead9b9;color:#79552f;font-size:11px;font-weight:900;letter-spacing:.3px}
+.entry-intro h2{font-size:clamp(23px,3vw,29px)!important;color:#382519!important;line-height:1.5!important}
+.entry-intro p{font-size:14px!important;color:#806b55!important;line-height:2!important;margin-top:7px!important}
+.tabs{background:#eee2cc!important;border:1px solid #dfcba8!important;border-radius:14px!important;padding:5px!important}
+.tabs button{min-height:48px!important;border-radius:10px!important;font-weight:900!important}
+.tabs button.active{background:#49301f!important;color:#fff4dc!important;box-shadow:0 5px 14px #49301f25!important}
+label{font-weight:900!important;color:#634526!important;margin-top:18px!important}
+input,select{min-height:54px!important;border:1px solid #d8c29d!important;background:#fff!important;border-radius:12px!important}
+input:focus,select:focus{border-color:#aa7b3d!important;box-shadow:0 0 0 4px #c99d5424!important}
+.primary{min-height:56px!important;border:0!important;border-radius:13px!important;
+ background:linear-gradient(110deg,#49301f,#8d6335 58%,#c49a55)!important;color:#fff6e5!important;
+ box-shadow:0 9px 20px #49301f2a!important;font-weight:900!important}
+.foot{grid-column:1/-1!important;margin:0!important;padding:13px 20px!important;text-align:center!important;
+ background:#eee2cc!important;color:#725a3d!important;border-top:1px solid #d9c6a4!important}
+@media(max-width:760px){
+ body{padding:14px!important;display:block!important}
+ main{width:min(100%,520px)!important;display:flex!important;flex-direction:column!important;
+ border-radius:25px!important;margin:0 auto!important}
+ .brand{min-height:unset!important;padding:34px 22px 30px!important}
+ .brand .mark{width:94px!important;height:94px!important;margin-bottom:16px!important}
+ .brand .fingerprint-mark{width:65px!important;height:65px!important}
+ .brand h1{font-size:55px!important}
+ .brand .tagline{font-size:20px!important;margin-top:10px!important}
+ .brand .welcome{font-size:13px!important;margin-top:7px!important}
+ .brand:after{margin-top:15px!important}
+ .card{min-height:unset!important;padding:27px 23px 30px!important}
+ .entry-intro{padding-bottom:17px!important;margin-bottom:17px!important}
+ .entry-intro h2{font-size:21px!important}
+ .foot{font-size:11px!important}
+}
+@media(max-width:380px){.brand{padding:28px 17px 24px!important}.card{padding:23px 18px 26px!important}}
+</style>
 </head>
 <body>
 <main>
@@ -430,7 +521,7 @@ $('authForm').addEventListener('submit',async e=>{
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=5').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=6').catch(() => {}));
 }
 </script>
 </body>
