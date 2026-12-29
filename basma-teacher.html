@@ -55,7 +55,7 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
 </style></head><body>
 <header><div class="wrap"><div class="brand">منصة مستر أحمد سمير</div><div>أهلاً بيك يا مستر أحمد في لوحة إدارة المنصة</div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div><div class="tabs">
-<button class="tab active" data-tab="lectures">المحاضرات</button><button class="tab" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="prices">أسعار الاشتراكات</button><button class="tab" data-tab="topups">المحافظ والشحن</button><button class="tab" data-tab="students">الطلاب</button>
+<button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures">المحاضرات</button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams">الامتحانات</button><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices">أسعار الاشتراكات</button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups">المحافظ والشحن</button><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students">الطلاب</button>
 </div>
 <section class="panel" id="lectures"><h2>إضافة محاضرة فيديو</h2><div class="grid">
 <div><label>عنوان المحاضرة</label><input id="l_title" placeholder="مثال: الدرس الأول"></div>
@@ -113,6 +113,7 @@ button:active,.tab:active,.tabs button:active{transform:translateY(1px)}
    panel.style.setProperty('display',active?'block':'none','important');
   });
  }
+ window.openBasmaTab=openTab;
  document.addEventListener('click',function(event){
   const button=event.target.closest('[data-tab]');
   if(button){event.preventDefault();openTab(button.getAttribute('data-tab'));}
