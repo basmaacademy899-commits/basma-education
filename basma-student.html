@@ -276,7 +276,7 @@ function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').cla
 function render(){
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
- const arr=data[current]||[];
+ const arr=current==='exams'?(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at)>new Date()):(data[current]||[]);
  if(!arr.length&&!(current==='exams'&&data.attempts.length)){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
  $('items').innerHTML=arr.map(x=>{
   if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
@@ -286,6 +286,7 @@ function render(){
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
  }).join('')+(current==='exams'?'<h3>نتائج امتحاناتك السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=data.exams.find(x=>x.id===a.exam_id);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">إجاباتك المقالية قيد التصحيح</span>':'<b>النتيجة: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'</div>'}).join(''):'');
 }
+setInterval(()=>{if(current==='exams'){const now=Date.now();const after=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>now).length;if(after!==document.querySelectorAll('#items > .item').length)render()}},30000);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;render()}));
 
 async function loadWalletFeatures(uid){
