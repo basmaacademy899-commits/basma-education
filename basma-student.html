@@ -1799,6 +1799,7 @@ window.markAllNotificationsRead=async function(){
  if(missing.length){const {error}=await sb.from('notification_reads').insert(missing.map(n=>({notification_id:n.id,student_id:user.id})));if(error&&error.code!=='23505'){showNotice('تعذر تحديث التنبيهات: '+error.message);return;}}
  await refreshNotifications(user.id);render();
 };
+const displayGrade=g=>g==='الأول الثانوي'?'أولى بكالوريا':g==='الثاني الثانوي'?'تانية بكالوريا':g;
 async function init(){
  const {data:{session},error}=await sb.auth.getSession();
  if(error||!session){location.replace('basma-auth.html');return}
@@ -1812,7 +1813,7 @@ async function init(){
  profile=p.data;
  if(r.data?.role==='teacher'){showNotice('هذا حساب مدرس. افتح لوحة المدرس بدل صفحة الطالب.');return}trackStudentActivity('login');
  $('greeting').textContent='أهلاً يا '+(profile.full_name||'طالب بَصمة');
- $('studentMeta').textContent=`${profile.grade||'الصف غير محدد'} · ${profile.phone||''}`;
+ $('studentMeta').textContent=`${displayGrade(profile.grade)||'الصف غير محدد'} · ${profile.phone||''}`;
  $('wallet').textContent=w.data?`${Number(w.data.balance).toFixed(2)} ${w.data.currency||'EGP'}`:'غير متاحة';
  if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')}
  const [l,n,e,s]=await Promise.all([
