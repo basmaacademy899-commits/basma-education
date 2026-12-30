@@ -530,6 +530,93 @@ header .ghost:hover{background:rgba(255,248,232,.15)!important}
 @media(min-width:700px){header .wrap{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"brand logout" "welcome logout"!important;align-items:center!important;gap:13px 24px!important}.brand.basma-brand{grid-area:brand!important}.teacher-welcome{grid-area:welcome!important}.brand.basma-brand{grid-column:1!important}.teacher-welcome{grid-column:1!important}.brand.basma-brand+ .teacher-welcome{margin-right:80px!important}.brand.basma-brand~#logout{grid-area:logout!important;align-self:center!important}}
 @media(max-width:560px){header{padding:19px 14px 21px!important;border-radius:0 0 19px 19px!important}.brand-seal{width:57px!important;height:57px!important;flex-basis:57px!important}.brand-seal .fingerprint-logo{width:42px!important;height:42px!important}.brand.basma-brand>span:last-child{font-size:37px!important}.teacher-welcome{padding:11px 13px!important}.teacher-name-marker{font-size:23px!important}header .ghost{align-self:flex-start!important}}
 </style>
+
+<style id="basma-teacher-header-redesign-2026">
+/* A calmer, more polished teacher identity header */
+header{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:26px 18px 30px!important;border:0!important;border-bottom:2px solid #c9a15a!important;
+ border-radius:0 0 28px 28px!important;
+ background:linear-gradient(118deg,#2b1a12 0%,#49301e 52%,#67482c 100%)!important;
+ box-shadow:0 14px 30px rgba(24,14,8,.22)!important;
+}
+header:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:-1!important;
+ inset:0!important;pointer-events:none!important;opacity:.55!important;
+ background:radial-gradient(ellipse at 8% 5%,rgba(224,190,122,.15),transparent 36%),
+ radial-gradient(ellipse at 92% 100%,rgba(224,190,122,.12),transparent 35%)!important;
+}
+header:after{display:none!important;content:none!important}
+header .wrap{
+ max-width:1120px!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-areas:"brand logout" "welcome welcome"!important;
+ align-items:center!important;gap:17px 22px!important;
+}
+.brand.basma-brand{
+ grid-area:brand!important;display:flex!important;align-items:center!important;
+ gap:14px!important;width:max-content!important;max-width:100%!important;
+ margin:0!important;padding:0!important;border:0!important;background:none!important;
+ box-shadow:none!important;
+}
+.brand-seal{
+ width:64px!important;height:64px!important;flex:0 0 64px!important;
+ display:grid!important;place-items:center!important;border-radius:20px!important;
+ transform:none!important;background:linear-gradient(145deg,#fff1c9 0%,#e4c17a 58%,#bd8b45 100%)!important;
+ border:1px solid #f8e8bd!important;
+ box-shadow:0 7px 18px rgba(12,7,4,.24),inset 0 1px 2px #fff9e7!important;
+}
+.brand-seal .fingerprint-logo{
+ width:46px!important;height:46px!important;transform:none!important;
+ color:#402817!important;stroke-width:1.35!important;filter:none!important;
+}
+.brand.basma-brand>span:last-child{
+ font-family:Tahoma,Arial,sans-serif!important;
+ font-size:clamp(36px,6vw,46px)!important;line-height:1.2!important;
+ font-weight:900!important;letter-spacing:0!important;color:#f3d69a!important;
+ text-shadow:0 2px 8px rgba(0,0,0,.2)!important;
+}
+.teacher-welcome{
+ grid-area:welcome!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:wrap!important;align-items:center!important;gap:8px 13px!important;
+ width:100%!important;max-width:none!important;margin:0!important;
+ padding:13px 16px!important;border:1px solid rgba(224,190,122,.25)!important;
+ border-right:3px solid #d8b66e!important;border-radius:13px!important;
+ background:rgba(255,247,226,.065)!important;box-shadow:none!important;
+ color:#f8edda!important;text-align:right!important;line-height:1.5!important;
+}
+.teacher-greeting{font-size:14px!important;font-weight:700!important;color:#e5d2b1!important}
+.teacher-role{font-size:12px!important;font-weight:800!important;color:#d8b66e!important}
+.teacher-name-marker{
+ display:inline-block!important;margin:0!important;padding:3px 10px!important;
+ border:1px solid rgba(239,211,157,.55)!important;border-radius:8px!important;
+ background:linear-gradient(135deg,#e9cd91,#c99b50)!important;
+ color:#382313!important;font-size:clamp(18px,3vw,22px)!important;
+ font-weight:900!important;line-height:1.5!important;box-shadow:none!important;
+ text-shadow:none!important;
+}
+header .ghost{
+ grid-area:logout!important;align-self:center!important;justify-self:end!important;
+ min-height:42px!important;margin:0!important;padding:9px 16px!important;
+ border:1px solid rgba(235,210,158,.5)!important;border-radius:11px!important;
+ background:rgba(255,248,232,.07)!important;color:#f8edda!important;
+ font-size:14px!important;font-weight:800!important;white-space:nowrap!important;
+}
+header .ghost:hover{background:rgba(255,248,232,.14)!important}
+@media(max-width:560px){
+ header{padding:19px 13px 21px!important;border-radius:0 0 22px 22px!important}
+ header .wrap{grid-template-columns:minmax(0,1fr) auto!important;gap:13px 9px!important}
+ .brand.basma-brand{gap:9px!important}
+ .brand-seal{width:51px!important;height:51px!important;flex-basis:51px!important;border-radius:15px!important}
+ .brand-seal .fingerprint-logo{width:37px!important;height:37px!important}
+ .brand.basma-brand>span:last-child{font-size:35px!important}
+ header .ghost{font-size:12px!important;padding:8px 10px!important;min-height:38px!important}
+ .teacher-welcome{gap:6px 9px!important;padding:11px 12px!important}
+ .teacher-greeting{font-size:12px!important}
+ .teacher-role{font-size:11px!important}
+ .teacher-name-marker{font-size:18px!important}
+}
+</style>
 </head><body>
 <header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome"><span class="teacher-greeting">أهلاً بيك في لوحة التحكم</span><span class="teacher-role">مساحة المدرس</span><strong class="teacher-name-marker">مستر أحمد سمير</strong></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div>
