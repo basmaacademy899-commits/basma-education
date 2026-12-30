@@ -985,13 +985,17 @@ async function qbExtract(){
    if(!ocrLoaded){
     await qbLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
     if(!window.Tesseract)throw Error('تعذر تحميل أداة OCR. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.');
-    ocrWorker=await Tesseract.createWorker('ara+eng',1,{logger:m=>{if(m.status==='recognizing text')qbStatus('قراءة ضوئية OCR — الصفحة '+p+' ('+Math.round((m.progress||0)*100)+'٪)');}});
-    await ocrWorker.setParameters({tessedit_pageseg_mode:'6'});
+    ocrWorker=await Tesseract.createWorker('ara+eng',1,{logger:m=>{if(m.status==='recognizing text')qbStatus('قراءة ضوئية محسّنة OCR — الصفحة '+p+' ('+Math.round((m.progress||0)*100)+'٪)');}});
+    await ocrWorker.setParameters({tessedit_pageseg_mode:'3',preserve_interword_spaces:'1'});
     ocrLoaded=true;
    }
-   const viewport=page.getViewport({scale:1.5}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   const viewport=page.getViewport({scale:2}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
    await page.render({canvasContext:ctx,viewport}).promise;
+   // تحسين تباين صفحات الملزمة المصورة وتقليل أثر الخلفية والعلامة المائية قبل OCR.
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data;
+   for(let i=0;i<data.length;i+=4){const gray=Math.round(data[i]*.299+data[i+1]*.587+data[i+2]*.114);const value=gray<158?0:255;data[i]=data[i+1]=data[i+2]=value;}
+   ctx.putImageData(pixels,0,0);
    const result=await ocrWorker.recognize(canvas);pageText=result.data.text||'';method='ocr';canvas.width=canvas.height=1;
   }
   questionBankDraft.push(...qbParsePage(pageText,p,method));
