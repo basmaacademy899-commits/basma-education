@@ -1,5 +1,5 @@
-const CACHE_NAME = 'basma-shell-v23';
-const CORE = ['/basma-education/','/basma-education/index.html?v=cream-brown10','/basma-education/basma-student.html?v=cream-hero2','/basma-education/basma-teacher.html','/basma-education/manifest.webmanifest?v=8','/basma-education/icons/basma-icon.svg?v=8'];
+const CACHE_NAME = 'basma-shell-v24';
+const CORE = ['/basma-education/','/basma-education/index.html?v=cream-brown10','/basma-education/basma-student.html?v=cream-hero3','/basma-education/basma-teacher.html','/basma-education/manifest.webmanifest?v=8','/basma-education/icons/basma-icon.svg?v=8'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
