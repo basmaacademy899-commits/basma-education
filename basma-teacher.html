@@ -1015,7 +1015,8 @@ async function qbExtract(){
    ctx.putImageData(pixels,0,0);
    const result=await ocrWorker.recognize(canvas);pageText=result.data.text||'';method='ocr';canvas.width=canvas.height=1;
   }
-  questionBankSourceText += '\\n\\n[صفحة '+p+']\\n'+pageText;\n  questionBankDraft.push(...qbParsePage(pageText,p,method));
+  questionBankSourceText += '\n\n[صفحة '+p+']\n'+pageText;
+  questionBankDraft.push(...qbParsePage(pageText,p,method));
  }
  if(ocrWorker)await ocrWorker.terminate();
  questionBankDraft=questionBankDraft.slice(0,500);
