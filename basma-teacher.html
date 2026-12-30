@@ -1147,7 +1147,7 @@ async function loadQuestionBanks(selectId){
 }
 $('qbg_bank_select').addEventListener('change',()=>{
  const b=questionBanksCache.find(x=>x.id===$('qbg_bank_select').value);if(!b)return;
- $('qbg_grade').value=b.grade;$('qbg_subject').value=b.subject;$('qbg_unit').value=b.unit||'';
+ $('qbg_grade').value=b.grade;basmaSyncSubjectSelect('qbg_grade','qbg_subject');$('qbg_subject').value=b.subject;$('qbg_unit').value=b.unit||'';
  $('qbg_title').value='امتحان '+(b.bank_name||'البنك المحدد')+' العشوائي';
 });
 $('questionBankGenerator').querySelector('summary').addEventListener('click',()=>{setTimeout(()=>loadQuestionBanks(),100);});
@@ -1458,7 +1458,7 @@ function basmaSyncSubjectSelect(gradeId,subjectId){
  subject.innerHTML=choices.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
  subject.value=choices.some(x=>x[0]===current)?current:choices[0][0];
 }
-[['l_grade','l_subject'],['n_grade','n_subject'],['qb_grade','qb_subject'],['qbg_grade','qbg_subject'],['e_grade','e_subject'],['p_grade','p_subject']].forEach(([g,s])=>{
+[['l_grade','l_subject'],['n_grade','n_subject'],['ip_grade','ip_subject'],['qb_grade','qb_subject'],['qb_paste_grade','qb_paste_subject'],['qbg_grade','qbg_subject'],['ai_qb_grade','ai_qb_subject'],['e_grade','e_subject'],['p_grade','p_subject']].forEach(([g,s])=>{
  const grade=$(g);if(!grade)return;
  grade.addEventListener('change',()=>basmaSyncSubjectSelect(g,s));
  basmaSyncSubjectSelect(g,s);
