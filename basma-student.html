@@ -599,6 +599,88 @@ body:after{content:"";position:fixed;inset:11px;border:1px solid #d9b66c55;borde
 .primary-action,#submitExam{border-radius:14px!important;border:1px solid #d9b66c!important;box-shadow:0 8px 18px #6a472622!important}
 @media(max-width:620px){body:after{inset:6px;border-radius:18px}.student-hero .brand-seal{width:98px!important;height:98px!important;flex-basis:98px!important}.student-hero .brand-seal .fingerprint-logo{width:69px!important;height:69px!important}}
 
+
+/* BASMA STUDENT DASHBOARD — FULL LAYOUT REDESIGN */
+:root{--app-bg:#eee4d2;--surface:#fffaf1;--surface-2:#f4e8d2;--deep:#342116;--brown:#5a3923;--gold:#c69a51;--stroke:#ddc69e}
+html,body{background:#eee4d2!important}
+body{color:var(--deep)!important;background:radial-gradient(ellipse at 90% 0%,#e4c99355,transparent 32%),linear-gradient(180deg,#eee4d2 0%,#e6d7bd 100%)!important}
+body:after{inset:7px!important;border:1px solid #b98a4555!important;border-radius:22px!important}
+.student-hero{min-height:0!important;padding:24px 18px 74px!important;border-radius:0 0 34px 34px!important;background:radial-gradient(circle at 50% 0%,#8a643c55,transparent 44%),linear-gradient(125deg,#24160f,#49301f 62%,#6c4b2d)!important;box-shadow:0 18px 40px #39271930!important}
+.student-hero:before{opacity:.10!important}
+.student-hero:after{inset:10px!important;border-radius:0 0 27px 27px!important}
+.student-hero .hero-topline{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0 0 15px!important}
+.student-hero .brand.basma-brand{width:auto!important;flex-direction:row!important;align-items:center!important;gap:12px!important;margin:0!important;font-size:38px!important}
+.student-hero .brand-seal{width:58px!important;height:58px!important;flex:0 0 58px!important;box-shadow:0 0 0 4px #d9b66c20,0 0 0 7px #d9b66c55,0 8px 20px #120a0680,inset 0 2px 4px #fff9e4!important}
+.student-hero .brand-seal .fingerprint-logo{width:43px!important;height:43px!important}
+.student-hero .brand.basma-brand>span:last-child{font-size:39px!important}
+.student-hero .hero-edition{font-size:11px!important;padding:7px 10px!important}
+.student-hero .hero-message{max-width:680px!important;margin:22px auto 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important}
+.student-hero .hero-kicker{margin-bottom:8px!important;font-size:12px!important}
+.student-hero .hero-message .sub{align-items:center!important;gap:4px!important}
+.student-hero .hero-welcome{font-size:clamp(22px,5vw,30px)!important}
+.student-hero .hero-teacher-label{margin-top:8px!important;font-size:13px!important}
+.student-hero .hero-message .teacher-name-marker{font-size:clamp(27px,6vw,36px)!important;padding:4px 17px 6px!important;border-radius:12px!important}
+.student-hero .hero-message .teacher-caption{font-size:13px!important;margin-top:3px!important}
+.student-hero .hero-footnote{margin-top:11px!important;font-size:12px!important}
+.student-hero .logout{position:absolute!important;top:18px!important;left:18px!important;margin:0!important;padding:7px 11px!important;font-size:11px!important;border-radius:9px!important}
+main.wrap{max-width:1040px!important;margin-top:-35px!important;padding:0 16px 50px!important;position:relative!important;z-index:2}
+.welcome{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px 18px!important;padding:22px 24px!important;border-radius:22px!important;background:linear-gradient(135deg,#fffdf7,#f5e8d0)!important;border:1px solid #d7bd8d!important;box-shadow:0 13px 30px #3927191c!important}
+.welcome:after{content:""!important}
+.welcome:before{top:auto!important;bottom:13px!important;left:14px!important;width:54px!important;height:54px!important;border-color:#bd914b30!important}
+.welcome h1{font-size:clamp(21px,4vw,28px)!important;margin:0!important;color:#452b19!important}
+#studentMeta{font-size:13px!important;color:#806344!important;margin-top:4px!important}
+.stats{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:8px 0 0!important}
+.stats .stat:nth-child(1),.stats .stat:nth-child(2){display:flex!important}
+.stats .stat{min-height:68px!important;padding:11px 13px!important;border-radius:14px!important;background:linear-gradient(145deg,#f4e7ce,#ead6b2)!important;border:1px solid #d9c095!important;box-shadow:inset 0 1px #fff!important}
+.stats .stat b{font-size:19px!important;color:#4c301d!important}
+.stats .stat span{font-size:11px!important;color:#795b3d!important}
+.wallet-panel{display:block!important;margin:14px 0!important;padding:20px!important;border-radius:20px!important;background:linear-gradient(145deg,#fffaf0,#f1e1c3)!important;border:1px solid #d5b77f!important}
+.wallet-panel .section-heading{margin-bottom:10px!important}
+.wallet-panel h2{font-size:19px!important}
+.wallet-notice{font-size:13px!important;padding:10px 12px!important}
+.topup-form{background:#f7eddd!important;border-color:#dfc99f!important}
+.tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:17px 0 13px!important;padding:0!important}
+.tabs .tab,.tabs .tab[data-tab="subscriptions"]{display:flex!important;min-width:0!important;min-height:74px!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:10px 7px!important;border-radius:15px!important;background:linear-gradient(145deg,#fffaf0,#ead8b8)!important;color:#563920!important;border:1px solid #d5bb8c!important;box-shadow:0 5px 13px #39271912!important;font-size:13px!important;font-weight:900!important}
+.tabs .tab:before{width:29px!important;height:29px!important;border-radius:10px!important;background:#6b492b!important;color:#fff0d0!important;font-size:15px!important;box-shadow:none!important}
+.tabs .tab[data-tab="lectures"]:before{content:"▶"!important}
+.tabs .tab[data-tab="notes"]:before{content:"▤"!important}
+.tabs .tab[data-tab="exams"]:before{content:"✦"!important}
+.tabs .tab[data-tab="subscriptions"]:before{content:"◈"!important}
+.tabs .tab.active{background:linear-gradient(135deg,#795332,#422819)!important;color:#fff5df!important;border-color:#d6b36f!important;transform:translateY(-2px)!important;box-shadow:0 9px 19px #3927192b!important}
+.tabs .tab.active:before{background:#e3c17c!important;color:#432a18!important}
+#contentPanel,#examRunner{padding:22px!important;border-radius:21px!important;background:linear-gradient(145deg,#fffdf7,#f3e6cf)!important;border:1px solid #d6bd91!important;box-shadow:0 12px 28px #39271916!important}
+#contentPanel h2,#examRunner h2{font-size:21px!important;color:#482d1b!important;margin-bottom:15px!important}
+#items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+#items .item{padding:16px!important;border-radius:15px!important;background:#fffaf1!important;border:1px solid #e0cfad!important;box-shadow:0 5px 14px #3927190c!important}
+#items .item strong{font-size:16px!important;color:#432918!important}
+#items .item .muted{font-size:12px!important;color:#806648!important}
+#items .item button,#items .item a{border-radius:10px!important;background:#624027!important;color:#fff5e1!important}
+main>section:last-child{margin-top:14px!important;border-radius:16px!important;background:#e7d4b1!important}
+@media(max-width:620px){
+ body:after{inset:4px!important}
+ .student-hero{padding:17px 13px 59px!important}
+ .student-hero .hero-topline{align-items:center!important;gap:8px!important;padding-inline:0!important}
+ .student-hero .brand.basma-brand{font-size:31px!important;gap:9px!important}
+ .student-hero .brand-seal{width:49px!important;height:49px!important;flex-basis:49px!important}
+ .student-hero .brand-seal .fingerprint-logo{width:36px!important;height:36px!important}
+ .student-hero .brand.basma-brand>span:last-child{font-size:32px!important}
+ .student-hero .hero-edition{font-size:9px!important;padding:6px 7px!important}
+ .student-hero .logout{top:12px!important;left:12px!important;font-size:10px!important;padding:6px 8px!important}
+ .student-hero .hero-message{margin-top:21px!important}
+ main.wrap{padding-inline:11px!important;margin-top:-27px!important}
+ .welcome{grid-template-columns:1fr!important;padding:17px!important;gap:8px!important}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .stats .stat{min-height:65px!important;padding:9px 6px!important;align-items:center!important;text-align:center!important}
+ .stats .stat b{font-size:17px!important}
+ .stats .stat span{font-size:10px!important}
+ .wallet-panel{padding:15px!important}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .tabs .tab,.tabs .tab[data-tab="subscriptions"]{min-height:59px!important;flex-direction:row!important;font-size:12px!important}
+ #contentPanel,#examRunner{padding:15px!important}
+ #items{grid-template-columns:1fr!important}
+}
+@media(min-width:900px){#items{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
