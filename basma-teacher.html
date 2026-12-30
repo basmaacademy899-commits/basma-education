@@ -280,6 +280,13 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
 #questions .ask-teacher{align-self:flex-start;background:#fff;border:1px solid #d7c19a;color:#49301d}
 #questions .ask-message small{display:block;color:#81684c;margin-top:5px}
 
+#students .activity-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+#students .activity-stat{background:#fff8e9;border:1px solid #d8c19a;border-radius:13px;padding:12px;text-align:center;color:#49301d}
+#students .activity-stat b{display:block;font-size:23px;color:#80572d}
+#students .activity-stat span{font-size:12px;font-weight:700}
+#students .activity-metrics{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:#65472f;font-size:13px}
+#students .activity-student{background:#fffaf1;border:1px solid #e1cfad;border-radius:12px;padding:12px;margin:10px 0}
+@media(max-width:520px){#students .activity-summary{grid-template-columns:1fr 1fr}}
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -328,7 +335,7 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
 <button class="primary" id="savePrice">حفظ السعر</button><h3>الأسعار الحالية</h3><div id="priceList" class="muted">جاري التحميل...</div>
 </section>
 <section class="panel hidden" id="topups"><h2>طلبات شحن المحافظ</h2><div class="notice">لا توافق على أي طلب إلا بعد التأكد بنفسك من وصول التحويل في حساب فودافون كاش أو إنستاباي. الرقم المرجعي وحده ليس إثبات دفع.</div><div id="topupList" class="muted">جاري التحميل...</div></section>
-<section class="panel hidden" id="students"><h2>إدارة الطلاب</h2><div id="studentList" class="muted">جاري التحميل...</div></section>
+<section class="panel hidden" id="students"><h2>إدارة الطلاب ومتابعة الالتزام</h2><div class="notice">المحاضرات هنا تُحسب عند فتح الفيديو، وليس بمجرد تشغيله طوال مدته. وعدد الامتحانات مأخوذ من المحاولات المسجلة.</div><div id="studentActivitySummary" class="activity-summary"></div><button type="button" class="tab active" onclick="loadStudents()">تحديث بيانات المتابعة</button><div id="studentList" class="muted">جاري تحميل الطلاب...</div></section>
 <section class="panel hidden" id="notifications">
  <h2>إرسال تنبيه للطلاب</h2>
  <div class="notice">اكتب رسالة تظهر داخل حسابات الطلاب. يمكنك إرسالها لكل الطلاب النشطين أو لصف دراسي محدد. تنبيهات الامتحانات والمحاضرات والمذكرات المنشورة تُرسل تلقائيًا.</div>
@@ -502,10 +509,29 @@ async function loadTopups(){
 }
 window.reviewTopup=async(id,decision)=>{if(!confirm(decision==='approved'?'هل تحققت من وصول المبلغ فعلًا وتريد إضافة الرصيد؟':'هل تريد رفض طلب الشحن؟'))return;const {error}=await sb.rpc('review_wallet_topup',{p_request_id:id,p_decision:decision,p_admin_note:null});if(error){msg('تعذر تحديث الطلب: '+error.message);return}msg(decision==='approved'?'تم اعتماد الطلب وإضافة الرصيد.':'تم رفض الطلب.');await loadTopups()};
 async function loadStudents(){
- $('studentList').textContent='جاري تحميل بيانات الطلاب...';
- const {data,error}=await sb.from('profiles').select('id,full_name,phone,grade,status,created_at').order('created_at',{ascending:false});
- if(error){$('studentList').textContent='تعذر تحميل الطلاب: '+error.message;return}
- $('studentList').innerHTML=(data||[]).map(p=>`<div class="item"><b>${esc(p.full_name)}</b><div>${esc(p.phone)} · ${esc(p.grade)} · الحالة: ${esc(p.status)}</div>${p.status!=='active'?`<button class="primary small" onclick="setStudentStatus('${p.id}','active')">تفعيل الحساب</button>`:''}${p.status!=='suspended'?` <button class="primary small danger" onclick="setStudentStatus('${p.id}','suspended')">إيقاف الحساب</button>`:''}</div>`).join('')||'لا يوجد طلاب مسجلون.'}
+ const el=$('studentList');el.textContent='جاري تحميل بيانات المتابعة...';
+ const [pr,ar,er]=await Promise.all([
+  sb.from('profiles').select('id,full_name,phone,grade,status,created_at').order('created_at',{ascending:false}),
+  sb.from('exam_attempts').select('student_id,created_at').order('created_at',{ascending:false}).limit(5000),
+  sb.from('student_activity_events').select('student_id,activity_type,lecture_id,created_at').order('created_at',{ascending:false}).limit(5000)
+ ]);
+ if(pr.error||ar.error||er.error){el.textContent='تعذر تحميل المتابعة: '+(pr.error||ar.error||er.error).message;return;}
+ const profiles=pr.data||[],attempts=ar.data||[],events=er.data||[];
+ const stats=new Map();
+ const ensure=id=>{if(!stats.has(id))stats.set(id,{lectures:new Set(),attempts:0,last:null});return stats.get(id)};
+ for(const e of events){const x=ensure(e.student_id);if(e.activity_type==='lecture_open'&&e.lecture_id)x.lectures.add(e.lecture_id);if(!x.last||new Date(e.created_at)>new Date(x.last))x.last=e.created_at;}
+ for(const a of attempts){const x=ensure(a.student_id);x.attempts++;if(!x.last||new Date(a.created_at)>new Date(x.last))x.last=a.created_at;}
+ const now=Date.now(),week=7*24*60*60*1000;
+ const activeCount=profiles.filter(p=>{const d=stats.get(p.id)?.last;return d&&now-new Date(d).getTime()<=week}).length;
+ const neverCount=profiles.filter(p=>!stats.get(p.id)?.last).length;
+ $('studentActivitySummary').innerHTML=[
+  ['إجمالي الطلاب',profiles.length],['نشطون آخر 7 أيام',activeCount],['لا يوجد نشاط مسجل',neverCount]
+ ].map(([label,value])=>'<div class="activity-stat"><b>'+value+'</b><span>'+label+'</span></div>').join('');
+ const fmt=v=>v?new Date(v).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'لم يسجل نشاط بعد';
+ const rows=profiles.map(p=>{const x=stats.get(p.id)||{lectures:new Set(),attempts:0,last:null};const age=x.last?now-new Date(x.last).getTime():Infinity;const state=age<=week?'نشط آخر 7 أيام':age===Infinity?'لا يوجد نشاط':'يحتاج متابعة';return {...p,x,state,rank:(x.lectures.size*2)+x.attempts,lastMs:x.last?new Date(x.last).getTime():0};})
+ .sort((a,b)=>b.rank-a.rank||b.lastMs-a.lastMs);
+ el.innerHTML=rows.map(p=>'<div class="item activity-student"><b>'+esc(p.full_name)+'</b><div class="muted">'+esc(p.phone)+' · '+esc(p.grade)+' · حالة الحساب: '+esc(p.status)+'</div><div class="activity-metrics"><span>محاضرات فتحها: <b>'+p.x.lectures.size+'</b></span><span>محاولات امتحان: <b>'+p.x.attempts+'</b></span></div><div class="muted">آخر نشاط: '+fmt(p.x.last)+'</div><span class="tag">'+p.state+'</span><div>'+ (p.status!=='active'?'<button class="primary small" onclick="setStudentStatus(\''+p.id+'\',\'active\')">تفعيل الحساب</button>':'')+(p.status!=='suspended'?' <button class="primary small danger" onclick="setStudentStatus(\''+p.id+'\',\'suspended\')">إيقاف الحساب</button>':'')+'</div></div>').join('')||'لا يوجد طلاب مسجلون.';
+}
 window.setStudentStatus=async(id,status)=>{const {error}=await sb.from('profiles').update({status}).eq('id',id);if(error){msg('تعذر تحديث حالة الطالب: '+error.message);return}msg('تم تحديث حالة الطالب.');await loadStudents()};
 
 
