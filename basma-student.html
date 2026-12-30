@@ -1786,7 +1786,7 @@ window.markAllNotificationsRead=async function(){
 async function init(){
  const {data:{session},error}=await sb.auth.getSession();
  if(error||!session){location.replace('basma-auth.html');return}
- const uid=session.user.id;currentStudentId=uid;trackStudentActivity('login');
+ const uid=session.user.id;currentStudentId=uid;
  const [p,r,w]=await Promise.all([
   sb.from('profiles').select('full_name,phone,grade,status').eq('id',uid).single(),
   sb.from('user_roles').select('role').eq('user_id',uid).maybeSingle(),
@@ -1794,7 +1794,7 @@ async function init(){
  ]);
  if(p.error||!p.data){showNotice('تعذر تحميل بيانات الحساب. جرّب تسجيل الخروج والدخول مرة أخرى.');$('studentMeta').textContent=p.error?.message||'لا توجد بيانات ملف شخصي.';return}
  profile=p.data;
- if(r.data?.role==='teacher'){showNotice('هذا حساب مدرس. افتح لوحة المدرس بدل صفحة الطالب.');return}
+ if(r.data?.role==='teacher'){showNotice('هذا حساب مدرس. افتح لوحة المدرس بدل صفحة الطالب.');return}trackStudentActivity('login');
  $('greeting').textContent='أهلاً يا '+(profile.full_name||'طالب بَصمة');
  $('studentMeta').textContent=`${profile.grade||'الصف غير محدد'} · ${profile.phone||''}`;
  $('wallet').textContent=w.data?`${Number(w.data.balance).toFixed(2)} ${w.data.currency||'EGP'}`:'غير متاحة';
