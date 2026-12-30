@@ -1083,12 +1083,14 @@ $('qb_save').addEventListener('click',async()=>{
   const sourceName=isPdf?questionBankFile.name:'أسئلة ملصوقة يدويًا';
   const safeName=isPdf?questionBankFile.name.replace(/[^\p{L}\p{N}._-]/gu,'_').slice(-100):'pasted-text.txt';
   const path=isPdf?teacherId+'/'+importId+'/'+safeName:'pasted-text/'+teacherId+'/'+importId;
-  if(isPdf){const upload=await sb.storage.from('basma-question-bank-private').upload(path,questionBankFile,{contentType:'application/pdf',upsert:false});if(upload.error)throw upload.error;}
+  const sourceFile=isPdf?questionBankFile:new Blob([questionBankSourceText],{type:'text/plain;charset=utf-8'});
+  const sourceUpload=await sb.storage.from('basma-question-bank-private').upload(path,sourceFile,{contentType:isPdf?'application/pdf':'text/plain',upsert:false});
+  if(sourceUpload.error)throw sourceUpload.error;
   const imp=await sb.from('question_bank_imports').insert({id:importId,created_by:teacherId,file_name:sourceName,storage_path:path,grade,subject,unit,status:'completed',extracted_count:rows.length});
-  if(imp.error){if(isPdf)await sb.storage.from('basma-question-bank-private').remove([path]);throw imp.error;}
+  if(imp.error){await sb.storage.from('basma-question-bank-private').remove([path]);throw imp.error;}
   const payload=rows.map((q,i)=>({...q,import_id:importId,created_by:teacherId,grade,subject,unit,review_status:'approved',position:i}));
   const saved=await sb.from('question_bank_questions').insert(payload);
-  if(saved.error){await sb.from('question_bank_imports').delete().eq('id',importId);if(isPdf)await sb.storage.from('basma-question-bank-private').remove([path]);throw saved.error;}
+  if(saved.error){await sb.from('question_bank_imports').delete().eq('id',importId);await sb.storage.from('basma-question-bank-private').remove([path]);throw saved.error;}
   qbStatus('تم حفظ '+rows.length+' سؤالًا في بنك الأسئلة. انتقل للخطوة ٢؛ جهزت لك الصف والمادة والوحدة تلقائيًا.');$('qbg_grade').value=grade;$('qbg_subject').value=subject;$('qbg_unit').value=unit;$('qbg_title').value='امتحان '+(unit||basmaSubjectLabel(subject))+' العشوائي';$('questionBankGenerator').scrollIntoView({behavior:'smooth',block:'start'});
   $('qb_preview').innerHTML='<div class="notice">تم الحفظ بنجاح — '+rows.length+' سؤالًا · '+grade+' · '+basmaSubjectLabel(subject)+' · '+(unit||'بدون تحديد وحدة')+'</div>';
   b.classList.add('hidden');questionBankDraft=[];questionBankFile=null;questionBankSourceKind='pdf';$('qb_file').value='';$('qb_paste_text').value='';
