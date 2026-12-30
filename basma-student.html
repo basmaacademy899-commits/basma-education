@@ -1897,7 +1897,7 @@ async function submitCurrentExam(auto=false){
   else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
   else {$('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;const pct=Number(d.total)>0?100*Number(d.score)/Number(d.total):0;if(activeExam?.certificate_enabled&&pct>=Number(activeExam.certificate_min_percentage||80))$('examResult').innerHTML+=' <button type="button" class="tab active" onclick="downloadCurrentExamCertificate()">تنزيل شهادة التقدير</button>';window.lastCertificateResult={exam:activeExam,score:d.score,total:d.total,created_at:new Date().toISOString()};}
   $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');
-  const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes')render()}
+  const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes'||current==='rescue')render()}
   if(timerHandle)clearInterval(timerHandle);
  }catch(e){examSubmitting=false;$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false;renderExamQuestion()}
 }
