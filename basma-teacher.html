@@ -993,7 +993,7 @@ $('qb_save').addEventListener('click',async()=>{
   const saved=await sb.from('question_bank_questions').insert(payload);
   if(saved.error){await sb.from('question_bank_imports').delete().eq('id',importId);await sb.storage.from('basma-question-bank-private').remove([path]);throw saved.error;}
   qbStatus('تم اعتماد وحفظ '+rows.length+' سؤالًا في بنك الأسئلة. يمكنك الآن استخدامها عند إنشاء امتحان.');
-  $('qb_preview').innerHTML='<div class="notice">تم الحفظ بنجاح — '+rows.length+' سؤالًا · '+grade+' · '+(subject==='تاريخ'?'التاريخ':'الجغرافيا')+' · '+(unit||'بدون تحديد وحدة')+'</div>';
+  $('qb_preview').innerHTML='<div class="notice">تم الحفظ بنجاح — '+rows.length+' سؤالًا · '+grade+' · '+basmaSubjectLabel(subject)+' · '+(unit||'بدون تحديد وحدة')+'</div>';
   b.classList.add('hidden');questionBankDraft=[];questionBankFile=null;$('qb_file').value='';
  }catch(e){qbStatus('تعذر حفظ بنك الأسئلة: '+(e.message||String(e)));}finally{b.disabled=false;b.textContent='اعتماد الأسئلة المحددة وحفظها في البنك';}
 });
@@ -1050,14 +1050,14 @@ async function loadAll(){
    const result=await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة الاتصال بقاعدة البيانات. حدّث الصفحة وحاول مرة أخرى.')),12000))]);
    if(result.error)throw result.error;
    const rows=result.data||[];
-   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(x.subject)} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div><button type="button" class="primary danger small" onclick="deleteTeachingContent('${table}','${x.id}')">حذف ${table==='lectures'?'المحاضرة':'المذكرة'}</button></div>`).join('')||'لا توجد عناصر بعد.';
+   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(basmaSubjectLabel(x.subject))} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div><button type="button" class="primary danger small" onclick="deleteTeachingContent('${table}','${x.id}')">حذف ${table==='lectures'?'المحاضرة':'المذكرة'}</button></div>`).join('')||'لا توجد عناصر بعد.';
   }catch(e){el.textContent='تعذر تحميل القائمة: '+(e.message||String(e));}
  };
  await Promise.all([loadList('lectures','lectureList'),loadList('notes','noteList')]);
  try{
   const {data:exams,error}=await sb.from('exams').select('id,title,grade,subject,is_free,is_published,question_count,planned_question_count,planned_mcq_count,planned_essay_count,expires_at').order('position');
   if(error)throw error;
-  $('examList').innerHTML=(exams||[]).map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(x.subject)} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span> <span class="tag">اختيار: ${x.planned_mcq_count||0} · مقالي: ${x.planned_essay_count||0}</span></div><button type="button" class="primary danger small" onclick="deleteExam('${x.id}')">حذف الاختبار</button></div>`).join('')||'لا توجد امتحانات بعد.';
+  $('examList').innerHTML=(exams||[]).map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(basmaSubjectLabel(x.subject))} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span> <span class="tag">اختيار: ${x.planned_mcq_count||0} · مقالي: ${x.planned_essay_count||0}</span></div><button type="button" class="primary danger small" onclick="deleteExam('${x.id}')">حذف الاختبار</button></div>`).join('')||'لا توجد امتحانات بعد.';
   $('q_exam').innerHTML='<option value="">اختر امتحانًا</option>'+(exams||[]).map(x=>`<option value="${x.id}">${esc(x.title)} — ${esc(displayGrade(x.grade))}</option>`).join('');
  }catch(e){$('examList').textContent='تعذر تحميل الامتحانات: '+(e.message||String(e));}
 }
@@ -1197,6 +1197,23 @@ window.deleteTeacherNotice=async function(id){
  if(error){msg('تعذر حذف التنبيه: '+error.message);return;}
  msg('تم حذف التنبيه.');await loadTeacherNotifications();
 };
+
+
+function basmaIsPrepGrade(grade){return /الإعدادي/.test(grade||'');}
+function basmaSubjectLabel(subject){return subject==='دراسات'?'الدراسات الاجتماعية':subject==='تاريخ'?'التاريخ':subject==='جغرافيا'?'الجغرافيا':subject||'';}
+function basmaSyncSubjectSelect(gradeId,subjectId){
+ const grade=$(gradeId),subject=$(subjectId);if(!grade||!subject)return;
+ const current=subject.value;
+ const prep=basmaIsPrepGrade(grade.value);
+ const choices=prep?[['دراسات','الدراسات الاجتماعية']]:[['تاريخ','التاريخ'],['جغرافيا','الجغرافيا']];
+ subject.innerHTML=choices.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
+ subject.value=choices.some(x=>x[0]===current)?current:choices[0][0];
+}
+[['l_grade','l_subject'],['n_grade','n_subject'],['qb_grade','qb_subject'],['qbg_grade','qbg_subject'],['e_grade','e_subject'],['p_grade','p_subject']].forEach(([g,s])=>{
+ const grade=$(g);if(!grade)return;
+ grade.addEventListener('change',()=>basmaSyncSubjectSelect(g,s));
+ basmaSyncSubjectSelect(g,s);
+});
 
 $('logout').onclick=async()=>{await sb.auth.signOut();location.href='basma-auth.html'};init().catch(e=>msg(e.message));
 </script>
