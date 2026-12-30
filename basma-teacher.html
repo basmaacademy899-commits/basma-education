@@ -379,16 +379,15 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function showTeacherTab(id){const allowed=['lectures','notes','exams','prices','topups','students'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
 async function init(){const {data:{session}}=await sb.auth.getSession();if(!session){location.href='basma-auth.html';return}teacherId=session.user.id;const {data:role,error}=await sb.from('user_roles').select('role').eq('user_id',teacherId).maybeSingle();if(error||role?.role!=='teacher'){msg('تعذر تأكيد صلاحية المدرس: '+(error?.message||('الدور الحالي: '+(role?.role||'غير مسجل')))+'. جرّب تسجيل الخروج ثم الدخول بحساب المدرس.');return}const jobs=[loadAll(),loadPrices(),loadTopups()];loadStudents();await Promise.allSettled(jobs)}
 async function deleteExam(examId){
- if(!examId||!confirm('هل أنت متأكد من حذف هذا الاختبار نهائيًا؟ سيتم حذف أسئلته ومحاولات البدء غير المسلّمة فقط.'))return;
+ if(!examId)return;
+ const confirmed=confirm('تحذير مهم: حذف هذا الامتحان نهائيًا سيحذف جميع أسئلته ومحاولات الطلاب وإجاباتهم ودرجاتهم وتعليقات التصحيح، ولا يمكن استعادتها. هل تريد المتابعة؟');
+ if(!confirmed)return;
  try{
-  const check=await sb.from('exam_attempts').select('id').eq('exam_id',examId).limit(1);
-  if(check.error)throw check.error;
-  if((check.data||[]).length){msg('لا يمكن حذف هذا الاختبار لوجود محاولة طالب مسجلة.');return;}
   const result=await sb.from('exams').delete().eq('id',examId);
   if(result.error)throw result.error;
-  msg('تم حذف الاختبار بنجاح.');
+  msg('تم حذف الامتحان وكل المحاولات والدرجات المرتبطة به.');
   await loadAll();
- }catch(e){msg('تعذر حذف الاختبار: '+(e.message||String(e)));}
+ }catch(e){msg('تعذر حذف الامتحان: '+(e.message||String(e)));}
 }
 window.deleteExam=deleteExam;
 async function loadAll(){
