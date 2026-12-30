@@ -1661,6 +1661,67 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 .student-content-body .tabs .tab.active .tab-icon{background:linear-gradient(145deg,#e8cc91,#c99b50)!important;color:#432a18!important;border-color:#b98b49!important}
 @media(min-width:760px){.student-content-body .tab-group{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:360px){.student-content-body .tab-group{column-gap:6px!important;padding:12px 7px 9px!important}.student-content-body .tabs .tab{min-height:88px!important}.student-content-body .tabs .tab .tab-icon{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}.student-content-body .tabs .tab .tab-label{font-size:15px!important}}
+
+<style id="student-icons-final-polish">
+/* Final visual polish for the student dashboard icon groups */
+.student-content-body .tab-group{
+  position:relative!important;
+  overflow:hidden!important;
+  background:linear-gradient(150deg,#fffaf0 0%,#f5ead6 100%)!important;
+  border:1px solid rgba(176,139,81,.48)!important;
+  border-radius:20px!important;
+  padding:16px 13px 13px!important;
+  box-shadow:0 7px 20px rgba(67,42,24,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.student-content-body .tab-group:before{
+  content:""!important;position:absolute!important;top:0!important;right:18px!important;width:54px!important;height:3px!important;
+  border-radius:0 0 8px 8px!important;background:linear-gradient(90deg,#d8bd83,#a97935)!important;
+}
+.student-content-body .tab-group-title{
+  position:relative!important;margin-bottom:7px!important;padding:1px 3px 11px!important;
+  color:#55351f!important;font-size:17px!important;font-weight:950!important;letter-spacing:.1px!important;
+}
+.student-content-body .tabs .tab{
+  position:relative!important;min-height:102px!important;padding:10px 5px 9px!important;
+  gap:9px!important;border-radius:15px!important;transition:background .18s ease,transform .18s ease!important;
+}
+.student-content-body .tabs .tab .tab-icon{
+  width:49px!important;height:49px!important;min-width:49px!important;flex-basis:49px!important;
+  border:1.5px solid #c5a16a!important;
+  background:linear-gradient(145deg,#fff7e7 0%,#e8d3aa 100%)!important;
+  color:#68472b!important;
+  box-shadow:0 4px 9px rgba(92,61,31,.13),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.student-content-body .tabs .tab .tab-icon svg{
+  width:24px!important;height:24px!important;stroke-width:2!important;
+}
+.student-content-body .tabs .tab .tab-label{
+  color:#4d321f!important;font-size:16px!important;font-weight:900!important;line-height:1.5!important;
+  text-shadow:0 .3px 0 rgba(255,255,255,.65)!important;
+}
+.student-content-body .tabs .tab.active{
+  background:linear-gradient(145deg,rgba(215,184,124,.2),rgba(201,166,110,.08))!important;
+  outline:1px solid rgba(178,137,69,.23)!important;
+}
+.student-content-body .tabs .tab.active .tab-icon{
+  background:linear-gradient(145deg,#f4dfad 0%,#c99b50 100%)!important;
+  border-color:#a87936!important;color:#432a18!important;
+  box-shadow:0 5px 12px rgba(128,87,37,.22),inset 0 1px 0 rgba(255,255,255,.65)!important;
+}
+@media(hover:hover){
+ .student-content-body .tabs .tab:not(.active):hover{
+  background:rgba(201,166,110,.12)!important;transform:translateY(-2px)!important;
+ }
+ .student-content-body .tabs .tab:not(.active):hover .tab-icon{
+  box-shadow:0 6px 13px rgba(92,61,31,.18)!important;border-color:#ad854c!important;
+ }
+}
+@media(max-width:360px){
+ .student-content-body .tabs .tab{min-height:96px!important}
+ .student-content-body .tabs .tab .tab-icon{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important}
+ .student-content-body .tabs .tab .tab-icon svg{width:22px!important;height:22px!important}
+}
+</style>
 </style>
 </head>
 <body>
