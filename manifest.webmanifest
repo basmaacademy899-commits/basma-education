@@ -13,13 +13,13 @@
   "theme_color": "#49301f",
   "icons": [
     {
-      "src": "icons/basma-icon.svg?v=6",
+      "src": "icons/basma-icon.svg?v=7",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icons/basma-icon.svg?v=6",
+      "src": "icons/basma-icon.svg?v=7",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
