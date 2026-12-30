@@ -486,6 +486,8 @@ button.primary:hover,.teacher-nav .tab:hover{filter:brightness(1.04)!important}
 #questions .item>b{display:block!important;color:#4a2c1b!important;font-size:16px!important;font-weight:1000!important;margin-bottom:5px!important}
 #questions .item>.muted{display:inline-block!important;padding:5px 9px!important;margin:5px 0 8px!important;border-radius:8px!important;background:#e8d7b8!important;color:#63452b!important;border:1px solid #c9aa7b!important;font-weight:800!important}
 
+
+.lecture-step-title .lecture-step-copy{display:grid;gap:3px;flex:1;min-width:0}
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -653,7 +655,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <section class="panel lecture-panel" id="lectures">
 <div class="lecture-heading"><div><span class="lecture-kicker">استوديو المحتوى</span><h2>إضافة محاضرة فيديو</h2><p>امشِ مع الخطوات بالترتيب، وكل البيانات هتتحفظ في نفس المحاضرة.</p></div><span class="lecture-heading-icon" aria-hidden="true">▶</span></div>
 <details class="teacher-accordion lecture-step">
-<summary class="lecture-step-title"><span>١</span><div><b>بيانات المحاضرة</b><small>اكتب العنوان وحدد الصف والمادة والوحدة.</small></summary></div>
+<summary class="lecture-step-title"><span>١</span><span class="lecture-step-copy"><b>بيانات المحاضرة</b><small>اكتب العنوان وحدد الصف والمادة والوحدة.</small></span></summary>
 <div class="grid">
 <div><label for="l_title">عنوان المحاضرة</label><input id="l_title" placeholder="مثال: الدرس الأول — قيام الحضارة"></div>
 <div><label for="l_grade">الصف الدراسي</label><select id="l_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div>
@@ -661,14 +663,14 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <div><label for="l_unit">الوحدة أو الباب</label><input id="l_unit" placeholder="مثال: الوحدة الأولى"></div>
 </div></details>
 <details class="teacher-accordion lecture-step">
-<summary class="lecture-step-title"><span>٢</span><div><b>إضافة الفيديو</b><small>اختر طريقة واحدة فقط: رابط فيديو أو ملف من الموبايل.</small></summary></div>
+<summary class="lecture-step-title"><span>٢</span><span class="lecture-step-copy"><b>إضافة الفيديو</b><small>اختر طريقة واحدة فقط: رابط فيديو أو ملف من الموبايل.</small></span></summary>
 <div class="grid">
 <div class="lecture-source"><label for="l_url">رابط الفيديو</label><input id="l_url" type="url" placeholder="الصق رابط YouTube أو رابط الفيديو"><small>استخدم الرابط لو الفيديو مرفوع بالفعل.</small></div>
 <div class="lecture-source"><label for="l_file">رفع فيديو من الموبايل</label><input id="l_file" type="file" accept="video/*"><small>حتى 50 ميجابايت. الأفضل MP4، ويمكن MOV أو WebM.</small></div>
 <div><label for="l_minutes">مدة الفيديو بالدقائق</label><input id="l_minutes" type="number" min="0" step="0.01" value="0"></div>
 </div></details>
 <details class="teacher-accordion lecture-step">
-<summary class="lecture-step-title"><span>٣</span><div><b>الوصف وإعدادات النشر</b><small>أضف وصفًا، وحدد من يستطيع مشاهدة المحاضرة.</small></summary></div>
+<summary class="lecture-step-title"><span>٣</span><span class="lecture-step-copy"><b>الوصف وإعدادات النشر</b><small>أضف وصفًا، وحدد من يستطيع مشاهدة المحاضرة.</small></span></summary>
 <label for="l_desc">وصف مختصر للمحاضرة</label><textarea id="l_desc" placeholder="اكتب ملخصًا بسيطًا لما سيتعلمه الطالب في المحاضرة..."></textarea>
 <div class="lecture-options"><label><input id="l_free" type="checkbox" checked style="width:auto"> محتوى مجاني</label><label><input id="l_pub" type="checkbox" checked style="width:auto"> نشر للطلاب فور الحفظ</label></div>
 <button class="primary lecture-save" id="saveLecture" type="button"><span aria-hidden="true">✓</span> حفظ المحاضرة ونشرها</button>
