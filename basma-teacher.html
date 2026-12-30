@@ -766,7 +766,24 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <div class="qb-actions"><button type="button" class="primary" id="qb_extract">استخراج الأسئلة ومعاينتها</button><button type="button" class="primary hidden" id="qb_save">اعتماد الأسئلة وحفظها في البنك</button></div>
 <div id="qb_status" class="notice" style="margin-top:12px">اختر ملف PDF ثم اضغط استخراج الأسئلة.</div>
 <div id="qb_preview"></div>
-</details></section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0"><h3 style="margin-top:0">🎲 الخطوة ٢: إنشاء امتحان عشوائي</h3><p class="muted">بعد حفظ الأسئلة في بنك الأسئلة، اختَر الصف والمادة وعدد الأسئلة فقط. المنصة تسحب عشوائيًا من الأسئلة المكتملة والمعتمدة.</p><div class="grid"><div><label>عنوان الامتحان</label><input id="qbg_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="qbg_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="qbg_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label>الوحدة (اختياري)</label><input id="qbg_unit" placeholder="اتركها فارغة للسحب من كل الوحدات"></div><div><label>مدة الامتحان بالدقائق</label><input id="qbg_minutes" type="number" min="1" value="30"></div><div><label>إجمالي عدد الأسئلة</label><input id="qbg_total" type="number" min="1" max="100" value="10"></div></div><label>وصف أو تعليمات للطلاب (اختياري)</label><textarea id="qbg_desc" placeholder="تعليمات الامتحان..."></textarea><div class="notice" style="margin:12px 0"><label><input id="qbg_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين</label><div class="grid"><div><label>الحد الأدنى للشهادة (%)</label><input id="qbg_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="qbg_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div><div class="grid"><label><input id="qbg_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="qbg_pub" type="checkbox" checked style="width:auto"> نشر للطلاب فورًا</label></div><div class="notice" id="qbg_status">أولًا احفظ أسئلة الملزمة في بنك الأسئلة. لو البنك جاهز، ابدأ باختيار الصف والمادة.</div><button type="button" class="primary" id="qbg_create">إنشاء الامتحان العشوائي</button></section></section><details class="exam-accordion"><summary><span>١. بيانات الامتحان الأساسية</span><small>العنوان والصف والمادة</small></summary><div class="grid"><div><label>عنوان الامتحان</label><input id="e_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="e_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="e_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div></div></details><details class="exam-accordion"><summary><span>٢. المدة وعدد الأسئلة</span><small>افتح لتحديد الوقت وتوزيع الأسئلة</small></summary><div class="grid"><div><label>المدة بالدقائق</label><input id="e_minutes" type="number" min="1" value="30"></div><div><label>عدد أسئلة الاختيار من متعدد</label><input id="e_mcq_count" type="number" min="0" step="1" value="8"></div><div><label>عدد الأسئلة المقالية</label><input id="e_essay_count" type="number" min="0" step="1" value="2"></div><div><label>موعد انتهاء إتاحة الامتحان</label><input id="e_expires_at" type="datetime-local"><small>حدد اليوم والساعة التي يختفي بعدها الامتحان من حسابات الطلاب. اتركه فارغًا ليظل متاحًا بدون انتهاء.</small></div></div></details><details class="exam-accordion"><summary><span>٣. الوصف وإعدادات النشر</span><small>التعليمات والمجانية والإتاحة</small></summary><label>وصف الامتحان</label><textarea id="e_desc"></textarea><label><input id="e_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="e_pub" type="checkbox" checked style="width:auto"> نشر للطلاب</label><div class="notice" style="margin:12px 0"><label><input id="e_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين في هذا الامتحان</label><div class="grid"><div><label>الحد الأدنى للحصول على الشهادة (%)</label><input id="e_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="e_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div></details><button class="primary" id="saveExam">إنشاء الامتحان</button><h3>الامتحانات الحالية</h3><div id="examList" class="muted">جاري التحميل...</div>
+</details></section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0"><h3 style="margin-top:0">🎲 الخطوة ٢: إنشاء امتحان عشوائي</h3><p class="muted">بعد حفظ الأسئلة في بنك الأسئلة، اختَر الصف والمادة وعدد الأسئلة فقط. المنصة تسحب عشوائيًا من الأسئلة المكتملة والمعتمدة.</p><div class="grid"><div><label>عنوان الامتحان</label><input id="qbg_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="qbg_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="qbg_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label>الوحدة (اختياري)</label><input id="qbg_unit" placeholder="اتركها فارغة للسحب من كل الوحدات"></div><div><label>مدة الامتحان بالدقائق</label><input id="qbg_minutes" type="number" min="1" value="30"></div><div><label>إجمالي عدد الأسئلة</label><input id="qbg_total" type="number" min="1" max="100" value="10"></div></div><label>وصف أو تعليمات للطلاب (اختياري)</label><textarea id="qbg_desc" placeholder="تعليمات الامتحان..."></textarea><div class="notice" style="margin:12px 0"><label><input id="qbg_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين</label><div class="grid"><div><label>الحد الأدنى للشهادة (%)</label><input id="qbg_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="qbg_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div><div class="grid"><label><input id="qbg_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="qbg_pub" type="checkbox" checked style="width:auto"> نشر للطلاب فورًا</label></div><div class="notice" id="qbg_status">أولًا احفظ أسئلة الملزمة في بنك الأسئلة. لو البنك جاهز، ابدأ باختيار الصف والمادة.</div><button type="button" class="primary" id="qbg_create">إنشاء الامتحان العشوائي</button></section>
+<section class="panel" id="aiQuestionGenerator" style="background:linear-gradient(145deg,#fffaf0,#f5ead5);border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0">
+<h3 style="margin-top:0">✨ الخطوة ٣: توليد أسئلة جديدة بالذكاء الاصطناعي</h3>
+<p class="muted">استخدم نص الملزمة الذي استخرجته في الخطوة ١، أو الصق نص الدرس هنا. الذكاء الاصطناعي ينشئ أسئلة جديدة من النص فقط، ثم تراجعها قبل إضافتها لبنك الأسئلة.</p>
+<div class="grid">
+ <div><label>الصف</label><select id="ai_qb_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div>
+ <div><label>المادة</label><select id="ai_qb_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div>
+ <div><label>الوحدة / الدرس</label><input id="ai_qb_unit" placeholder="مثال: الوحدة الثانية"></div>
+ <div><label>عدد الأسئلة</label><input id="ai_qb_count" type="number" min="3" max="30" value="10"></div>
+ <div><label>مستوى الصعوبة</label><select id="ai_qb_difficulty"><option value="mixed">متنوع</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div>
+</div>
+<button type="button" class="primary" id="ai_qb_use_extracted" style="margin:8px 0">استخدام نص الملزمة المستخرج في الخطوة ١</button>
+<label>نص الملزمة أو الدرس</label><textarea id="ai_qb_source" rows="8" placeholder="استخرج صفحات الملزمة أولًا، أو الصق نص الدرس هنا..."></textarea>
+<div class="notice" id="ai_qb_status">ميزة التوليد تستخدم نموذجًا مجانيًا بحدود استخدام يومية. لن تُحفظ الأسئلة إلا بعد مراجعتك واعتمادك.</div>
+<button type="button" class="primary" id="ai_qb_generate">توليد الأسئلة</button>
+<div id="ai_qb_preview"></div>
+<button type="button" class="primary hidden" id="ai_qb_save" style="margin-top:12px">اعتماد الأسئلة وحفظها في بنك الأسئلة</button>
+</section></section><details class="exam-accordion"><summary><span>١. بيانات الامتحان الأساسية</span><small>العنوان والصف والمادة</small></summary><div class="grid"><div><label>عنوان الامتحان</label><input id="e_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="e_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="e_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div></div></details><details class="exam-accordion"><summary><span>٢. المدة وعدد الأسئلة</span><small>افتح لتحديد الوقت وتوزيع الأسئلة</small></summary><div class="grid"><div><label>المدة بالدقائق</label><input id="e_minutes" type="number" min="1" value="30"></div><div><label>عدد أسئلة الاختيار من متعدد</label><input id="e_mcq_count" type="number" min="0" step="1" value="8"></div><div><label>عدد الأسئلة المقالية</label><input id="e_essay_count" type="number" min="0" step="1" value="2"></div><div><label>موعد انتهاء إتاحة الامتحان</label><input id="e_expires_at" type="datetime-local"><small>حدد اليوم والساعة التي يختفي بعدها الامتحان من حسابات الطلاب. اتركه فارغًا ليظل متاحًا بدون انتهاء.</small></div></div></details><details class="exam-accordion"><summary><span>٣. الوصف وإعدادات النشر</span><small>التعليمات والمجانية والإتاحة</small></summary><label>وصف الامتحان</label><textarea id="e_desc"></textarea><label><input id="e_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="e_pub" type="checkbox" checked style="width:auto"> نشر للطلاب</label><div class="notice" style="margin:12px 0"><label><input id="e_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين في هذا الامتحان</label><div class="grid"><div><label>الحد الأدنى للحصول على الشهادة (%)</label><input id="e_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="e_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div></details><button class="primary" id="saveExam">إنشاء الامتحان</button><h3>الامتحانات الحالية</h3><div id="examList" class="muted">جاري التحميل...</div>
 <div class="panel" style="background:#f7efdf;margin-top:18px">
 <h3>إعداد أسئلة الامتحان</h3>
 <label>اختر الامتحان</label><select id="q_exam"><option value="">اختر امتحانًا</option></select>
@@ -922,7 +939,7 @@ async function deleteTeachingContent(table,id){
 window.deleteTeachingContent=deleteTeachingContent;
 
 /* BASMA QUESTION BANK — PDF text extraction + OCR + teacher review */
-let questionBankDraft=[], questionBankFile=null;
+let questionBankDraft=[], questionBankFile=null, questionBankSourceText='', aiQuestionDraft=[];
 function qbStatus(message){const el=$('qb_status');if(el)el.textContent=message;}
 function qbLoadScript(src){
  return new Promise((resolve,reject)=>{
@@ -964,7 +981,7 @@ async function qbExtract(){
  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('الملف لازم يكون PDF.');
  if(file.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
  if(!$('qb_grade').value)throw Error('اختر الصف أولًا.');
- questionBankFile=file;questionBankDraft=[];
+ questionBankFile=file;questionBankDraft=[];questionBankSourceText='';
  qbStatus('جاري فتح الملف والتحقق من نطاق الصفحات المحدد...');
  await qbLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
  if(!window.pdfjsLib)throw Error('تعذر تهيئة قارئ PDF.');
@@ -998,7 +1015,7 @@ async function qbExtract(){
    ctx.putImageData(pixels,0,0);
    const result=await ocrWorker.recognize(canvas);pageText=result.data.text||'';method='ocr';canvas.width=canvas.height=1;
   }
-  questionBankDraft.push(...qbParsePage(pageText,p,method));
+  questionBankSourceText += '\\n\\n[صفحة '+p+']\\n'+pageText;\n  questionBankDraft.push(...qbParsePage(pageText,p,method));
  }
  if(ocrWorker)await ocrWorker.terminate();
  questionBankDraft=questionBankDraft.slice(0,500);
@@ -1063,6 +1080,76 @@ $('qbg_create').addEventListener('click',async()=>{
   await pushNoticeForSource('exams',examId);say('تم إنشاء الامتحان بنجاح من '+selected.length+' سؤال عشوائي.');msg('تم إنشاء الامتحان العشوائي بنجاح.');$('qbg_title').value='';$('qbg_desc').value='';await loadAll();
  }catch(e){say('تعذر إنشاء الامتحان: '+(e.message||String(e)));msg('تعذر إنشاء الامتحان: '+(e.message||String(e)));}
  finally{button.disabled=false;button.textContent='إنشاء الامتحان العشوائي';}
+});
+
+
+/* AI question generation: source-grounded drafts reviewed by the teacher before saving */
+function aiQuestionStatus(message){const el=$('ai_qb_status');if(el)el.textContent=message;}
+function aiRenderDraft(){
+ const box=$('ai_qb_preview'),save=$('ai_qb_save');if(!box||!save)return;
+ if(!aiQuestionDraft.length){box.innerHTML='';save.classList.add('hidden');return;}
+ box.innerHTML='<div class="notice">تم إنشاء '+aiQuestionDraft.length+' سؤالًا. راجع كل سؤال والاختيارات والإجابة والشرح قبل الاعتماد.</div>'+aiQuestionDraft.map((q,i)=>'<article class="qb-question ai-q-card" data-ai-index="'+i+'"><div class="qb-meta"><b>سؤال مولّد '+(i+1)+' · '+esc(q.difficulty==='easy'?'سهل':q.difficulty==='hard'?'صعب':'متوسط')+'</b></div><label>نص السؤال</label><textarea class="ai-q-text">'+esc(q.question_text)+'</textarea><label>الاختيارات الأربعة</label><div class="qb-options">'+[0,1,2,3].map(k=>'<input class="ai-q-option" data-option="'+k+'" value="'+esc(q.options[k]||'')+'" placeholder="الاختيار '+(k+1)+'">').join('')+'</div><label>الإجابة الصحيحة</label><select class="ai-q-answer">'+[0,1,2,3].map(k=>'<option value="'+k+'" '+(q.correct_index===k?'selected':'')+'>الاختيار '+(k+1)+'</option>').join('')+'</select><label>سبب صحة الإجابة (للمراجعة)</label><textarea class="ai-q-explanation" rows="2">'+esc(q.explanation||'')+'</textarea></article>').join('');
+ save.classList.remove('hidden');
+}
+$('ai_qb_use_extracted').addEventListener('click',()=>{
+ if(!questionBankSourceText.trim()){aiQuestionStatus('استخرج صفحات الملزمة أولًا من الخطوة ١، ثم اضغط هنا.');return;}
+ $('ai_qb_source').value=questionBankSourceText.slice(0,24000);
+ if($('qb_grade').value)$('ai_qb_grade').value=$('qb_grade').value;
+ $('ai_qb_subject').value=$('qb_subject').value;
+ $('ai_qb_unit').value=val('qb_unit');
+ aiQuestionStatus('تم نقل نص الصفحات المستخرجة. راجع النص ثم اضغط «توليد الأسئلة».');
+});
+$('ai_qb_generate').addEventListener('click',async()=>{
+ const b=$('ai_qb_generate');
+ try{
+  const source_text=val('ai_qb_source'),grade=$('ai_qb_grade').value,subject=$('ai_qb_subject').value,unit=val('ai_qb_unit'),count=Number($('ai_qb_count').value),difficulty=$('ai_qb_difficulty').value;
+  if(!grade)throw Error('اختر الصف أولًا.');
+  if(source_text.length<250)throw Error('أضف نصًا كافيًا من الملزمة أو الدرس (250 حرفًا على الأقل).');
+  if(source_text.length>24000)throw Error('النص أطول من الحد المسموح. استخدم صفحات أقل.');
+  if(!Number.isInteger(count)||count<3||count>30)throw Error('عدد الأسئلة يجب أن يكون من 3 إلى 30.');
+  b.disabled=true;b.textContent='جاري التوليد...';aiQuestionStatus('جاري إنشاء الأسئلة من النص المحدد. قد يستغرق الأمر قليلًا...');
+  $('ai_qb_save').classList.add('hidden');$('ai_qb_preview').innerHTML='';
+  const {data,error}=await sb.functions.invoke('basma-generate-questions',{body:{source_text,grade,subject,unit,count,difficulty}});
+  if(error)throw error;
+  if(data?.error)throw Error(data.error);
+  aiQuestionDraft=Array.isArray(data?.questions)?data.questions:[];
+  if(!aiQuestionDraft.length)throw Error('لم يتم إنشاء أسئلة مكتملة. جرّب نصًا آخر.');
+  aiRenderDraft();
+  aiQuestionStatus('تم إنشاء '+aiQuestionDraft.length+' سؤالًا. راجعها الآن؛ لم تُحفظ أو تُنشر للطلاب بعد.');
+ }catch(e){
+  const message=e?.message||String(e);
+  aiQuestionStatus('تعذر التوليد: '+message);
+ }finally{b.disabled=false;b.textContent='توليد الأسئلة';}
+});
+$('ai_qb_save').addEventListener('click',async()=>{
+ const b=$('ai_qb_save');
+ try{
+  if(!teacherId)throw Error('جلسة المدرس غير جاهزة. حدّث الصفحة وسجّل الدخول.');
+  const grade=$('ai_qb_grade').value,subject=$('ai_qb_subject').value,unit=val('ai_qb_unit'),cards=[...$('ai_qb_preview').querySelectorAll('.ai-q-card')],rows=[];
+  for(const card of cards){
+   const question_text=card.querySelector('.ai-q-text').value.trim();
+   const options=[...card.querySelectorAll('.ai-q-option')].map(x=>x.value.trim());
+   const correct_index=Number(card.querySelector('.ai-q-answer').value);
+   const explanation=card.querySelector('.ai-q-explanation').value.trim();
+   if(!question_text)throw Error('يوجد سؤال بدون نص.');
+   if(options.length!==4||options.some(x=>!x)||new Set(options).size!==4)throw Error('كل سؤال لازم يحتوي على أربعة اختيارات مختلفة ومكتملة.');
+   if(!Number.isInteger(correct_index)||correct_index<0||correct_index>3)throw Error('حدد الإجابة الصحيحة لكل سؤال.');
+   rows.push({question_text,question_type:'mcq',options,correct_index,explanation,points:1,extraction_method:'ai',review_status:'approved',position:rows.length});
+  }
+  if(!rows.length)throw Error('لا توجد أسئلة لاعتمادها.');
+  b.disabled=true;b.textContent='جاري الحفظ...';aiQuestionStatus('جاري حفظ الأسئلة المعتمدة في بنك الأسئلة...');
+  const importId=crypto.randomUUID();
+  const imp=await sb.from('question_bank_imports').insert({id:importId,created_by:teacherId,file_name:'أسئلة مولدة بالذكاء الاصطناعي',storage_path:'ai-generated/'+teacherId+'/'+importId,grade,subject,unit,status:'completed',extracted_count:rows.length});
+  if(imp.error)throw imp.error;
+  const payload=rows.map(q=>({...q,import_id:importId,created_by:teacherId,grade,subject,unit,page_number:null,confidence:null}));
+  const saved=await sb.from('question_bank_questions').insert(payload);
+  if(saved.error){await sb.from('question_bank_imports').delete().eq('id',importId);throw saved.error;}
+  $('qbg_grade').value=grade;$('qbg_subject').value=subject;$('qbg_unit').value=unit;
+  aiQuestionStatus('تم اعتماد وحفظ '+rows.length+' سؤالًا في بنك الأسئلة. يمكنك الآن إنشاء امتحان عشوائي من الخطوة ٢.');
+  msg('تم حفظ الأسئلة الجديدة في بنك الأسئلة.');
+  aiQuestionDraft=[];$('ai_qb_preview').innerHTML='';b.classList.add('hidden');
+ }catch(e){aiQuestionStatus('تعذر حفظ الأسئلة: '+(e.message||String(e)));}
+ finally{b.disabled=false;b.textContent='اعتماد الأسئلة وحفظها في بنك الأسئلة';}
 });
 
 async function loadImportantPoints(){const el=$('importantPointList');if(!el)return;const {data,error}=await sb.from('important_points').select('id,title,content,grade,subject,unit,is_free,is_published').order('created_at',{ascending:false});if(error){el.textContent='تعذر تحميل الأفكار: '+error.message;return;}el.innerHTML=(data||[]).map(x=>'<div class="item"><b>'+esc(x.title)+'</b><div class="muted">'+esc(displayGrade(x.grade))+' · '+esc(x.subject)+' · '+(x.is_published?'منشور':'مسودة')+'</div><p>'+esc(x.content)+'</p></div>').join('')||'لم تضف أفكارًا بعد.';}
