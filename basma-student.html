@@ -1600,14 +1600,18 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 .ward-push{margin-top:16px}.ward-push p{margin:6px 0 12px;line-height:1.8}
 .ward-footnote{padding:10px 4px}
 
-/* Student dashboard: separate subscriptions and platform content entry points */
-.student-entry-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:14px 0!important;align-items:start!important;width:100%!important}.student-entry-grid>.panel{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;align-self:start!important}.student-entry-grid>.panel>summary{width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important}.student-entry-grid>.panel .section-heading{display:flex!important;flex-direction:row!important;align-items:center!important;min-width:0!important;flex:1 1 auto!important}.student-entry-grid>.panel .section-heading>div{min-width:0!important}.student-entry-grid>.panel .section-icon{flex:0 0 38px!important}.student-entry-grid .wallet-accordion-head{min-height:100px;align-items:center}.student-entry-grid .section-heading{gap:7px}.student-entry-grid .section-heading h2{font-size:clamp(17px,4vw,22px)!important}.student-entry-grid .accordion-hint{line-height:1.6}.subscription-history-link{margin-top:14px!important;width:100%;justify-content:center!important}.student-content-accordion{padding:0!important;overflow:hidden;margin:0!important}
-.student-content-accordion>.wallet-accordion-head{border:0}
-.student-content-accordion[open]>.wallet-accordion-head{border-bottom:1px solid #eadbc2}
-.student-content-body{padding:2px 14px 14px}
-.student-content-body .tabs{margin:12px 0 0!important}
-.student-content-accordion[open] .accordion-chevron{transform:rotate(180deg)}
-@media(max-width:620px){.student-entry-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important}.student-entry-grid>.panel{width:100%!important}.student-entry-grid .wallet-accordion-head{padding:12px 9px;min-height:105px;gap:5px}.student-entry-grid .section-heading{flex-direction:column!important;align-items:flex-start!important;gap:5px!important}.student-entry-grid .section-icon{width:34px;height:34px;flex-basis:34px!important}.student-entry-grid .accordion-chevron{font-size:17px}.student-entry-grid .accordion-hint{font-size:10px}.student-content-body{padding:0 9px 10px}}
+/* Student dashboard: force the two entry cards into one horizontal row */
+.student-entry-grid{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;justify-content:space-between!important;gap:10px!important;width:100%!important;max-width:100%!important}
+.student-entry-grid>details.panel{display:block!important;flex:1 1 0!important;width:calc(50% - 5px)!important;max-width:calc(50% - 5px)!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+.student-entry-grid>details.panel>summary{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.student-entry-grid>details.panel .section-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;min-width:0!important;flex:1 1 auto!important}
+.student-entry-grid>details.panel .section-heading>div{min-width:0!important;width:100%!important}
+.student-entry-grid>details.panel .section-icon{flex:0 0 34px!important}
+.student-entry-grid .accordion-hint{font-size:10px!important;line-height:1.5!important}
+.student-entry-grid .wallet-accordion-head{min-height:112px!important;padding:12px 9px!important}
+.student-entry-grid .section-heading h2{font-size:clamp(16px,4vw,21px)!important}
+.student-entry-grid .accordion-chevron{flex:0 0 auto!important}
+@media(max-width:620px){.student-entry-grid{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important}.student-entry-grid>details.panel{flex:1 1 0!important;width:calc(50% - 4px)!important;max-width:calc(50% - 4px)!important;min-width:0!important}.student-entry-grid>details.panel>summary{padding:10px 7px!important;gap:4px!important}.student-entry-grid>details.panel .section-heading{flex-direction:column!important;align-items:flex-start!important}.student-entry-grid>details.panel .section-icon{width:31px!important;height:31px!important;flex-basis:31px!important}.student-entry-grid .accordion-hint{font-size:9px!important}.student-content-body{padding:0 9px 10px!important}}
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
