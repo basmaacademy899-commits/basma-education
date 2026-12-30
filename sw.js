@@ -1,11 +1,11 @@
 const CACHE_NAME = 'basma-shell-v77';
-const CORE = ['/basma-education/','/basma-education/index.html?v=baccalaureate-labels1','/basma-education/basma-student.html?v=ward-basma-optout2','/basma-education/basma-teacher.html?v=teacher-social-studies1','/basma-education/manifest.webmanifest?v=9','/basma-education/icons/basma-icon.svg?v=12','/basma-education/icons/basma-icon.svg?v=12'];
+const CORE = ['/basma-education/','/basma-education/index.html?v=baccalaureate-labels1','/basma-education/basma-student.html?v=ward-basma-optout2','/basma-education/basma-teacher.html?v=teacher-social-studies1','/basma-education/manifest.webmanifest?v=9','/basma-education/icons/basma-icon.svg?v=12'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('push',event=>{
  let payload={title:'بَصمة',body:'عندك تنبيه جديد على المنصة.',url:'/basma-education/basma-student.html'};
  try{if(event.data)payload={...payload,...event.data.json()}}catch(e){}
- event.waitUntil(self.registration.showNotification(payload.title||'بَصمة',{body:payload.body||'',icon:'/basma-education/icons/basma-icon-192.png',badge:'/basma-education/icons/basma-icon-192.png',data:{url:payload.url||'/basma-education/basma-student.html'},dir:'rtl',lang:'ar'}));
+ event.waitUntil(self.registration.showNotification(payload.title||'بَصمة',{body:payload.body||'',icon:'/basma-education/icons/basma-icon.svg',badge:'/basma-education/icons/basma-icon.svg',data:{url:payload.url||'/basma-education/basma-student.html'},dir:'rtl',lang:'ar'}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
