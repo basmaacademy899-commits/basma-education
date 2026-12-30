@@ -1099,9 +1099,9 @@ $('qb_save').addEventListener('click',async()=>{
  const b=$('qb_save');
  try{
   if(!teacherId)throw Error('جلسة المدرس غير جاهزة. حدّث الصفحة وسجل الدخول مرة أخرى.');
+  const grade=questionBankSourceKind==='paste'?$('qb_paste_grade').value:$('qb_grade').value,subject=questionBankSourceKind==='paste'?$('qb_paste_subject').value:$('qb_subject').value,unit=questionBankSourceKind==='paste'?val('qb_paste_unit'):val('qb_unit'),bankName=val('qb_bank_name');
   if(!bankName)throw Error('اكتب اسم بنك الأسئلة أولًا حتى يسهل اختياره لاحقًا.');
   if(!questionBankDraft.length)throw Error('نظّم الأسئلة أولًا من ملف PDF أو النص الملصوق.');
-  const grade=questionBankSourceKind==='paste'?$('qb_paste_grade').value:$('qb_grade').value,subject=questionBankSourceKind==='paste'?$('qb_paste_subject').value:$('qb_subject').value,unit=questionBankSourceKind==='paste'?val('qb_paste_unit'):val('qb_unit'),bankName=val('qb_bank_name');
   const cards=[...$('qb_preview').querySelectorAll('.qb-question')],rows=[];
   for(const card of cards){
    if(!card.querySelector('.qb-include').checked)continue;
