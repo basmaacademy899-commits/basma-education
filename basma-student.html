@@ -1456,7 +1456,14 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 .progress-track{height:10px;border-radius:99px;background:#d4bd96;overflow:hidden}
 .progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9c713b,#563720)}
 .report-note{margin-top:14px}
+.mistake-card{background:linear-gradient(145deg,#f7ead2,#e9d2aa)}
+.mistake-card h3{font-size:17px;line-height:1.8;margin:8px 0;color:#432918}
+.mistake-answer{padding:11px 13px;border-radius:11px;margin-top:8px;line-height:1.8;font-size:14px}
+.wrong-answer{background:#f1d7c5;border:1px solid #d5a68b;color:#743c2b}
+.right-answer{background:#d9e5c8;border:1px solid #a9bd8b;color:#38552d}
+
 .tabs .tab[data-tab="report"]:before{content:"▥";font-size:20px}
+.tabs .tab[data-tab="mistakes"]:before{content:"✕";font-size:19px;font-weight:1000;color:#9a4c32;text-shadow:0 1px 0 #fff0d4}
 @media(max-width:420px){.report-grid{gap:8px}.report-stat{padding:12px}.report-stat b{font-size:22px}}
 
 </style>
@@ -1485,7 +1492,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <div class="courses-block"><div class="section-heading"><div><span class="eyebrow">اختار المادة المناسبة</span><h2>الاشتراكات المتاحة</h2></div></div><div id="availableCourses" class="courses-list">جاري تحميل الاشتراكات...</div></div>
 </section>
 <div class="tabs">
-<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="report">تقريري</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
+<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="report">تقريري</button><button class="tab" data-tab="mistakes">مراجعة أخطائي</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
 </div>
 <section class="panel" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
 <section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الإجابات</button><div id="examResult" class="notice hidden"></div></section>
@@ -1496,10 +1503,34 @@ const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
 const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[]}, current='lectures';
+let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],mistakes:[]}, current='lectures';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
 function render(){
+ if(current==='mistakes'){
+  $('sectionTitle').textContent='مراجعة أخطائي';
+  const mistakes=data.mistakes||[];
+  if(data.mistakesError){
+   $('items').innerHTML='<div class="notice">تعذر تحميل سجل الأخطاء حاليًا. حاول تحديث الصفحة بعد قليل.</div>';
+   return;
+  }
+  if(!mistakes.length){
+   $('items').innerHTML='<div class="empty">ممتاز! مفيش إجابات خاطئة مسجلة عندك حتى الآن. بعد كل امتحان هتلاقي هنا الأسئلة اللي محتاجة مراجعة.</div>';
+   return;
+  }
+  $('items').innerHTML='<div class="notice" style="margin-bottom:14px">راجع السؤال وإجابتك، وبعدها ركّز على الإجابة الصحيحة. الأخطاء دي محفوظة من محاولاتك السابقة.</div>'+mistakes.map((m,i)=>{
+   const chosen=Number.isInteger(Number(m.selected_index))?(m.options||[])[Number(m.selected_index)]:'لم تتم الإجابة';
+   return `<div class="report-block mistake-card">
+    <div class="report-line"><span class="pill">${esc(m.subject==='تاريخ'?'التاريخ':m.subject==='جغرافيا'?'الجغرافيا':m.subject||'')}</span><span class="muted">${new Date(m.attempted_at).toLocaleDateString('ar-EG')}</span></div>
+    <div class="muted" style="margin:8px 0 5px">اختبار: ${esc(m.exam_title||'امتحان سابق')} · السؤال ${Number(m.question_position)||i+1}</div>
+    <h3>${esc(m.question_text)}</h3>
+    <div class="mistake-answer wrong-answer"><b>إجابتك:</b> ${esc(chosen)}</div>
+    <div class="mistake-answer right-answer"><b>الإجابة الصحيحة:</b> ${esc(m.correct_answer||'غير متاحة')}</div>
+    <div class="muted" style="margin-top:8px">درجة السؤال: ${Number(m.points)||1}</div>
+   </div>`;
+  }).join('');
+  return;
+ }
  if(current==='report'){
   $('sectionTitle').textContent='تقرير مستوى الطالب';
   const attempts=data.attempts||[];
@@ -1581,7 +1612,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at').eq('grade',profile.grade).eq('is_published',true).gt('question_count',0).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const attempts=await sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false});if(attempts.error)throw attempts.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const [attempts,mistakes]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
@@ -1621,6 +1652,7 @@ async function submitCurrentExam(auto=false){
   else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
   else $('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;
   $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');
+  const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes')render()}
   if(timerHandle)clearInterval(timerHandle);
  }catch(e){$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false}
 }
