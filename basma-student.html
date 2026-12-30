@@ -575,6 +575,30 @@ button:hover,.tab:hover{transform:translateY(-2px);box-shadow:0 8px 17px #392719
 .student-hero .hero-message .sub{align-items:center!important;text-align:center!important}
 @media(max-width:620px){.student-hero .brand-seal{width:92px!important;height:92px!important;flex-basis:92px!important}.student-hero .brand-seal .fingerprint-logo{width:66px!important;height:66px!important}.student-hero .hero-topline{gap:17px!important}.student-hero .hero-message{margin-top:22px!important}}
 
+
+/* BASMA SIGNATURE SYSTEM — STUDENT PAGES */
+:root{--signature-espresso:#24170f;--signature-brown:#49301f;--signature-gold:#d9b66c;--signature-cream:#f5ead5}
+html{background:#24170f!important}
+body:after{content:"";position:fixed;inset:11px;border:1px solid #d9b66c55;border-radius:25px;pointer-events:none;z-index:5}
+.student-hero{background:radial-gradient(ellipse at 50% 0%,#98704455,transparent 40%),radial-gradient(circle at 8% 70%,#d9b66c18,transparent 25%),linear-gradient(145deg,#21140e 0%,#49301f 55%,#72502f 100%)!important}
+.student-hero:after{content:"";position:absolute;inset:12px;border:1px solid #e4c27b38;border-radius:0 0 29px 29px;pointer-events:none}
+.student-hero .brand-seal{width:112px!important;height:112px!important;flex-basis:112px!important;border-radius:50%!important;background:radial-gradient(circle at 32% 24%,#fff5dc,#e7c77f 52%,#a97632)!important;border:2px solid #f7e4b3!important;box-shadow:0 0 0 6px #d9b66c22,0 0 0 11px #d9b66c66,0 16px 32px #120a0690,inset 0 2px 4px #fff9e4!important}
+.student-hero .brand-seal:before{inset:7px!important;border:1px solid #79532399!important;border-radius:50%!important}
+.student-hero .brand-seal:after{inset:-8px!important;border:1px dashed #e2c17d!important;border-radius:50%!important}
+.student-hero .brand-seal .fingerprint-logo{width:79px!important;height:79px!important}
+.student-hero .brand.basma-brand>span:last-child{font-family:'Amiri',Tahoma,serif!important;font-size:clamp(48px,10vw,62px)!important;color:#f5d995!important;text-shadow:0 3px 16px #130a06!important}
+.student-hero .hero-message{border-radius:28px!important;border-color:#e1c17b88!important;background:linear-gradient(145deg,#fff8e916,#fff8e907)!important;box-shadow:0 16px 36px #130a0640,inset 0 1px #fff2d522!important}
+.welcome,.panel{position:relative!important;border:1px solid #c99d5b!important;box-shadow:0 15px 34px #160d0828,inset 0 1px #fff9e9!important}
+.welcome{background:linear-gradient(145deg,#fff5df,#e6c99a)!important}
+.panel{background:linear-gradient(145deg,#fff6e4,#e7cca0)!important}
+.welcome:before,.panel:before{content:"";position:absolute;top:12px;left:12px;width:48px;height:48px;border:1px solid #a9793540;border-radius:50%;box-shadow:0 0 0 6px #a979350c;pointer-events:none}
+.welcome>* ,.panel>*{position:relative;z-index:1}
+.tabs .tab{border-radius:15px!important;border:1px solid #c9a66e!important;background:linear-gradient(145deg,#f7e8cb,#e3c69a)!important;box-shadow:0 6px 15px #24170f18!important}
+.tabs .tab.active{background:linear-gradient(135deg,#76502f,#3d2517)!important;border-color:#dfbd79!important;color:#fff3d8!important}
+#items .item{border:1px solid #d4b47d!important;border-radius:17px!important;background:linear-gradient(145deg,#fffaf0,#f0dfc0)!important;box-shadow:0 8px 18px #39271912!important}
+.primary-action,#submitExam{border-radius:14px!important;border:1px solid #d9b66c!important;box-shadow:0 8px 18px #6a472622!important}
+@media(max-width:620px){body:after{inset:6px;border-radius:18px}.student-hero .brand-seal{width:98px!important;height:98px!important;flex-basis:98px!important}.student-hero .brand-seal .fingerprint-logo{width:69px!important;height:69px!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
