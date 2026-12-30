@@ -26,6 +26,8 @@ self.addEventListener('push',event=>{
   data:{url:target},
   dir:'rtl',
   lang:'ar',
+  silent:false,
+  vibrate:[200,100,200],
   tag:payload.id?('basma-'+String(payload.id)):'basma-notification',
   renotify:false
  }));
