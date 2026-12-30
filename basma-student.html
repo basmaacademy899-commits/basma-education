@@ -1659,10 +1659,10 @@ function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').cla
 function basmaIsPrepGrade(grade){return /الإعدادي/.test(grade||'');}
 function basmaSubjectLabel(subject){return subject==='دراسات'?'الدراسات الاجتماعية':subject==='تاريخ'?'التاريخ':subject==='جغرافيا'?'الجغرافيا':subject||'';}
 async function loadWardSettings(uid){
- const {data,error}=await sb.from('student_ward_preferences').select('prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').eq('user_id',uid).maybeSingle();
+ const {data,error}=await sb.from('student_ward_preferences').select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').eq('user_id',uid).maybeSingle();
  if(error)throw error;
  if(data){wardSettings=data;return;}
- const {data:created,error:createError}=await sb.from('student_ward_preferences').insert({user_id:uid}).select('prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+ const {data:created,error:createError}=await sb.from('student_ward_preferences').insert({user_id:uid}).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
  if(createError)throw createError;
  wardSettings=created;
 }
@@ -1676,7 +1676,7 @@ window.saveWardSetting=async function(field,value){
  }catch(e){showNotice('تعذر حفظ الإعداد: '+e.message);}
 };
 window.setWardToggle=async function(field,value){
- if(!['prayer_enabled','adhkar_enabled'].includes(field))return;
+ if(!['enabled','prayer_enabled','adhkar_enabled'].includes(field))return;
  try{
   const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
   if(error)throw error;wardSettings=data;showNotice('تم تحديث اختيارك.');
@@ -1685,81 +1685,16 @@ window.setWardToggle=async function(field,value){
 function render(){
  if(current==='ward'){
   $('sectionTitle').textContent='ورد بَصمة';
-  const w=wardSettings||{prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_hours:3};
+  const w=wardSettings||{enabled:true,prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_hours:3};
   const opts=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','الدقهلية','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
-  $('items').innerHTML=`<div class="ward-intro"><div class="ward-moon">☾</div><div><h3>ورد بَصمة — لحظات تذكير وطمأنينة</h3><p>اختار اللي يناسبك. تقدر توقف أي تذكير أو تشغّله في أي وقت.</p></div></div>
-   <div class="ward-setting"><div><b>تذكير بمواقيت الصلاة</b><small>تنبيه عند دخول وقت كل صلاة.</small></div><label class="ward-switch"><input type="checkbox" ${w.prayer_enabled?'checked':''} onchange="setWardToggle('prayer_enabled',this.checked)"><span></span></label></div>
+  $('items').innerHTML=`<div class="ward-intro"><div class="ward-moon">☾</div><div><h3>ورد بَصمة — لحظات تذكير وطمأنينة</h3><p>اختار اللي يناسبك. تقدر توقف الخاصية بالكامل أو تتحكم في كل تذكير لوحده.</p></div></div>
+   <div class="ward-setting"><div><b>تفعيل ورد بَصمة بالكامل</b><small>لو مش حابب التذكيرات، اقفل الزر ده لإيقافها كلها.</small></div><label class="ward-switch"><input type="checkbox" ${w.enabled!==false?'checked':''} onchange="setWardToggle('enabled',this.checked)"><span></span></label></div>
+   ${w.enabled!==false?`<div class="ward-setting"><div><b>تذكير بمواقيت الصلاة</b><small>تنبيه عند دخول وقت كل صلاة.</small></div><label class="ward-switch"><input type="checkbox" ${w.prayer_enabled?'checked':''} onchange="setWardToggle('prayer_enabled',this.checked)"><span></span></label></div>
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
    <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_hours',Number(this.value))">${[2,3,4,5,6].map(x=>`<option value="${x}" ${Number(w.adhkar_interval_hours)===x?'selected':''}>كل ${x} ساعات</option>`).join('')}</select></div>
    <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الهاتف</button></div>
-   <p class="ward-footnote">الإعدادات مفعّلة تلقائيًا، وتقدر تلغي أي خاصية من الزر اللي جنبها. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
-  return;
- }
- if(current==='mistakes'){
-  $('sectionTitle').textContent='مراجعة أخطائي';
-  const mistakes=data.mistakes||[];
-  if(data.mistakesError){
-   $('items').innerHTML='<div class="notice">تعذر تحميل سجل الأخطاء حاليًا. حاول تحديث الصفحة بعد قليل.</div>';
-   return;
-  }
-  if(!mistakes.length){
-   $('items').innerHTML='<div class="empty">ممتاز! مفيش إجابات خاطئة مسجلة عندك حتى الآن. بعد كل امتحان هتلاقي هنا الأسئلة اللي محتاجة مراجعة.</div>';
-   return;
-  }
-  $('items').innerHTML='<div class="notice" style="margin-bottom:14px">راجع السؤال وإجابتك، وبعدها ركّز على الإجابة الصحيحة. الأخطاء دي محفوظة من محاولاتك السابقة.</div>'+mistakes.map((m,i)=>{
-   const chosen=Number.isInteger(Number(m.selected_index))?(m.options||[])[Number(m.selected_index)]:'لم تتم الإجابة';
-   return `<div class="report-block mistake-card">
-    <div class="report-line"><span class="pill">${esc(basmaSubjectLabel(m.subject))}</span><span class="muted">${new Date(m.attempted_at).toLocaleDateString('ar-EG')}</span></div>
-    <div class="muted" style="margin:8px 0 5px">اختبار: ${esc(m.exam_title||'امتحان سابق')} · السؤال ${Number(m.question_position)||i+1}</div>
-    <h3>${esc(m.question_text)}</h3>
-    <div class="mistake-answer wrong-answer"><b>إجابتك:</b> ${esc(chosen)}</div>
-    <div class="mistake-answer right-answer"><b>الإجابة الصحيحة:</b> ${esc(m.correct_answer||'غير متاحة')}</div>
-    <div class="muted" style="margin-top:8px">درجة السؤال: ${Number(m.points)||1}</div>
-   </div>`;
-  }).join('');
-  return;
- }
-
- if(current==='training'){
-  $('sectionTitle').textContent='تدريب على أخطائي';
-  const mistakes=data.mistakes||[];
-  if(data.mistakesError){$('items').innerHTML='<div class="notice">تعذر تحميل الأسئلة الخاطئة. حاول تحديث الصفحة.</div>';return;}
-  if(!mistakes.length){$('items').innerHTML='<div class="empty">مفيش أسئلة غلط عندك حاليًا. بعد حل أي امتحان هتظهر أخطاؤك هنا للتدريب عليها.</div>';return;}
-  const score=mistakes.filter(m=>Number.isInteger(trainingAnswers[m.question_id])&&trainingAnswers[m.question_id]===Number(m.correct_index)).length;
-  $('items').innerHTML='<div class="notice" style="margin-bottom:14px">تدريب خاص من الأسئلة اللي أخطأت فيها قبل كده. جاوب، وبعدها اضغط «صحح التدريب». التدريب ده مش امتحان رسمي ومش بيغير درجاتك أو تقريرك.</div>'+
-   (trainingChecked?'<div class="report-block"><b>نتيجتك في التدريب: '+score+' من '+mistakes.length+'</b></div>':'')+
-   mistakes.map((m,i)=>{const selected=trainingAnswers[m.question_id];return '<div class="report-block training-question"><div class="muted">السؤال '+(i+1)+' · '+esc(basmaSubjectLabel(m.subject))+' · '+esc(m.exam_title||'امتحان سابق')+'</div><h3>'+esc(m.question_text)+'</h3>'+
-    (m.options||[]).map((o,j)=>'<label class="training-option"><input type="radio" name="train_'+m.question_id+'" '+(selected===j?'checked':'')+' '+(trainingChecked?'disabled':'')+' onchange="chooseTrainingAnswer(\''+m.question_id+'\','+j+')"><span>'+esc(o)+'</span></label>').join('')+
-    (trainingChecked?'<div class="training-result '+(selected===Number(m.correct_index)?'training-correct':'training-wrong')+'">'+(selected===Number(m.correct_index)?'إجابة صحيحة':'إجابة غير صحيحة')+' · الإجابة الصحيحة: '+esc(m.correct_answer||'غير متاحة')+'</div>':'')+
-   '</div>'}).join('')+
-   (trainingChecked?'<button class="tab active" onclick="resetMistakeTraining()">إعادة التدريب</button>':'<button class="tab active" onclick="submitMistakeTraining()">صحح التدريب</button>');
-  return;
- }
- if(current==='report'){
-  $('sectionTitle').textContent='تقرير مستوى الطالب';
-  const attempts=data.attempts||[];
-  const graded=attempts.filter(a=>a.review_status!=='pending_manual'&&Number(a.total)>0&&a.score!==null&&a.score!==undefined);
-  const pending=attempts.filter(a=>a.review_status==='pending_manual').length;
-  const earned=graded.reduce((n,a)=>n+Number(a.score||0),0);
-  const possible=graded.reduce((n,a)=>n+Number(a.total||0),0);
-  const average=possible?Math.round(earned/possible*100):null;
-  const best=graded.length?Math.max(...graded.map(a=>Number(a.total)>0?Number(a.score)/Number(a.total)*100:0)):null;
-  const latest=graded[0]||null;
-  const subjects=(basmaIsPrepGrade(profile?.grade)?['دراسات']:['تاريخ','جغرافيا']).map(subject=>{
-   const rows=graded.filter(a=>a.exam?.subject===subject);
-   const got=rows.reduce((n,a)=>n+Number(a.score||0),0),all=rows.reduce((n,a)=>n+Number(a.total||0),0);
-   return {subject,rows:rows.length,percent:all?Math.round(got/all*100):null};
-  });
-  $('items').innerHTML=`<div class="report-grid">
-   <div class="report-stat"><span>الامتحانات المُسلّمة</span><b>${attempts.length}</b></div>
-   <div class="report-stat"><span>متوسط الأداء</span><b>${average===null?'—':average+'%'}</b></div>
-   <div class="report-stat"><span>أفضل نتيجة</span><b>${best===null?'—':Math.round(best)+'%'}</b></div>
-   <div class="report-stat"><span>بانتظار التصحيح</span><b>${pending}</b></div>
-  </div>
-  <div class="report-block"><h3>آخر نتيجة</h3>${latest?`<div class="report-line"><strong>${esc(latest.exam?.title||'امتحان سابق')}</strong><b>${Number(latest.score)} / ${Number(latest.total)}</b></div><div class="muted">${new Date(latest.created_at).toLocaleDateString('ar-EG')}</div>`:'<div class="empty">لسه مفيش نتيجة نهائية مسجلة.</div>'}</div>
-  <div class="report-block"><h3>مستواك في كل مادة</h3>${subjects.map(s=>`<div class="subject-progress"><div><strong>${basmaSubjectLabel(s.subject)}</strong><span>${s.rows?s.percent+'% · '+s.rows+' امتحان':'لا توجد نتائج بعد'}</span></div><div class="progress-track"><i style="width:${s.percent??0}%"></i></div></div>`).join('')}</div>
-  <div class="notice report-note">${average===null?'ابدأ بحل امتحان عشان يظهر تقرير مستواك هنا.':'استمر في المذاكرة ومراجعة أخطائك بعد كل امتحان لتحسين نتيجتك.'} ${pending?' عندك '+pending+' محاولة في انتظار مراجعة المدرس.':''}</div>`;
+   <p class="ward-footnote">تفعيل ورد بَصمة اختياري بالكامل، وتقدر توقفه في أي وقت. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
   return;
  }
 
