@@ -635,7 +635,15 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 .lecture-step.teacher-accordion .lecture-step-title{margin:0}
 .form-accordion{padding-inline:15px}
 @media(max-width:620px){.teacher-nav-accordion{padding-inline:10px}.teacher-nav-accordion>summary{padding:11px 1px}.teacher-accordion{padding-inline:11px}.teacher-accordion>summary{align-items:flex-start;flex-wrap:wrap;padding:13px 1px}.teacher-accordion>summary small{width:100%}}
-</style></head><body>
+</style>
+<style id="basma-teacher-nav-grid-fix">
+/* Keep teacher shortcuts in compact side-by-side tiles */
+.teacher-nav-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.teacher-nav .tab{min-width:0!important;min-height:68px!important;justify-content:center!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){.teacher-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.teacher-nav .tab{min-height:62px!important;padding:9px 6px!important}}
+@media(max-width:360px){.teacher-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}.teacher-nav .tab{font-size:11px!important}}
+</style>
+</head><body>
 <header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome"><span class="teacher-greeting">أهلاً بيك في لوحة التحكم</span><span class="teacher-role">مساحة المدرس</span><strong class="teacher-name-marker">مستر أحمد سمير</strong></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div>
 <section class="teacher-dashboard-overview" aria-label="ملخص لوحة التحكم">
