@@ -1230,6 +1230,72 @@ button:focus-visible,a:focus-visible{outline:3px solid #c49a55!important;outline
  main.wrap>#contentPanel{grid-column:2!important}
 }
 
+
+/* BASMA STUDENT — WARM PARCHMENT & ORNAMENTAL HERO */
+html,body{background:#e8dcc7!important;color:#3d2a1a!important}
+body{background:radial-gradient(ellipse at 12% 18%,#f0e5d2 0,transparent 34%),radial-gradient(ellipse at 88% 76%,#dfceb1 0,transparent 32%),linear-gradient(145deg,#e9ddc9,#e4d5bc)!important}
+.student-hero{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:410px!important;padding:34px 18px 78px!important;
+ border:0!important;border-bottom:3px solid #b58a4d!important;border-radius:0 0 48px 48px!important;
+ background:
+ radial-gradient(circle at 50% 32%,#f4e7ce 0 16%,transparent 16.5%),
+ radial-gradient(ellipse at 50% 8%,#ead8b8 0,#d6bd91 47%,#c5a477 100%)!important;
+ box-shadow:0 18px 38px #4a321b24!important;color:#392719!important
+}
+.student-hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;opacity:.42!important;
+ background-image:repeating-linear-gradient(45deg,transparent 0 22px,#fff4df55 23px 24px,transparent 25px 46px),repeating-linear-gradient(-45deg,transparent 0 22px,#805d3420 23px 24px,transparent 25px 46px)!important;
+ background-size:46px 46px!important
+}
+.student-hero:after{
+ content:""!important;position:absolute!important;inset:15px 15px 24px!important;z-index:0!important;
+ border:1px solid #fff2d6b8!important;border-radius:0 0 36px 36px!important;pointer-events:none!important
+}
+.student-hero .hero-wrap{position:relative!important;z-index:1!important;max-width:1040px!important;text-align:center!important}
+.student-hero .hero-topline{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
+.student-hero .brand.basma-brand{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;margin:0!important}
+.student-hero .brand-seal{
+ width:118px!important;height:118px!important;flex-basis:118px!important;
+ background:radial-gradient(circle at 32% 24%,#795735,#3e2919 76%)!important;
+ border:3px solid #fff0ce!important;box-shadow:0 0 0 6px #fff0ce88,0 0 0 12px #9b713a35,0 12px 25px #49301738,inset 0 2px 7px #fff5!important
+}
+.student-hero .brand-seal:before{inset:8px!important;border:1px solid #e8c77f!important}
+.student-hero .brand-seal:after{color:#f3d99e!important}
+.student-hero .brand-seal .fingerprint-logo{width:76px!important;height:76px!important;color:#f6dfaa!important}
+.student-hero .brand.basma-brand>span:last-child{
+ font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(58px,12vw,76px)!important;font-weight:1000!important;
+ background:linear-gradient(180deg,#6e4b28 0%,#3c2617 54%,#78532d 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 2px 0 #fff1d8) drop-shadow(0 4px 2px #6a48252e)!important
+}
+.student-hero .hero-edition{order:3!important;background:#f4e8d2d9!important;color:#624321!important;border:1px solid #a77b3c!important;font-weight:900!important;box-shadow:0 4px 12px #76552b18!important}
+.student-hero .hero-message{margin:13px auto 0!important;max-width:680px!important}
+.student-hero .hero-kicker{color:#745027!important;font-weight:1000!important}
+.student-hero .hero-welcome{color:#3c2819!important;font-weight:1000!important;text-shadow:0 1px #fff4df!important}
+.student-hero .hero-teacher-label,.student-hero .teacher-caption,.student-hero .hero-footnote{color:#63482a!important;font-weight:850!important}
+.student-hero .hero-message .teacher-name-marker{background:linear-gradient(135deg,#fff0ca,#d8b16e)!important;color:#392516!important;border:1px solid #a77b3e!important;border-radius:14px!important;box-shadow:0 6px 15px #5a3a1e24,inset 0 1px #fff!important}
+.student-hero .logout{background:#67472b!important;color:#fff3d9!important;border:1px solid #f2d9a7!important}
+main.wrap{background:transparent!important}
+.welcome,#contentPanel,#examRunner,.wallet-panel,main>section:last-child{
+ background:linear-gradient(135deg,#eee3d0 0%,#e8dbc4 100%)!important;
+ border:1px solid #cdb995!important;box-shadow:0 10px 25px #5a41251c,inset 0 1px #fff8!important
+}
+.welcome{border-radius:24px!important}
+.stats .stat,.stats .stat:last-child{background:#dfcfb2!important;border-color:#cbb58e!important}
+.tabs .tab,.tabs .tab[data-tab="subscriptions"]{background:#eee2cd!important;border-color:#cdb995!important;color:#49321e!important}
+.tabs .tab:before{background:#dfcfb2!important;border-color:#c4a779!important}
+#items>.item,.courses-list .item,.topup-form,.notice,#statusNotice,.wallet-notice,#questionArea .item{
+ background:linear-gradient(135deg,#e9dcc5,#dfcfb2)!important;border-color:#c7ae83!important
+}
+input,select,textarea,.field input,.field select,.field textarea{background:#eee2ce!important;border-color:#c7ae83!important}
+@media(max-width:680px){
+ .student-hero{min-height:390px!important;padding:28px 13px 66px!important}
+ .student-hero .brand-seal{width:102px!important;height:102px!important;flex-basis:102px!important}
+ .student-hero .brand-seal .fingerprint-logo{width:68px!important;height:68px!important}
+ .student-hero .brand.basma-brand>span:last-child{font-size:58px!important}
+}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
