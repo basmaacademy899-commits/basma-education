@@ -760,9 +760,9 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <label>ملف الأسئلة PDF</label><input id="qb_file" type="file" accept="application/pdf,.pdf">
 <div class="grid qb-range-grid">
  <div><label>ابدأ استخراج من صفحة</label><input id="qb_page_start" type="number" min="1" value="1"></div>
- <div><label>حتى صفحة</label><input id="qb_page_end" type="number" min="1" placeholder="آخر صفحة في الملف"></div>
+ <div><label>حتى صفحة</label><input id="qb_page_end" type="number" min="1" placeholder="اكتب آخر صفحة (مثلاً 26)" required></div>
 </div>
-<p class="muted">حدد نطاق الصفحات التي تريد استخراجها فقط؛ اترك صفحة النهاية فارغة لاستخراج باقي الملف. ده يقلل وقت القراءة وخصوصًا ملفات الـOCR.</p>
+<p class="muted">اكتب رقم أول صفحة وآخر صفحة بنفسك. لن تبدأ المنصة استخراج باقي الملف تلقائيًا إذا تركت صفحة النهاية فارغة.</p>
 <div class="qb-actions"><button type="button" class="primary" id="qb_extract">استخراج الأسئلة ومعاينتها</button><button type="button" class="primary hidden" id="qb_save">اعتماد الأسئلة وحفظها في البنك</button></div>
 <div id="qb_status" class="notice" style="margin-top:12px">اختر ملف PDF ثم اضغط استخراج الأسئلة.</div>
 <div id="qb_preview"></div>
@@ -965,13 +965,16 @@ async function qbExtract(){
  if(file.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
  if(!$('qb_grade').value)throw Error('اختر الصف أولًا.');
  questionBankFile=file;questionBankDraft=[];
- qbStatus('جاري فتح ملف PDF وقراءة صفحاته...');
+ qbStatus('جاري فتح الملف والتحقق من نطاق الصفحات المحدد...');
  await qbLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
  if(!window.pdfjsLib)throw Error('تعذر تهيئة قارئ PDF.');
  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
- const pageStart=Number($('qb_page_start').value||1),pageEnd=Number($('qb_page_end').value||pdf.numPages);
- if(!Number.isInteger(pageStart)||!Number.isInteger(pageEnd)||pageStart<1||pageEnd<pageStart||pageEnd>pdf.numPages)throw Error('حدد نطاق صفحات صحيحًا. عدد صفحات الملف '+pdf.numPages+'.');
+ const startValue=$('qb_page_start').value.trim(),endValue=$('qb_page_end').value.trim();
+ if(!startValue||!endValue)throw Error('اكتب رقم أول صفحة وآخر صفحة. مثال: من 1 إلى 26.');
+ const pageStart=Number(startValue),pageEnd=Number(endValue);
+ if(!Number.isInteger(pageStart)||!Number.isInteger(pageEnd)||pageStart<1||pageEnd<pageStart||pageEnd>pdf.numPages)throw Error('النطاق غير صحيح. الملف '+pdf.numPages+' صفحة؛ اكتب بداية ونهاية صحيحتين مثل 1 و26.');
+ qbStatus('تم تحديد النطاق: من صفحة '+pageStart+' إلى صفحة '+pageEnd+' فقط ('+(pageEnd-pageStart+1)+' صفحة).');
  let ocrWorker=null,ocrLoaded=false;
  for(let p=pageStart;p<=pageEnd;p++){
   qbStatus('استخراج الصفحة '+(p-pageStart+1)+' من '+(pageEnd-pageStart+1)+' — رقم الصفحة '+p+'...');
