@@ -770,6 +770,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <details class="teacher-accordion form-accordion" id="qbPasteMethod">
 <summary><span>📝 الطريقة ٢: لصق نص الأسئلة</span><small>الصق الأسئلة كما هي، والمنصة ترتبها للمراجعة</small></summary>
 <div class="notice">الصق نص الأسئلة كاملًا في المربع. لازم يكون كل سؤال مرقمًا (١- أو 1) أو يبدأ بكلمة «سؤال». المنصة تفصل السؤال والاختيارات فقط، ولا تعيد صياغة النص ولا تنشئ أسئلة جديدة. أنت تحدد الإجابة الصحيحة بنفسك بعد التنظيم.</div>
+<div class="grid"><div><label for="qb_paste_grade">الصف</label><select id="qb_paste_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label for="qb_paste_subject">المادة</label><select id="qb_paste_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label for="qb_paste_unit">الوحدة / الدرس</label><input id="qb_paste_unit" placeholder="مثال: الوحدة الثانية"></div></div>
 <label for="qb_paste_text">نص الأسئلة</label>
 <textarea id="qb_paste_text" rows="12" placeholder="١- اكتب نص السؤال هنا؟\nأ) الاختيار الأول\nب) الاختيار الثاني\nج) الاختيار الثالث\nد) الاختيار الرابع\n\n٢- السؤال التالي..."></textarea>
 <div class="qb-actions"><button type="button" class="primary" id="qb_parse_paste">تنظيم النص ومعاينة الأسئلة</button></div>
@@ -1037,6 +1038,9 @@ async function qbExtract(){
 $('qb_parse_paste').addEventListener('click',()=>{
  const button=$('qb_parse_paste'),raw=$('qb_paste_text').value;
  try{
+  $('qb_grade').value=$('qb_paste_grade').value;
+  $('qb_subject').value=$('qb_paste_subject').value;
+  $('qb_unit').value=$('qb_paste_unit').value;
   if(!$('qb_grade').value)throw Error('اختر الصف أولًا.');
   if(raw.trim().length<20)throw Error('الصق نص الأسئلة أولًا.');
   button.disabled=true;button.textContent='جاري التنظيم...';
