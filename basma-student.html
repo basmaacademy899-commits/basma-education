@@ -1671,14 +1671,14 @@ window.saveWardSetting=async function(field,value){
  if(!allowed.includes(field))return;
  try{
   const patch={updated_at:new Date().toISOString()};patch[field]=value||null;
-  const {data,error}=await sb.from('student_ward_preferences').update(patch).eq('user_id',currentStudentId).select('prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+  const {data,error}=await sb.from('student_ward_preferences').update(patch).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
   if(error)throw error;wardSettings=data;showNotice('تم حفظ إعدادات ورد بَصمة.');
  }catch(e){showNotice('تعذر حفظ الإعداد: '+e.message);}
 };
 window.setWardToggle=async function(field,value){
  if(!['enabled','prayer_enabled','adhkar_enabled'].includes(field))return;
  try{
-  const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+  const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
   if(error)throw error;wardSettings=data;showNotice('تم تحديث اختيارك.');
  }catch(e){showNotice('تعذر تحديث الاختيار: '+e.message);render();}
 };
@@ -1689,7 +1689,7 @@ function render(){
   const opts=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','الدقهلية','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   $('items').innerHTML=`<div class="ward-intro"><div class="ward-moon">☾</div><div><h3>ورد بَصمة — لحظات تذكير وطمأنينة</h3><p>اختار اللي يناسبك. تقدر توقف الخاصية بالكامل أو تتحكم في كل تذكير لوحده.</p></div></div>
    <div class="ward-setting"><div><b>تفعيل ورد بَصمة بالكامل</b><small>لو مش حابب التذكيرات، اقفل الزر ده لإيقافها كلها.</small></div><label class="ward-switch"><input type="checkbox" ${w.enabled!==false?'checked':''} onchange="setWardToggle('enabled',this.checked)"><span></span></label></div>
-   ${w.enabled!==false?`<div class="ward-setting"><div><b>تذكير بمواقيت الصلاة</b><small>تنبيه عند دخول وقت كل صلاة.</small></div><label class="ward-switch"><input type="checkbox" ${w.prayer_enabled?'checked':''} onchange="setWardToggle('prayer_enabled',this.checked)"><span></span></label></div>
+   <div class="ward-setting"><div><b>تذكير بمواقيت الصلاة</b><small>تنبيه عند دخول وقت كل صلاة.</small></div><label class="ward-switch"><input type="checkbox" ${w.prayer_enabled?'checked':''} onchange="setWardToggle('prayer_enabled',this.checked)"><span></span></label></div>
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
    <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_hours',Number(this.value))">${[2,3,4,5,6].map(x=>`<option value="${x}" ${Number(w.adhkar_interval_hours)===x?'selected':''}>كل ${x} ساعات</option>`).join('')}</select></div>
