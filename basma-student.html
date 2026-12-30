@@ -1441,6 +1441,24 @@ body{background:#e8dcc7!important}
 main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:center;width:32px;height:32px;margin-left:9px;border-radius:10px;background:#68472d;color:#f6dfa9;border:1px solid #c9a15e;font-size:17px;vertical-align:middle}
 @media(max-width:560px){.tabs .tab:before{width:32px!important;height:32px!important;font-size:17px!important}}
 
+
+/* STUDENT_PROGRESS_REPORT_V1 */
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:4px 0 18px}
+.report-stat{background:linear-gradient(145deg,#e7d0a8,#d9bd8d);border:1px solid #b99568;border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:8px;color:#49301f}
+.report-stat span{font-size:13px;font-weight:800;color:#705234}
+.report-stat b{font-size:25px;font-weight:1000;color:#432918}
+.report-block{background:#f4e5c9;border:1px solid #d3b98c;border-radius:15px;padding:15px;margin:13px 0;color:#432918}
+.report-block h3{font-size:17px;margin:0 0 12px;color:#432918}
+.report-line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.subject-progress{margin:13px 0}
+.subject-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.subject-progress span{font-size:13px;color:#705234}
+.progress-track{height:10px;border-radius:99px;background:#d4bd96;overflow:hidden}
+.progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9c713b,#563720)}
+.report-note{margin-top:14px}
+.tabs .tab[data-tab="report"]:before{content:"▥";font-size:20px}
+@media(max-width:420px){.report-grid{gap:8px}.report-stat{padding:12px}.report-stat b{font-size:22px}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
@@ -1467,7 +1485,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <div class="courses-block"><div class="section-heading"><div><span class="eyebrow">اختار المادة المناسبة</span><h2>الاشتراكات المتاحة</h2></div></div><div id="availableCourses" class="courses-list">جاري تحميل الاشتراكات...</div></div>
 </section>
 <div class="tabs">
-<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
+<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="report">تقريري</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
 </div>
 <section class="panel" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
 <section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الإجابات</button><div id="examResult" class="notice hidden"></div></section>
@@ -1482,6 +1500,32 @@ let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
 function render(){
+ if(current==='report'){
+  $('sectionTitle').textContent='تقرير مستوى الطالب';
+  const attempts=data.attempts||[];
+  const graded=attempts.filter(a=>a.review_status!=='pending_manual'&&Number(a.total)>0&&a.score!==null&&a.score!==undefined);
+  const pending=attempts.filter(a=>a.review_status==='pending_manual').length;
+  const earned=graded.reduce((n,a)=>n+Number(a.score||0),0);
+  const possible=graded.reduce((n,a)=>n+Number(a.total||0),0);
+  const average=possible?Math.round(earned/possible*100):null;
+  const best=graded.length?Math.max(...graded.map(a=>Number(a.total)>0?Number(a.score)/Number(a.total)*100:0)):null;
+  const latest=graded[0]||null;
+  const subjects=['تاريخ','جغرافيا'].map(subject=>{
+   const rows=graded.filter(a=>a.exam?.subject===subject);
+   const got=rows.reduce((n,a)=>n+Number(a.score||0),0),all=rows.reduce((n,a)=>n+Number(a.total||0),0);
+   return {subject,rows:rows.length,percent:all?Math.round(got/all*100):null};
+  });
+  $('items').innerHTML=`<div class="report-grid">
+   <div class="report-stat"><span>الامتحانات المُسلّمة</span><b>${attempts.length}</b></div>
+   <div class="report-stat"><span>متوسط الأداء</span><b>${average===null?'—':average+'%'}</b></div>
+   <div class="report-stat"><span>أفضل نتيجة</span><b>${best===null?'—':Math.round(best)+'%'}</b></div>
+   <div class="report-stat"><span>بانتظار التصحيح</span><b>${pending}</b></div>
+  </div>
+  <div class="report-block"><h3>آخر نتيجة</h3>${latest?`<div class="report-line"><strong>${esc(latest.exam?.title||'امتحان سابق')}</strong><b>${Number(latest.score)} / ${Number(latest.total)}</b></div><div class="muted">${new Date(latest.created_at).toLocaleDateString('ar-EG')}</div>`:'<div class="empty">لسه مفيش نتيجة نهائية مسجلة.</div>'}</div>
+  <div class="report-block"><h3>مستواك في كل مادة</h3>${subjects.map(s=>`<div class="subject-progress"><div><strong>${s.subject==='تاريخ'?'التاريخ':'الجغرافيا'}</strong><span>${s.rows?s.percent+'% · '+s.rows+' امتحان':'لا توجد نتائج بعد'}</span></div><div class="progress-track"><i style="width:${s.percent??0}%"></i></div></div>`).join('')}</div>
+  <div class="notice report-note">${average===null?'ابدأ بحل امتحان عشان يظهر تقرير مستواك هنا.':'استمر في المذاكرة ومراجعة أخطائك بعد كل امتحان لتحسين نتيجتك.'} ${pending?' عندك '+pending+' محاولة في انتظار مراجعة المدرس.':''}</div>`;
+  return;
+ }
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
  const arr=current==='exams'?(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at)>new Date()):(data[current]||[]);
@@ -1537,7 +1581,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at').eq('grade',profile.grade).eq('is_published',true).gt('question_count',0).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const attempts=await sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false});data.attempts=attempts.data||[];
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const attempts=await sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false});if(attempts.error)throw attempts.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
