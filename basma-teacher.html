@@ -591,6 +591,9 @@ header .ghost:hover{background:rgba(255,248,232,.15)!important}
  <div><label>حتى صفحة</label><input id="qb_page_end" type="number" min="1" placeholder="آخر صفحة في الملف"></div>
 </div>
 <p class="muted">حدد نطاق الصفحات التي تريد استخراجها فقط؛ اترك صفحة النهاية فارغة لاستخراج باقي الملف. ده يقلل وقت القراءة وخصوصًا ملفات الـOCR.</p>
+<div class="qb-actions"><button type="button" class="primary" id="qb_extract">استخراج الأسئلة ومعاينتها</button><button type="button" class="primary hidden" id="qb_save">اعتماد الأسئلة وحفظها في البنك</button></div>
+<div id="qb_status" class="notice" style="margin-top:12px">اختر ملف PDF ثم اضغط استخراج الأسئلة.</div>
+<div id="qb_preview"></div>
 </section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0">
 <h3 style="margin-top:0">🎲 إنشاء امتحان عشوائي من بنك الأسئلة</h3><details class="exam-accordion"><summary><span>إعدادات الامتحان العشوائي</span><small>افتح لتحديد البيانات والمدة والأسئلة</small></summary>
 <p class="muted">اختَر الصف والمادة والوحدة وعدد الأسئلة. المنصة تختار عينة عشوائية من الأسئلة المعتمدة فقط.</p>
