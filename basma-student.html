@@ -1530,6 +1530,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
 const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
 const VAPID_PUBLIC_KEY='BCCmXdSyXdAQzWYv8ltnB2g9m7WnH7Vxmxl2jzyqso9OMahYpdH3Ho8llWJ0A8ecYyW7Oi_gYiUwqnLFUJsRF-M';
+const PUSH_READY=false;
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],mistakes:[],notifications:[],notificationReads:[]}, current='lectures';
@@ -1615,7 +1616,7 @@ function render(){
  }
  if(current==='notifications'){
   $('sectionTitle').textContent='تنبيهات المنصة';
-  const pushButton='<div class="notice"><b>إشعارات الموبايل</b><div style="margin:6px 0">فعّلها عشان توصلك تنبيهات بَصمة حتى لما تقفل المنصة.</div><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الموبايل</button></div>';
+  const pushButton='<div class="notice"><b>إشعارات الموبايل</b><div style="margin:6px 0">فعّلها عشان توصلك تنبيهات بَصمة حتى لما تقفل المنصة.</div><button class="tab active" onclick="enablePushNotifications()">تجهيز إشعارات الموبايل</button></div>';
   if(data.notificationError){$('items').innerHTML='<div class="notice">تعذر تحميل التنبيهات حاليًا. حدّث الصفحة وحاول مرة أخرى.</div>';return;}
   const notices=data.notifications||[],reads=data.notificationReads||[];
   const unread=notices.filter(n=>!reads.includes(n.id)).length;
@@ -1671,6 +1672,7 @@ window.replyStudentQuestion=async function(){try{const message=$('studentQuestio
 function base64UrlToUint8Array(value){const padding='='.repeat((4-value.length%4)%4);const raw=atob((value+padding).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
 window.enablePushNotifications=async function(){
  try{
+  if(!PUSH_READY)throw Error('إشعارات الهاتف تحتاج إعداد المفتاح الآمن أولًا. افتح صفحة إعداد إشعارات بَصمة واتبع الخطوات.');
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('المتصفح ده لا يدعم إشعارات الويب. جرّب Chrome وحدّث التطبيق.');
   const permission=await Notification.requestPermission();
   if(permission!=='granted')throw Error('لازم تسمح بالإشعارات من إعدادات المتصفح.');
