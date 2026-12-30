@@ -371,6 +371,35 @@ header .wrap{max-width:1120px!important}
 @media(max-width:620px){main.wrap{padding-inline:12px!important}.teacher-nav-group{padding:12px!important}.teacher-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.teacher-nav .tab{min-height:104px!important;padding:11px 6px!important}.teacher-nav .teacher-nav-icon{width:39px!important;height:39px!important;flex-basis:39px!important}.teacher-nav .teacher-nav-label{font-size:14.5px!important}.teacher-nav-group h3{font-size:17px!important}}
 @media(max-width:360px){.teacher-nav .tab{min-height:96px!important}.teacher-nav .teacher-nav-icon{width:35px!important;height:35px!important;flex-basis:35px!important}.teacher-nav .teacher-nav-label{font-size:13.5px!important}}
 
+
+/* BASMA TEACHER COMPLETE DASHBOARD FINISH */
+header{padding:26px 16px 30px!important}
+header .wrap{max-width:1120px!important;display:grid!important;grid-template-columns:1fr auto;align-items:center!important;gap:12px 20px!important}
+header .brand{grid-column:1/-1!important;margin:0!important}
+header .teacher-welcome{grid-column:1!important;font-size:clamp(18px,4.4vw,23px)!important;line-height:1.9!important}
+header .ghost{grid-column:2!important;grid-row:2!important;align-self:center!important;min-height:44px!important;padding:10px 17px!important;border-radius:13px!important;font-weight:900!important;background:#fff3df18!important}
+.teacher-dashboard-overview{margin:20px 0 22px!important;padding:clamp(18px,3.5vw,27px)!important;border-radius:24px!important;border:1px solid #c9a15a!important;background:linear-gradient(145deg,#fff8e9 0%,#e5cda5 100%)!important;color:#3d2819!important;box-shadow:0 14px 32px #160d0830!important;overflow:hidden!important;position:relative!important}
+.teacher-dashboard-overview:after{content:"";position:absolute;left:-35px;bottom:-80px;width:210px;height:210px;border:1px solid #bd955d55;border-radius:50%;box-shadow:0 0 0 18px #bd955d12,0 0 0 38px #bd955d0b;pointer-events:none}
+.overview-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;position:relative!important;z-index:1!important}
+.overview-eyebrow{display:inline-block!important;color:#92652f!important;font-size:13px!important;font-weight:1000!important;letter-spacing:.2px!important}
+.overview-heading h1{margin:5px 0 4px!important;color:#402817!important;font-size:clamp(22px,5vw,29px)!important;line-height:1.5!important;font-weight:1000!important}
+.overview-heading p{margin:0!important;color:#735538!important;font-size:14px!important;font-weight:750!important;line-height:1.8!important}
+.overview-seal{width:58px!important;height:58px!important;flex:0 0 58px!important;display:grid!important;place-items:center!important;border-radius:19px!important;border:1px solid #c49a59!important;background:linear-gradient(145deg,#76502e,#422819)!important;color:#f4d99e!important;font-size:25px!important;font-weight:1000!important;box-shadow:0 7px 16px #54351f30!important}
+.overview-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:20px!important;position:relative!important;z-index:1!important}
+.overview-stat{min-width:0!important;display:flex!important;align-items:center!important;gap:10px!important;padding:13px 12px!important;border-radius:16px!important;border:1px solid #c7a675!important;background:linear-gradient(145deg,#fffdf6,#f1e1c5)!important;box-shadow:0 4px 12px #4b2e1714!important}
+.overview-stat-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#e7d1a9!important;color:#6d4725!important;font-size:21px!important;font-weight:1000!important}
+.overview-stat b{display:block!important;color:#432918!important;font-size:23px!important;font-weight:1000!important;line-height:1.2!important;font-variant-numeric:tabular-nums!important}
+.overview-stat small{display:block!important;margin-top:4px!important;color:#725638!important;font-size:12px!important;font-weight:900!important}
+.teacher-nav{margin:18px 0 24px!important}
+.teacher-nav-group{box-shadow:0 8px 20px #160d081c!important}
+.teacher-nav-group h3{letter-spacing:0!important}
+.teacher-nav .tab{cursor:pointer!important}
+.teacher-nav .tab:focus-visible,button:focus-visible{outline:3px solid #c99d54!important;outline-offset:3px!important}
+main.wrap>.panel{margin:0 0 20px!important}
+.lecture-current,.lecture-step,.panel>.notice{border-radius:16px!important}
+@media(max-width:680px){header .wrap{grid-template-columns:1fr auto!important;gap:9px 8px!important}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.overview-stat{padding:11px 10px!important}.overview-stat b{font-size:21px!important}.overview-heading p{font-size:13px!important}.overview-seal{width:50px!important;height:50px!important;flex-basis:50px!important}}
+@media(max-width:370px){.overview-stat{gap:7px!important;padding:9px 7px!important}.overview-stat-icon{width:33px!important;height:33px!important;flex-basis:33px!important}.overview-stat small{font-size:11px!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -378,7 +407,17 @@ header .wrap{max-width:1120px!important}
 <link rel="apple-touch-icon" href="icons/basma-icon.svg?v=4">
 </head><body>
 <header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome">أهلاً بيك يا مستر أحمد<br>لوحة إدارة منصة <span class="teacher-name-marker">مستر أحمد سمير</span></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
-<main class="wrap"><div id="notice" class="notice hidden"></div><nav class="tabs teacher-nav" aria-label="أقسام لوحة المدرس">
+<main class="wrap"><div id="notice" class="notice hidden"></div>
+<section class="teacher-dashboard-overview" aria-label="ملخص لوحة التحكم">
+ <div class="overview-heading"><div><span class="overview-eyebrow">مساحة إدارة بصمة</span><h1>إدارة منصتك بسهولة</h1><p>كل أدواتك التعليمية في مكان واحد. اختار القسم اللي عايز تشتغل عليه.</p></div><span class="overview-seal" aria-hidden="true">بَ</span></div>
+ <div class="overview-stats">
+  <div class="overview-stat"><span class="overview-stat-icon">▶</span><div><b id="teacherCountLectures">—</b><small>محاضرة</small></div></div>
+  <div class="overview-stat"><span class="overview-stat-icon">▤</span><div><b id="teacherCountNotes">—</b><small>مذكرة</small></div></div>
+  <div class="overview-stat"><span class="overview-stat-icon">✓</span><div><b id="teacherCountExams">—</b><small>امتحان</small></div></div>
+  <div class="overview-stat"><span class="overview-stat-icon">؟</span><div><b id="teacherCountQuestions">—</b><small>سؤال طالب</small></div></div>
+ </div>
+</section>
+<nav class="tabs teacher-nav" aria-label="أقسام لوحة المدرس">
 <section class="teacher-nav-group"><h3>إدارة المحتوى</h3><div class="teacher-nav-items"><button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span class="teacher-nav-label">المحاضرات</span></button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="teacher-nav-label">الملفات والمذكرات</span></button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8M9 3h6v3H9zM7 5H5v16h14V5h-2"/><path d="m8 13 2 2 5-5M8 18h8"/></svg><span class="teacher-nav-label">الامتحانات</span></button></div></section>
 <section class="teacher-nav-group"><h3>الطلاب والتواصل</h3><div class="teacher-nav-items"><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M17 11a3.5 3.5 0 1 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87"/></svg><span class="teacher-nav-label">إدارة الطلاب</span></button><button class="tab" type="button" onclick="openBasmaTab('questions')" data-tab="questions"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .9-1.7 1.2-1.7 2.7M12 16.5v.1"/></svg><span class="teacher-nav-label">أسئلة الطلاب</span></button><button class="tab" type="button" onclick="openBasmaTab('notifications')" data-tab="notifications"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="teacher-nav-label">التنبيهات</span></button></div></section>
 <section class="teacher-nav-group"><h3>الاشتراكات والمدفوعات</h3><div class="teacher-nav-items"><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13 13 20a2 2 0 0 1-3 0L3 13V4h9l8 8a2 2 0 0 1 0 1Z"/><circle cx="8" cy="8" r="1.3"/></svg><span class="teacher-nav-label">أسعار الاشتراكات</span></button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups"><svg class="teacher-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4M17 3v4"/></svg><span class="teacher-nav-label">المحافظ والشحن</span></button></div></section>
@@ -522,7 +561,15 @@ function msg(t){$('notice').textContent=t;$('notice').classList.remove('hidden')
 function val(id){return $(id).value.trim()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showTeacherTab(id){const allowed=['lectures','notes','exams','prices','topups','students','notifications','questions'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
-async function init(){const {data:{session}}=await sb.auth.getSession();if(!session){location.href='basma-auth.html';return}teacherId=session.user.id;const {data:role,error}=await sb.from('user_roles').select('role').eq('user_id',teacherId).maybeSingle();if(error||role?.role!=='teacher'){msg('تعذر تأكيد صلاحية المدرس: '+(error?.message||('الدور الحالي: '+(role?.role||'غير مسجل')))+'. جرّب تسجيل الخروج ثم الدخول بحساب المدرس.');return}const jobs=[loadAll(),loadPrices(),loadTopups(),loadTeacherNotifications(),loadTeacherQuestions()];loadStudents();await Promise.allSettled(jobs)}
+async function loadTeacherDashboardSummary(){
+ const specs=[['lectures','teacherCountLectures'],['notes','teacherCountNotes'],['exams','teacherCountExams'],['student_questions','teacherCountQuestions']];
+ await Promise.all(specs.map(async([table,id])=>{
+  const el=$(id);if(!el)return;
+  try{const {count,error}=await sb.from(table).select('id',{count:'exact',head:true});if(error)throw error;el.textContent=String(count??0);}
+  catch(e){el.textContent='—';console.warn('Dashboard count unavailable for '+table,e.message);}
+ }));
+}
+async function init(){const {data:{session}}=await sb.auth.getSession();if(!session){location.href='basma-auth.html';return}teacherId=session.user.id;const {data:role,error}=await sb.from('user_roles').select('role').eq('user_id',teacherId).maybeSingle();if(error||role?.role!=='teacher'){msg('تعذر تأكيد صلاحية المدرس: '+(error?.message||('الدور الحالي: '+(role?.role||'غير مسجل')))+'. جرّب تسجيل الخروج ثم الدخول بحساب المدرس.');return}const jobs=[loadAll(),loadPrices(),loadTopups(),loadTeacherNotifications(),loadTeacherQuestions(),loadTeacherDashboardSummary()];loadStudents();await Promise.allSettled(jobs)}
 async function deleteExam(examId){
  if(!examId)return;
  const confirmed=confirm('تحذير مهم: حذف هذا الامتحان نهائيًا سيحذف جميع أسئلته ومحاولات الطلاب وإجاباتهم ودرجاتهم وتعليقات التصحيح، ولا يمكن استعادتها. هل تريد المتابعة؟');
