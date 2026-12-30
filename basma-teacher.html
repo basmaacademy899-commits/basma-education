@@ -535,15 +535,36 @@ async function deleteExam(examId){
  }catch(e){msg('تعذر حذف الامتحان: '+(e.message||String(e)));}
 }
 window.deleteExam=deleteExam;
+async function deleteTeachingContent(table,id){
+ if(!['lectures','notes'].includes(table)||!id)return;
+ const isLecture=table==='lectures',label=isLecture?'المحاضرة':'المذكرة';
+ if(!confirm('هل أنت متأكد من حذف '+label+' نهائيًا؟ لن تظهر للطلاب بعد الحذف.'))return;
+ try{
+  const {data:item,error:readError}=await sb.from(table).select('*').eq('id',id).single();
+  if(readError)throw readError;
+  const {error:deleteError}=await sb.from(table).delete().eq('id',id);
+  if(deleteError)throw deleteError;
+  const bucket=isLecture?'basma-videos-private':'basma-notes-private';
+  const storedPath=isLecture?item.video_url:item.file_path;
+  let storageWarning='';
+  if(storedPath&&typeof storedPath==='string'&&!/^https?:\\/\\//i.test(storedPath)){
+   const {error:storageError}=await sb.storage.from(bucket).remove([storedPath]);
+   if(storageError)storageWarning=' لكن تعذر حذف الملف من التخزين: '+storageError.message;
+  }
+  msg('تم حذف '+label+' بنجاح.'+storageWarning);
+  await loadAll();
+ }catch(e){msg('تعذر حذف '+label+': '+(e.message||String(e)));}
+}
+window.deleteTeachingContent=deleteTeachingContent;
 async function loadAll(){
  const loadList=async(table,target)=>{
   const el=$(target);el.textContent='جاري تحميل القائمة...';
   try{
-   const request=sb.from(table).select('id,title,grade,subject,is_free,is_published,position').order('position');
+   const request=sb.from(table).select('*').order('position');
    const result=await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة الاتصال بقاعدة البيانات. حدّث الصفحة وحاول مرة أخرى.')),12000))]);
    if(result.error)throw result.error;
    const rows=result.data||[];
-   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(x.grade)} · ${esc(x.subject)} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div></div>`).join('')||'لا توجد عناصر بعد.';
+   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(x.grade)} · ${esc(x.subject)} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div><button type="button" class="primary danger small" onclick="deleteTeachingContent('${table}','${x.id}')">حذف ${table==='lectures'?'المحاضرة':'المذكرة'}</button></div>`).join('')||'لا توجد عناصر بعد.';
   }catch(e){el.textContent='تعذر تحميل القائمة: '+(e.message||String(e));}
  };
  await Promise.all([loadList('lectures','lectureList'),loadList('notes','noteList')]);
