@@ -251,6 +251,19 @@ input,select,textarea{border-radius:13px!important}
 button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;box-shadow:0 8px 18px #6a472622!important}
 @media(max-width:620px){body:after{inset:6px;border-radius:18px}.brand-seal{width:98px!important;height:98px!important;flex-basis:98px!important}.brand-seal .fingerprint-logo{width:69px!important;height:69px!important}.teacher-welcome{padding:14px!important}}
 
+
+/* BASMA ICON FINISH — TEACHER */
+.tabs .tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.45!important}
+.tabs .tab:before{content:"";display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:linear-gradient(145deg,#68472d,#392416);color:#f5dda6;border:1px solid #c9a15e;box-shadow:0 4px 10px #160d0825;font-size:18px;font-weight:900}
+.tabs .tab[data-tab="lectures"]:before{content:"▶"}
+.tabs .tab[data-tab="notes"]:before{content:"▤"}
+.tabs .tab[data-tab="exams"]:before{content:"✎"}
+.tabs .tab[data-tab="prices"]:before{content:"◇"}
+.tabs .tab[data-tab="topups"]:before{content:"◈"}
+.tabs .tab[data-tab="students"]:before{content:"♙"}
+.tabs .tab.active:before{background:linear-gradient(145deg,#f0d69a,#c99b50);color:#432a18}
+@media(max-width:620px){.tabs .tab:before{width:31px;height:31px;font-size:16px}.tabs .tab{gap:6px!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
