@@ -1,11 +1,34 @@
-const CACHE_NAME = 'basma-shell-v93';
-const CORE = ['/basma-education/','/basma-education/index.html?v=baccalaureate-labels1','/basma-education/basma-student.html?v=student-vapid-renew2','/basma-education/basma-teacher.html?v=push-status2','/basma-education/manifest.webmanifest?v=9','/basma-education/icons/basma-icon.svg?v=12'];
+const CACHE_NAME = 'basma-shell-v94';
+const CORE = ['/basma-education/','/basma-education/index.html?v=baccalaureate-labels1','/basma-education/basma-student.html?v=push-custom-v1','/basma-education/basma-teacher.html?v=push-status2','/basma-education/manifest.webmanifest?v=9','/basma-education/icons/basma-icon.svg?v=12'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('push',event=>{
  let payload={title:'بَصمة',body:'عندك تنبيه جديد على المنصة.',url:'/basma-education/basma-student.html'};
- try{if(event.data)payload={...payload,...event.data.json()}}catch(e){}
- event.waitUntil(self.registration.showNotification(payload.title||'بَصمة',{body:payload.body||'',icon:'/basma-education/icons/basma-icon.svg',badge:'/basma-education/icons/basma-icon.svg',data:{url:payload.url||'/basma-education/basma-student.html'},dir:'rtl',lang:'ar'}));
+ try{
+  if(event.data){
+   const raw=event.data.text();
+   if(raw){
+    try{
+     const parsed=JSON.parse(raw);
+     if(parsed&&typeof parsed==='object')payload={...payload,...parsed};
+     else payload.body=String(parsed);
+    }catch(e){payload.body=raw;}
+   }
+  }
+ }catch(e){console.error('Basma push payload could not be read',e);}
+ const title=String(payload.title||'بَصمة');
+ const body=String(payload.body||'عندك تنبيه جديد على المنصة.');
+ const target=String(payload.url||'/basma-education/basma-student.html');
+ event.waitUntil(self.registration.showNotification(title,{
+  body,
+  icon:'/basma-education/icons/basma-icon.svg',
+  badge:'/basma-education/icons/basma-icon.svg',
+  data:{url:target},
+  dir:'rtl',
+  lang:'ar',
+  tag:payload.id?('basma-'+String(payload.id)):'basma-notification',
+  renotify:false
+ }));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
