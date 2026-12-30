@@ -769,7 +769,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 </details>
 <details class="teacher-accordion form-accordion" id="qbPasteMethod">
 <summary><span>📝 الطريقة ٢: لصق نص الأسئلة</span><small>الصق الأسئلة كما هي، والمنصة ترتبها للمراجعة</small></summary>
-<div class="notice">قسّم الإدخال إلى ٣ أجزاء: أسئلة الاختياري واختياراتها، ثم مفتاح الإجابة المرقّم (مثل 1- أ و2- ج)، ثم الأسئلة المقالية. المنصة ترتّب النص كما هو ولا تولّد أسئلة؛ وتطبّق مفتاحك على الاختياري، وتترك أي إجابة ناقصة لتحديدها يدويًا.</div>
+<div class="notice">قسّم الإدخال إلى ٣ أجزاء: أسئلة الاختياري واختياراتها، ثم مفتاح الإجابة المرقّم (مثل 1- أ و2- ج)، ثم الأسئلة المقالية. المنصة ترتّب النص كما هو ولا تولّد أسئلة؛ وتطبّق مفتاحك على الاختياري حسب رقم السؤال، وتترك المقالي بلا إجابة صحيحة لتصححه بنفسك.</div>
 <div class="grid"><div><label for="qb_paste_grade">الصف</label><select id="qb_paste_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label for="qb_paste_subject">المادة</label><select id="qb_paste_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label for="qb_paste_unit">الوحدة / الدرس</label><input id="qb_paste_unit" placeholder="مثال: الوحدة الثانية"></div></div>
 <label for="qb_paste_text">أولًا: أسئلة الاختيار من متعدد (بالأسئلة والاختيارات فقط)</label>
 <textarea id="qb_paste_text" rows="10" placeholder="١- اكتب نص السؤال هنا؟\nأ) الاختيار الأول\nب) الاختيار الثاني\nج) الاختيار الثالث\nد) الاختيار الرابع\n\n٢- السؤال التالي..."></textarea>
@@ -972,17 +972,17 @@ function qbParsePage(text,page,method){
  if(!normalized)return [];
  const lines=normalized.split('\n').map(x=>x.trim()).filter(Boolean);
  const questionStart=/^(?:سؤال\s*)?([0-9٠-٩]{1,3})\s*(?:[.)\]ـ:：\-–]|(?=\s))\s*(.+)$/;
- const starts=[];
- for(let i=0;i<lines.length;i++){const m=lines[i].match(questionStart);if(m&&m[2].trim().length>2)starts.push(i);}
+ const starts=[],questionNumbers=[];
+ for(let i=0;i<lines.length;i++){const m=lines[i].match(questionStart);if(m&&m[2].trim().length>2){starts.push(i);questionNumbers.push(Number(qbDigits(m[1])));}}
  let chunks=[];
  if(starts.length){
   for(let i=0;i<starts.length;i++){
    const end=i+1<starts.length?starts[i+1]:lines.length;
    const body=lines.slice(starts[i],end);
    body[0]=body[0].replace(questionStart,'$2').trim();
-   if(body.join(' ').trim().length>5)chunks.push(body);
+   if(body.join(' ').trim().length>5)chunks.push({lines:body,number:questionNumbers[i]});
   }
- }else chunks=[lines];
+ }else chunks=[{lines,number:null}];
  const normalizeLabel=x=>x==='ا'||x==='إ'?'أ':x.toUpperCase();
  const labels=['أ','ب','ج','د'];
  function splitInline(line){
@@ -994,8 +994,8 @@ function qbParsePage(text,page,method){
   if(first!==0||found.some((x,i)=>x!==labels[i]))return null;
   return {prefix:line.slice(0,matches[0].index).trim(),parts:matches.map((m,i)=>line.slice(m.index+m[0].length,i+1<matches.length?matches[i+1].index:line.length).trim())};
  }
- return chunks.map(chunk=>{
-  const questionLines=[],options=[];
+ return chunks.map(chunkData=>{
+  const chunk=chunkData.lines,questionLines=[],options=[];
   let inOptions=false;
   for(const rawLine of chunk){
    const line=rawLine.trim();
@@ -1013,13 +1013,13 @@ function qbParsePage(text,page,method){
   const questionText=questionLines.join(' ').replace(/\s+/g,' ').trim();
   const cleanOptions=options.map(x=>x.trim()).filter(Boolean).slice(0,4);
   const has=cleanOptions.length>0;
-  return {question_text:questionText||chunk.join(' ').trim(),question_type:has?'mcq':'essay',options:cleanOptions,correct_index:null,page_number:page,extraction_method:method,confidence:method==='ocr'?0.6:0.9,points:1,needs_review:has&&cleanOptions.length!==4};
+  return {question_text:questionText||chunk.join(' ').trim(),question_number:chunkData.number,question_type:has?'mcq':'essay',options:cleanOptions,correct_index:null,page_number:page,extraction_method:method,confidence:method==='ocr'?0.6:0.9,points:1,needs_review:has&&cleanOptions.length!==4};
  }).filter(q=>q.question_text.length>5);
 }
 function qbRenderDraft(){
  const box=$('qb_preview');if(!box)return;
  if(!questionBankDraft.length){box.innerHTML='<div class="notice">لم يتم العثور على أسئلة واضحة. يمكنك تجربة ملف أوضح أو استخراج نص PDF يدويًا.</div>';$('qb_save').classList.add('hidden');return;}
- box.innerHTML='<div class="notice">تم العثور على '+questionBankDraft.length+' سؤالًا. الاختياري يحتاج ٤ اختيارات وإجابة صحيحة تحددها أنت، أما المقالي فلا يحتاج إجابة صحيحة.</div>'+questionBankDraft.map((q,i)=>'<article class="qb-question" data-qb-index="'+i+'"><div class="qb-meta"><b>السؤال '+(i+1)+' · صفحة '+(q.page_number||'—')+'</b><label style="margin:0"><input type="checkbox" class="qb-include" checked style="width:auto"> اعتماده</label></div><label>نص السؤال</label><textarea class="qb-text">'+esc(q.question_text)+'</textarea><div class="grid"><div><label>نوع السؤال</label><select class="qb-type"><option value="mcq" '+(q.question_type==='mcq'?'selected':'')+'>اختيار من متعدد</option><option value="essay" '+(q.question_type==='essay'?'selected':'')+'>مقالي</option></select></div><div><label>الدرجة</label><input class="qb-points" type="number" min="1" value="'+Number(q.points||1)+'"></div></div><div class="qb-mcq-fields" '+(q.question_type==='essay'?'hidden':'')+'><label>الاختيارات الأربعة (لازم تكمل الأربعة في سؤال الاختيار من متعدد)</label><div class="qb-options">'+[0,1,2,3].map(k=>'<input class="qb-option" data-option="'+k+'" placeholder="الاختيار '+(k+1)+'" value="'+esc(q.options[k]||'')+'">').join('')+'</div><label>الإجابة الصحيحة (تحددها بنفسك)</label><select class="qb-answer"><option value="">حدد الإجابة الصحيحة</option>'+[0,1,2,3].map(k=>'<option value="'+k+'" '+(q.correct_index===k?'selected':'')+'>الاختيار '+(k+1)+'</option>').join('')+'</select>'+(q.needs_review?'<div class="notice" style="border-color:#c77b43;color:#7a431c">⚠️ تم العثور على '+q.options.length+' اختيارات فقط من أصل 4. أكمل الناقص أو استبعد السؤال قبل الحفظ.</div>':'')+'</div><div class="qb-essay-note" '+(q.question_type==='essay'?'':'hidden')+'>سؤال مقالي — لن نطلب إجابة صحيحة أو اختيارات.</div><small class="muted">طريقة الاستخراج: '+(q.extraction_method==='ocr'?'قراءة ضوئية OCR':'استخراج النص')+' · راجع المحتوى قبل الحفظ.</small></article>').join('');
+ box.innerHTML='<div class="notice">تم العثور على '+questionBankDraft.length+' سؤالًا. الإجابات الموجودة في مفتاح المدرس تظهر محددة تلقائيًا، والمقالي لا يحتاج إجابة صحيحة.</div>'+questionBankDraft.map((q,i)=>'<article class="qb-question" data-qb-index="'+i+'"><div class="qb-meta"><b>السؤال '+(q.question_number||i+1)+' · صفحة '+(q.page_number||'—')+'</b><label style="margin:0"><input type="checkbox" class="qb-include" checked style="width:auto"> اعتماده</label></div><label>نص السؤال</label><textarea class="qb-text">'+esc(q.question_text)+'</textarea><div class="grid"><div><label>نوع السؤال</label><select class="qb-type"><option value="mcq" '+(q.question_type==='mcq'?'selected':'')+'>اختيار من متعدد</option><option value="essay" '+(q.question_type==='essay'?'selected':'')+'>مقالي</option></select></div><div><label>الدرجة</label><input class="qb-points" type="number" min="1" value="'+Number(q.points||1)+'"></div></div><div class="qb-mcq-fields" '+(q.question_type==='essay'?'hidden':'')+'><label>الاختيارات الأربعة (لازم تكمل الأربعة في سؤال الاختيار من متعدد)</label><div class="qb-options">'+[0,1,2,3].map(k=>'<input class="qb-option" data-option="'+k+'" placeholder="الاختيار '+(k+1)+'" value="'+esc(q.options[k]||'')+'">').join('')+'</div><label>الإجابة الصحيحة</label><select class="qb-answer"><option value="">حدد الإجابة الصحيحة</option>'+[0,1,2,3].map(k=>'<option value="'+k+'" '+(q.correct_index===k?'selected':'')+'>الاختيار '+(k+1)+'</option>').join('')+'</select>'+(q.needs_review?'<div class="notice" style="border-color:#c77b43;color:#7a431c">⚠️ تم العثور على '+q.options.length+' اختيارات فقط من أصل 4. أكمل الناقص أو استبعد السؤال قبل الحفظ.</div>':'')+'</div><div class="qb-essay-note" '+(q.question_type==='essay'?'':'hidden')+'>سؤال مقالي — لن نطلب إجابة صحيحة أو اختيارات.</div><small class="muted">طريقة الاستخراج: '+(q.extraction_method==='ocr'?'قراءة ضوئية OCR':'استخراج النص')+' · راجع المحتوى قبل الحفظ.</small></article>').join('');
  $('qb_save').classList.remove('hidden');
 }
 $('qb_preview').addEventListener('change',e=>{
@@ -1091,21 +1091,22 @@ $('qb_parse_paste').addEventListener('click',()=>{
   const essayDraft=essayRaw.trim()?qbParsePage(essayRaw,null,'text').map(q=>({...q,question_type:'essay',options:[],correct_index:null,needs_review:false})):[];
   const labels=['أ','ب','ج','د'],answerMap=new Map();
   const normalizedKey=qbDigits(answerRaw).replace(/[إأا]/g,'أ').replace(/\r/g,'\n');
-  const keyPattern=/(?:^|[\s،,;؛])([0-9]{1,3})\s*(?:[-.)：:]\s*|\s+)([أبجد]|[ABCD])(?=$|[\s،,;؛])/g;
-  let match;
-  while((match=keyPattern.exec(normalizedKey))!==null){
+  for(const rawLine of normalizedKey.split('\n')){
+   const line=rawLine.trim();if(!line)continue;
+   const match=line.match(/^(?:سؤال\s*)?([0-9]{1,3})\s*(?:[-.)：:]|\s+)\s*[[(（]?\s*([أبجد]|[ABCD])\s*[)\]）]?\s*$/i);
+   if(!match)continue;
    const n=Number(match[1]),rawLetter=match[2].toUpperCase();
    const letter=rawLetter==='A'?'أ':rawLetter==='B'?'ب':rawLetter==='C'?'ج':rawLetter==='D'?'د':rawLetter;
    if(n>0&&labels.includes(letter))answerMap.set(n,labels.indexOf(letter));
   }
   let applied=0;
-  mcqDraft.forEach((q,i)=>{if(answerMap.has(i+1)){q.correct_index=answerMap.get(i+1);applied++;}});
+  mcqDraft.forEach((q,i)=>{const questionNo=Number(q.question_number||i+1);if(answerMap.has(questionNo)){q.correct_index=answerMap.get(questionNo);q.answer_from_key=true;applied++;}});
   questionBankDraft=[...mcqDraft,...essayDraft];
   if(!questionBankDraft.length)throw Error('لم أتعرف على الأسئلة. رقّم أسئلة الاختياري والمقالي بوضوح مثل 1- أو ١).');
   qbRenderDraft();
   const missing=mcqDraft.length-applied;
   $('qb_status').textContent='تم تنظيم '+questionBankDraft.length+' سؤالًا من النص الملصوق. راجع الأسئلة قبل الحفظ.';
-  $('qb_paste_status').textContent='تم تنظيم '+mcqDraft.length+' اختياري و'+essayDraft.length+' مقالي. تم تطبيق مفتاح الإجابة على '+applied+' سؤال اختياري'+(missing>0?'، ويتبقى '+missing+' إجابة تحتاج تحديدًا يدويًا.':'.');
+  $('qb_paste_status').textContent='تم تنظيم '+mcqDraft.length+' اختياري و'+essayDraft.length+' مقالي. قرأت '+answerMap.size+' إجابة من المفتاح، وطُبّق منها '+applied+' على الأسئلة المطابقة للأرقام.'+(missing>0?' ويتبقى '+missing+' سؤال اختياري بلا إجابة محددة.':' كل أسئلة الاختياري لها إجابة من المفتاح.');
   $('qb_save').classList.remove('hidden');
   $('qb_preview').scrollIntoView({behavior:'smooth',block:'start'});$('qb_save').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$('qb_paste_status').textContent='تعذر تنظيم النص: '+(e.message||String(e));}
