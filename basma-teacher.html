@@ -1157,7 +1157,7 @@ $('qbg_create').addEventListener('click',async()=>{
  const button=$('qbg_create'),status=$('qbg_status'),say=t=>status.textContent=t;
  try{
   const title=val('qbg_title'),minutes=Number($('qbg_minutes').value),wantedMcq=Number($('qbg_mcq_count').value),wantedEssay=Number($('qbg_essay_count').value),total=wantedMcq+wantedEssay;
-  if(!title||!grade)throw Error('اكتب عنوان الامتحان واختر الصف.');
+  if(!title)throw Error('اكتب عنوان الامتحان.');
   if(!Number.isInteger(minutes)||minutes<1||!Number.isInteger(wantedMcq)||!Number.isInteger(wantedEssay)||wantedMcq<0||wantedEssay<0||total<1||total>100)throw Error('حدد عددًا صحيحًا للاختياري والمقالي، ويكون الإجمالي من 1 إلى 100.');
   button.disabled=true;button.textContent='جاري تجهيز الامتحان...';say('جاري البحث عن الأسئلة المعتمدة...');
   const bankId=$('qbg_bank_select').value;if(!bankId)throw Error('اختر بنك الأسئلة الذي تريد السحب منه.');
