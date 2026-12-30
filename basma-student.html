@@ -1613,7 +1613,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <section class="tab-group"><h3 class="tab-group-title">حسابي</h3><button class="tab" data-tab="subscriptions"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 13H5L4 7Z"/><path d="M9 7a3 3 0 0 1 6 0M8 11h8M8 15h5"/></svg></span><span class="tab-label">اشتراكاتي</span></button></section>
 </div>
 <section class="panel" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
-<section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الإجابات</button><div id="examResult" class="notice hidden"></div></section>
+<section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><div id="examNavigation" class="exam-navigation"><button type="button" id="prevQuestion" class="tab">السؤال السابق</button><span id="questionCounter" class="muted"></span><button type="button" id="nextQuestion" class="tab active">السؤال التالي</button></div><div id="examReview" class="exam-review hidden"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الاختبار</button><div id="examResult" class="notice hidden"></div></section>
 <section class="panel"><h2>تنبيه</h2><div class="muted">المحتوى الظاهر بيتحدد حسب صفك وحالة حسابك وصلاحيات اشتراكك. لو حسابك لسه قيد المراجعة، اطلب من المدرس تفعيله.</div></section>
 </main>
 <script>
@@ -1827,7 +1827,7 @@ async function init(){
  render();await loadWalletFeatures(uid);
 }
 
-let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null;
+let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null,currentQuestionIndex=0,examSubmitting=false;
 window.beginExam=async function(id){
  try{
   const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');if(exam.expires_at&&new Date(exam.expires_at)<=new Date())throw Error('انتهت مدة إتاحة هذا الامتحان ولم يعد متاحًا.');
@@ -1839,7 +1839,7 @@ window.beginExam=async function(id){
   const seconds=Number(started.data?.remaining_seconds||0);
   deadline=seconds>0?Date.now()+seconds*1000:null;
   $('runnerTitle').textContent=exam.title;$('examResult').classList.add('hidden');
-  $('questionArea').innerHTML=qs.map((q,i)=>`<div class="item"><strong>${i+1}. ${esc(q.text)}</strong><div class="muted">الدرجة: ${q.points||1} · ${q.question_type==='essay'?'سؤال مقالي':'اختيار من متعدد'}</div>${q.question_type==='essay'?'<textarea rows="5" placeholder="اكتب إجابتك هنا..." oninput="writeEssayAnswer(\''+q.id+'\',this.value)"></textarea>':(q.options||[]).map((o,j)=>`<label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="radio" name="q_${q.id}" value="${j}" onchange="chooseAnswer('${q.id}',${j})">${esc(o)}</label>`).join('')}</div>`).join('');
+    currentQuestionIndex=0;examSubmitting=false;$("examReview").classList.add("hidden");renderExamQuestion();
   $('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
   if(timerHandle)clearInterval(timerHandle);updateTimer();timerHandle=setInterval(updateTimer,1000);
  }catch(e){showNotice('تعذر بدء الامتحان: '+e.message)}
@@ -1851,8 +1851,8 @@ function updateTimer(){if(!deadline){$('timerText').textContent='لا يوجد �
  if(left===0){clearInterval(timerHandle);submitCurrentExam(true)}
 }
 async function submitCurrentExam(auto=false){
- if(!activeExam)return;
- $('submitExam').disabled=true;
+ if(!activeExam||examSubmitting)return;
+ examSubmitting=true;$('submitExam').disabled=true;$('prevQuestion').disabled=true;$('nextQuestion').disabled=true;
  try{
   const result=await sb.rpc('submit_exam',{_exam_id:activeExam.id,_answers:examAnswers});
   if(result.error)throw result.error;
@@ -1860,12 +1860,30 @@ async function submitCurrentExam(auto=false){
   if(d.status==='time_expired')$('examResult').textContent='انتهى الوقت. تم تسجيل محاولة متأخرة للمراجعة من المدرس ولم تُحتسب درجة تلقائية.';
   else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
   else $('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;
-  $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');
+  $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');
   const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes')render()}
   if(timerHandle)clearInterval(timerHandle);
- }catch(e){$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false}
+ }catch(e){examSubmitting=false;$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false;renderExamQuestion()}
 }
-$('submitExam').addEventListener('click',()=>submitCurrentExam(false));
+function renderExamQuestion(){
+ if(!activeExam||!examQuestions.length)return;
+ const q=examQuestions[currentQuestionIndex],answer=examAnswers[q.id];
+ $('questionArea').innerHTML=`<div class="item exam-single-question"><div class="muted">السؤال ${currentQuestionIndex+1} من ${examQuestions.length} · الدرجة: ${q.points||1}</div><h3>${esc(q.text)}</h3>${q.question_type==='essay'?`<textarea rows="5" placeholder="اكتب إجابتك هنا..." oninput="writeEssayAnswer('${q.id}',this.value)">${esc(answer||'')}</textarea>`:(q.options||[]).map((o,j)=>`<label class="exam-option"><input type="radio" name="q_${q.id}" value="${j}" ${Number(answer)===j?'checked':''} onchange="chooseAnswer('${q.id}',${j})"><span>${esc(o)}</span></label>`).join('')}</div>`;
+ $('questionCounter').textContent=(currentQuestionIndex+1)+' / '+examQuestions.length+' · '+Object.keys(examAnswers).length+' مجاب';
+ $('prevQuestion').disabled=currentQuestionIndex===0;$('nextQuestion').disabled=currentQuestionIndex===examQuestions.length-1;
+ $('nextQuestion').textContent=currentQuestionIndex===examQuestions.length-1?'آخر سؤال':'السؤال التالي';$('submitExam').disabled=examSubmitting;
+}
+window.goExamQuestion=function(delta){if(examSubmitting)return;currentQuestionIndex=Math.max(0,Math.min(examQuestions.length-1,currentQuestionIndex+delta));renderExamQuestion();};
+function openExamReview(){
+ if(!activeExam||examSubmitting)return;
+ const unanswered=examQuestions.filter(q=>examAnswers[q.id]===undefined||examAnswers[q.id]===null||String(examAnswers[q.id]).trim()==='');
+ $('examReview').innerHTML=`<h3>مراجعة سريعة قبل التسليم</h3><p>أجبت عن ${examQuestions.length-unanswered.length} من ${examQuestions.length} سؤالًا.</p><div class="exam-review-list">${examQuestions.map((q,i)=>`<button type="button" class="tab" onclick="jumpToExamQuestion(${i})">السؤال ${i+1}: ${examAnswers[q.id]===undefined||String(examAnswers[q.id]).trim()===''?'لم تتم الإجابة':'تمت الإجابة'}</button>`).join('')}</div><p>${unanswered.length?'فيه '+unanswered.length+' سؤال بدون إجابة. تقدر ترجع تراجعه أو تسلّم فورًا.':'كل الأسئلة تمت الإجابة عنها.'}</p><button type="button" class="tab" onclick="closeExamReview()">أراجع إجاباتي</button> <button type="button" class="tab active" onclick="confirmExamSubmit()">تسليم فوري</button>`;
+ $('examReview').classList.remove('hidden');$('examReview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+window.jumpToExamQuestion=function(i){$('examReview').classList.add('hidden');currentQuestionIndex=i;renderExamQuestion();$('questionArea').scrollIntoView({behavior:'smooth',block:'nearest'});};
+window.closeExamReview=function(){$('examReview').classList.add('hidden');};
+window.confirmExamSubmit=function(){closeExamReview();submitCurrentExam(false);};
+$('prevQuestion').addEventListener('click',()=>goExamQuestion(-1));$('nextQuestion').addEventListener('click',()=>goExamQuestion(1));$('submitExam').addEventListener('click',openExamReview);
 
 $('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.replace('basma-auth.html')});
 init().catch(e=>showNotice('حصل خطأ أثناء تحميل الصفحة: '+e.message));
