@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعداد إشعارات بَصمة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#f3e6cf;color:#4b2d1c;font-family:Tahoma,Arial,sans-serif}
+main{max-width:680px;margin:24px auto;background:#fff8e9;border:1px solid #c9a66e;border-radius:22px;padding:24px;box-shadow:0 14px 35px #50351b20}
+h1{margin-top:0;color:#563720}p,li{line-height:1.9}.muted{color:#80664a}
+button{border:0;border-radius:12px;padding:13px 18px;background:#563720;color:#fff4dc;font-weight:800;font-size:15px;cursor:pointer;margin:8px 0}
+label{display:block;font-weight:800;margin:16px 0 7px}
+textarea{width:100%;min-height:78px;direction:ltr;text-align:left;resize:vertical;padding:12px;border:1px solid #cdb995;border-radius:11px;background:#fffdf7;color:#382418;font:13px monospace}
+.warn{background:#f4dfd0;border:1px solid #d6a48c;border-radius:12px;padding:13px;color:#773c29}
+.step{background:#f5ead5;border-radius:12px;padding:12px;margin:10px 0}
+</style></head>
+<body><main>
+<h1>إعداد إشعارات الموبايل لمنصة بَصمة</h1>
+<p>الصفحة دي بتولّد مفتاحين على جهازك فقط. المفتاح الخاص لا يتم إرساله لأي موقع ولا يتم حفظه في المنصة.</p>
+<button id="generate">توليد مفاتيح الإشعارات</button>
+<div id="result" hidden>
+<label>المفتاح العام (مسموح بمشاركته)</label><textarea id="publicKey" readonly></textarea><button data-copy="publicKey">نسخ المفتاح العام</button>
+<label>المفتاح الخاص (سري جدًا)</label><textarea id="privateKey" readonly></textarea><button data-copy="privateKey">نسخ المفتاح الخاص</button>
+<div class="warn"><b>مهم:</b> لا ترسل المفتاح الخاص في رسالة ولا تضعه في GitHub. انسخه مباشرة إلى إعدادات أسرار Supabase بالاسم VAPID_PRIVATE_KEY.</div>
+</div>
+<div class="step"><b>بعد توليد المفاتيح:</b>
+<ol><li>انسخ المفتاح الخاص والصقه في Supabase Dashboard → Edge Functions → Secrets، باسم <b>VAPID_PRIVATE_KEY</b>.</li><li>انسخ المفتاح العام وابعته في المحادثة هنا فقط؛ المفتاح العام ليس سرًا، وسأربطه بالمنصة.</li><li>بعدها نكمل اختبار الإشعارات على الموبايل.</li></ol>
+</div>
+<p class="muted">استخدم نفس الجهاز والمتصفح الذي ستنسخ منه المفاتيح، ولا تضغط توليد مرة ثانية بعد حفظ المفتاح الخاص إلا لو هتستبدل المفتاحين معًا.</p>
+</main>
+<script>
+const b64=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+document.getElementById('generate').onclick=async()=>{
+ const button=document.getElementById('generate');button.disabled=true;
+ try{
+  const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const publicRaw=await crypto.subtle.exportKey('raw',pair.publicKey);
+  const privateJwk=await crypto.subtle.exportKey('jwk',pair.privateKey);
+  document.getElementById('publicKey').value=b64(publicRaw);
+  document.getElementById('privateKey').value=privateJwk.d;
+  document.getElementById('result').hidden=false;
+  button.textContent='تم توليد المفاتيح';
+ }catch(e){alert('تعذر توليد المفاتيح: '+e.message);button.disabled=false;}
+};
+document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
+ const field=document.getElementById(button.dataset.copy);
+ try{await navigator.clipboard.writeText(field.value);button.textContent='تم النسخ';}
+ catch(e){field.focus();field.select();alert('انسخ النص المحدد يدويًا.');}
+});
+</script></body></html>
