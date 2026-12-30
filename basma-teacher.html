@@ -766,28 +766,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <div class="qb-actions"><button type="button" class="primary" id="qb_extract">استخراج الأسئلة ومعاينتها</button><button type="button" class="primary hidden" id="qb_save">اعتماد الأسئلة وحفظها في البنك</button></div>
 <div id="qb_status" class="notice" style="margin-top:12px">اختر ملف PDF ثم اضغط استخراج الأسئلة.</div>
 <div id="qb_preview"></div>
-</details></section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0">
-<h3 style="margin-top:0">🎲 إنشاء امتحان عشوائي من بنك الأسئلة</h3><details class="exam-accordion"><summary><span>إعدادات الامتحان العشوائي</span><small>افتح لتحديد البيانات والمدة والأسئلة</small></summary>
-<p class="muted">اختَر الصف والمادة والوحدة وعدد الأسئلة. المنصة تختار عينة عشوائية من الأسئلة المعتمدة فقط.</p>
-<div class="grid">
- <div><label>عنوان الامتحان</label><input id="qbg_title" placeholder="امتحان الوحدة الأولى"></div>
- <div><label>الصف</label><select id="qbg_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div>
- <div><label>المادة</label><select id="qbg_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div>
- <div><label>الوحدة</label><input id="qbg_unit" placeholder="اكتب اسم الوحدة كما في البنك"></div>
- <div><label>المدة بالدقائق</label><input id="qbg_minutes" type="number" min="1" value="30"></div>
- <div><label>عدد الاختيار من متعدد</label><input id="qbg_mcq" type="number" min="0" value="8"></div>
- <div><label>عدد الأسئلة المقالية</label><input id="qbg_essay" type="number" min="0" value="2"></div>
- <div><label>الاختياري من صفحة</label><input id="qbg_mcq_from" type="number" min="1" value="1"></div>
- <div><label>إلى صفحة</label><input id="qbg_mcq_to" type="number" min="1" placeholder="بدون حد"></div>
- <div><label>المقالي من صفحة</label><input id="qbg_essay_from" type="number" min="1" value="1"></div>
- <div><label>إلى صفحة</label><input id="qbg_essay_to" type="number" min="1" placeholder="بدون حد"></div>
-</div>
-<label>وصف إضافي (اختياري)</label><textarea id="qbg_desc" placeholder="تعليمات للطلاب..."></textarea>
-<div class="notice" style="margin:12px 0"><label><input id="qbg_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين في هذا الامتحان</label><div class="grid"><div><label>الحد الأدنى للحصول على الشهادة (%)</label><input id="qbg_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="qbg_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div>
-<div class="grid"><label><input id="qbg_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="qbg_pub" type="checkbox" checked style="width:auto"> نشر للطلاب</label></div>
-<div class="notice" id="qbg_status">سيتم السحب من الأسئلة المعتمدة التي تطابق الصف والمادة والوحدة.</div>
-<button type="button" class="primary" id="qbg_create">إنشاء الامتحان العشوائي</button></details>
-</section><details class="exam-accordion"><summary><span>١. بيانات الامتحان الأساسية</span><small>العنوان والصف والمادة</small></summary><div class="grid"><div><label>عنوان الامتحان</label><input id="e_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="e_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="e_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div></div></details><details class="exam-accordion"><summary><span>٢. المدة وعدد الأسئلة</span><small>افتح لتحديد الوقت وتوزيع الأسئلة</small></summary><div class="grid"><div><label>المدة بالدقائق</label><input id="e_minutes" type="number" min="1" value="30"></div><div><label>عدد أسئلة الاختيار من متعدد</label><input id="e_mcq_count" type="number" min="0" step="1" value="8"></div><div><label>عدد الأسئلة المقالية</label><input id="e_essay_count" type="number" min="0" step="1" value="2"></div><div><label>موعد انتهاء إتاحة الامتحان</label><input id="e_expires_at" type="datetime-local"><small>حدد اليوم والساعة التي يختفي بعدها الامتحان من حسابات الطلاب. اتركه فارغًا ليظل متاحًا بدون انتهاء.</small></div></div></details><details class="exam-accordion"><summary><span>٣. الوصف وإعدادات النشر</span><small>التعليمات والمجانية والإتاحة</small></summary><label>وصف الامتحان</label><textarea id="e_desc"></textarea><label><input id="e_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="e_pub" type="checkbox" checked style="width:auto"> نشر للطلاب</label><div class="notice" style="margin:12px 0"><label><input id="e_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين في هذا الامتحان</label><div class="grid"><div><label>الحد الأدنى للحصول على الشهادة (%)</label><input id="e_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="e_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div></details><button class="primary" id="saveExam">إنشاء الامتحان</button><h3>الامتحانات الحالية</h3><div id="examList" class="muted">جاري التحميل...</div>
+</details></section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0"><h3 style="margin-top:0">🎲 الخطوة ٢: إنشاء امتحان عشوائي</h3><p class="muted">بعد حفظ الأسئلة في بنك الأسئلة، اختَر الصف والمادة وعدد الأسئلة فقط. المنصة تسحب عشوائيًا من الأسئلة المكتملة والمعتمدة.</p><div class="grid"><div><label>عنوان الامتحان</label><input id="qbg_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="qbg_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="qbg_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label>الوحدة (اختياري)</label><input id="qbg_unit" placeholder="اتركها فارغة للسحب من كل الوحدات"></div><div><label>مدة الامتحان بالدقائق</label><input id="qbg_minutes" type="number" min="1" value="30"></div><div><label>إجمالي عدد الأسئلة</label><input id="qbg_total" type="number" min="1" max="100" value="10"></div></div><label>وصف أو تعليمات للطلاب (اختياري)</label><textarea id="qbg_desc" placeholder="تعليمات الامتحان..."></textarea><div class="notice" style="margin:12px 0"><label><input id="qbg_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين</label><div class="grid"><div><label>الحد الأدنى للشهادة (%)</label><input id="qbg_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="qbg_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div><div class="grid"><label><input id="qbg_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="qbg_pub" type="checkbox" checked style="width:auto"> نشر للطلاب فورًا</label></div><div class="notice" id="qbg_status">أولًا احفظ أسئلة الملزمة في بنك الأسئلة. لو البنك جاهز، ابدأ باختيار الصف والمادة.</div><button type="button" class="primary" id="qbg_create">إنشاء الامتحان العشوائي</button></section></section><details class="exam-accordion"><summary><span>١. بيانات الامتحان الأساسية</span><small>العنوان والصف والمادة</small></summary><div class="grid"><div><label>عنوان الامتحان</label><input id="e_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="e_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="e_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div></div></details><details class="exam-accordion"><summary><span>٢. المدة وعدد الأسئلة</span><small>افتح لتحديد الوقت وتوزيع الأسئلة</small></summary><div class="grid"><div><label>المدة بالدقائق</label><input id="e_minutes" type="number" min="1" value="30"></div><div><label>عدد أسئلة الاختيار من متعدد</label><input id="e_mcq_count" type="number" min="0" step="1" value="8"></div><div><label>عدد الأسئلة المقالية</label><input id="e_essay_count" type="number" min="0" step="1" value="2"></div><div><label>موعد انتهاء إتاحة الامتحان</label><input id="e_expires_at" type="datetime-local"><small>حدد اليوم والساعة التي يختفي بعدها الامتحان من حسابات الطلاب. اتركه فارغًا ليظل متاحًا بدون انتهاء.</small></div></div></details><details class="exam-accordion"><summary><span>٣. الوصف وإعدادات النشر</span><small>التعليمات والمجانية والإتاحة</small></summary><label>وصف الامتحان</label><textarea id="e_desc"></textarea><label><input id="e_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="e_pub" type="checkbox" checked style="width:auto"> نشر للطلاب</label><div class="notice" style="margin:12px 0"><label><input id="e_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين في هذا الامتحان</label><div class="grid"><div><label>الحد الأدنى للحصول على الشهادة (%)</label><input id="e_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="e_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div></details><button class="primary" id="saveExam">إنشاء الامتحان</button><h3>الامتحانات الحالية</h3><div id="examList" class="muted">جاري التحميل...</div>
 <div class="panel" style="background:#f7efdf;margin-top:18px">
 <h3>إعداد أسئلة الامتحان</h3>
 <label>اختر الامتحان</label><select id="q_exam"><option value="">اختر امتحانًا</option></select>
@@ -954,40 +933,22 @@ function qbLoadScript(src){
 }
 function qbDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
 function qbParsePage(text,page,method){
- const normalized=String(text||'').replace(/\r/g,'\n').replace(/[\t\u00a0]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- if(!normalized)return [];
- const marker=/(?:^|\s)(?:س(?:ؤال)?\s*)?([0-9٠-٩]{1,3})\s*[\)\.ـ:\-]\s*/g;
- const matches=[...normalized.matchAll(marker)];
- let chunks=[];
- if(matches.length>=1){
-  for(let i=0;i<matches.length;i++){const start=matches[i].index+(matches[i][0].startsWith(' ')?1:0)+matches[i][0].length-(matches[i][0].endsWith(' ')?1:0);const end=i+1<matches.length?matches[i+1].index:normalized.length;let body=normalized.slice(start,end).trim();if(body.length>8)chunks.push(body);}
- }else{
-  const lines=normalized.split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  let current='';
-  for(const line of lines){if(/^(?:سؤال\s*)?[0-9٠-٩]{1,3}\s*[\)\.ـ:\-]/.test(line)){if(current.length>8)chunks.push(current);current=line.replace(/^(?:سؤال\s*)?[0-9٠-٩]{1,3}\s*[\)\.ـ:\-]\s*/,'');}else current+=(current?' ':'')+line;}
-  if(current.length>8)chunks.push(current);
-  if(!chunks.length&&normalized.length>18)chunks=[normalized];
- }
- return chunks.map((chunk,index)=>{
-  const optionRe=/(?:^|\s)(أ|ا|ب|ج|د|A|B|C|D)\s*[\)\.ـ:\-]\s*/g;
-  const om=[...chunk.matchAll(optionRe)],options=[];
-  let questionText=chunk;
-  if(om.length>=2){
-   questionText=chunk.slice(0,om[0].index).trim();
-   for(let k=0;k<om.length;k++){const st=om[k].index+om[k][0].length,en=k+1<om.length?om[k+1].index:chunk.length;let v=chunk.slice(st,en).trim();const checked=/[✓✔☑]/.test(v);options.push({text:v.replace(/[✓✔☑]/g,'').trim(),checked});}
-  }
-  const keyMatch=chunk.match(/(?:الإجابة\s*(?:الصحيحة)?|الاجابة\s*(?:الصحيحة)?)\s*[:：\-]?\s*(أ|ا|ب|ج|د|A|B|C|D|[1-4])/i);
-  let correctIndex=options.findIndex(o=>o.checked);
-  if(correctIndex<0&&keyMatch){const k=keyMatch[1].toUpperCase();correctIndex=({'أ':0,'ا':0,'A':0,'ب':1,'B':1,'ج':2,'C':2,'د':3,'D':3,'1':0,'2':1,'3':2,'4':3})[k]??-1;}
-  questionText=questionText.replace(/(?:الإجابة\s*(?:الصحيحة)?|الاجابة\s*(?:الصحيحة)?)\s*[:：\-]?\s*(أ|ا|ب|ج|د|A|B|C|D|[1-4]).*$/i,'').trim();
-  const cleaned=options.map(o=>o.text).filter(Boolean);
-  return {question_text:questionText||chunk,question_type:cleaned.length>=2?'mcq':'essay',options:cleaned.slice(0,4),correct_index:correctIndex>=0&&correctIndex<cleaned.length?correctIndex:null,page_number:page,extraction_method:method,confidence:method==='ocr'?0.65:0.9,points:1};
+ const normalized=String(text||'').replace(/\r/g,'\n').replace(/[\t\u00a0]+/g,' ').replace(/[ ]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();if(!normalized)return [];
+ const lines=normalized.split('\n').map(x=>x.trim()).filter(Boolean),starts=[];
+ for(let i=0;i<lines.length;i++){const m=lines[i].match(/^(?:سؤال\s*)?([0-9٠-٩]{1,3})\s*[\)\.ـ:\-]\s*(.*)$/);if(m&&m[2].length>3)starts.push(i);}
+ let chunks=[];if(starts.length){for(let i=0;i<starts.length;i++){const end=i+1<starts.length?starts[i+1]:lines.length,body=lines.slice(starts[i],end);body[0]=body[0].replace(/^(?:سؤال\s*)?[0-9٠-٩]{1,3}\s*[\)\.ـ:\-]\s*/,'');if(body.join(' ').trim().length>5)chunks.push(body);}}else chunks=[lines];
+ function splitInline(line){const re=/(^|\s)(أ|ب|ج|د|A|B|C|D)\s*[\)\].ـ:\-]\s*/g,ms=[...line.matchAll(re)];if(ms.length<2)return null;const labels=ms.map(x=>x[2]),ar=['أ','ب','ج','د'],en=['A','B','C','D'];const valid=seq=>labels.every((x,i)=>i===0||seq.indexOf(x)===seq.indexOf(labels[i-1])+1);if(!valid(ar)&&!valid(en))return null;return {prefix:line.slice(0,ms[0].index).trim(),parts:ms.map((m,i)=>line.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:line.length).trim())};}
+ return chunks.map(chunk=>{let questionLines=[],options=[],inOptions=false,correctIndex=-1;for(const rawLine of chunk){const line=rawLine.trim(),inline=splitInline(line),one=line.match(/^[\(\[]?(أ|ب|ج|د|A|B|C|D)[\)\].ـ:\-]\s*(.*)$/);if(inline){if(!inOptions&&inline.prefix)questionLines.push(inline.prefix);inOptions=true;options.push(...inline.parts);}else if(one){inOptions=true;options.push(one[2].trim());}else if(inOptions&&options.length){options[options.length-1]+=(options[options.length-1]?' ':'')+line;}else questionLines.push(line);}
+ let questionText=questionLines.join(' ').replace(/\s+/g,' ').trim(),allText=[questionText,...options].join(' '),keyMatch=allText.match(/(?:الإجابة\s*(?:الصحيحة)?|الاجابة\s*(?:الصحيحة)?)\s*[:：\-]?\s*(أ|ا|ب|ج|د|A|B|C|D|[1-4])/i);
+ if(keyMatch){const k=keyMatch[1].toUpperCase();correctIndex=({'أ':0,'ا':0,'A':0,'ب':1,'B':1,'ج':2,'C':2,'د':3,'D':3,'1':0,'2':1,'3':2,'4':3})[k]??-1;questionText=questionText.replace(/(?:الإجابة\s*(?:الصحيحة)?|الاجابة\s*(?:الصحيحة)?)\s*[:：\-]?\s*(أ|ا|ب|ج|د|A|B|C|D|[1-4]).*$/i,'').trim();}
+ options=options.map(x=>x.replace(/[✓✔☑]/g,'').trim()).filter(Boolean);const has=options.length>0;
+ return {question_text:questionText||chunk.join(' ').trim(),question_type:has?'mcq':'essay',options:options.slice(0,4),correct_index:correctIndex>=0&&correctIndex<options.length?correctIndex:null,page_number:page,extraction_method:method,confidence:method==='ocr'?0.65:0.9,points:1,needs_review:has&&options.length!==4};
  }).filter(q=>q.question_text.length>5);
 }
 function qbRenderDraft(){
  const box=$('qb_preview');if(!box)return;
  if(!questionBankDraft.length){box.innerHTML='<div class="notice">لم يتم العثور على أسئلة واضحة. يمكنك تجربة ملف أوضح أو استخراج نص PDF يدويًا.</div>';$('qb_save').classList.add('hidden');return;}
- box.innerHTML='<div class="notice">تم العثور على '+questionBankDraft.length+' سؤالًا. راجع النص والاختيارات وحدد الإجابة الصحيحة لكل سؤال اختيار من متعدد، ثم اعتمد الأسئلة المناسبة.</div>'+questionBankDraft.map((q,i)=>'<article class="qb-question" data-qb-index="'+i+'"><div class="qb-meta"><b>السؤال '+(i+1)+' · صفحة '+(q.page_number||'—')+'</b><label style="margin:0"><input type="checkbox" class="qb-include" checked style="width:auto"> اعتماده</label></div><label>نص السؤال</label><textarea class="qb-text">'+esc(q.question_text)+'</textarea><div class="grid"><div><label>نوع السؤال</label><select class="qb-type"><option value="mcq" '+(q.question_type==='mcq'?'selected':'')+'>اختيار من متعدد</option><option value="essay" '+(q.question_type==='essay'?'selected':'')+'>مقالي</option></select></div><div><label>الدرجة</label><input class="qb-points" type="number" min="1" value="'+Number(q.points||1)+'"></div></div><label>الاختيارات (اترك غير المستخدم فارغًا)</label><div class="qb-options">'+[0,1,2,3].map(k=>'<input class="qb-option" data-option="'+k+'" placeholder="الاختيار '+(k+1)+'" value="'+esc(q.options[k]||'')+'">').join('')+'</div><label>الإجابة الصحيحة</label><select class="qb-answer"><option value="">حدد الإجابة الصحيحة</option>'+[0,1,2,3].map(k=>'<option value="'+k+'" '+(q.correct_index===k?'selected':'')+'>الاختيار '+(k+1)+'</option>').join('')+'</select><small class="muted">طريقة الاستخراج: '+(q.extraction_method==='ocr'?'قراءة ضوئية OCR':'استخراج النص')+' · راجع المحتوى قبل الاعتماد.</small></article>').join('');
+ box.innerHTML='<div class="notice">تم العثور على '+questionBankDraft.length+' سؤالًا. راجع النص والاختيارات وحدد الإجابة الصحيحة لكل سؤال اختيار من متعدد، ثم اعتمد الأسئلة المناسبة.</div>'+questionBankDraft.map((q,i)=>'<article class="qb-question" data-qb-index="'+i+'"><div class="qb-meta"><b>السؤال '+(i+1)+' · صفحة '+(q.page_number||'—')+'</b><label style="margin:0"><input type="checkbox" class="qb-include" checked style="width:auto"> اعتماده</label></div><label>نص السؤال</label><textarea class="qb-text">'+esc(q.question_text)+'</textarea><div class="grid"><div><label>نوع السؤال</label><select class="qb-type"><option value="mcq" '+(q.question_type==='mcq'?'selected':'')+'>اختيار من متعدد</option><option value="essay" '+(q.question_type==='essay'?'selected':'')+'>مقالي</option></select></div><div><label>الدرجة</label><input class="qb-points" type="number" min="1" value="'+Number(q.points||1)+'"></div></div><label>الاختيارات (اترك غير المستخدم فارغًا)</label><div class="qb-options">'+[0,1,2,3].map(k=>'<input class="qb-option" data-option="'+k+'" placeholder="الاختيار '+(k+1)+'" value="'+esc(q.options[k]||'')+'">').join('')+'</div><label>الإجابة الصحيحة</label><select class="qb-answer"><option value="">حدد الإجابة الصحيحة</option>'+[0,1,2,3].map(k=>'<option value="'+k+'" '+(q.correct_index===k?'selected':'')+'>الاختيار '+(k+1)+'</option>').join('')+'</select>'+(q.needs_review?'<div class="notice" style="border-color:#c77b43;color:#7a431c">⚠️ تم العثور على '+q.options.length+' اختيارات فقط من أصل 4. أكمل الناقص أو استبعد السؤال قبل الحفظ.</div>':'')+'<small class="muted">طريقة الاستخراج: '+(q.extraction_method==='ocr'?'قراءة ضوئية OCR':'استخراج النص')+' · راجع المحتوى قبل الاعتماد.</small></article>').join('');
  $('qb_save').classList.remove('hidden');
 }
 async function qbExtract(){
@@ -1008,7 +969,7 @@ async function qbExtract(){
  for(let p=pageStart;p<=pageEnd;p++){
   qbStatus('قراءة الصفحة '+p+' من '+pdf.numPages+'...');
   const page=await pdf.getPage(p),content=await page.getTextContent();
-  const raw=(content.items||[]).map(x=>x.str).join(' ').trim();
+  const raw=(content.items||[]).map(x=>String(x.str||'')+(x.hasEOL?'\n':' ')).join('').replace(/[ ]+\n/g,'\n').trim();
   let pageText=raw,method='text';
   if(raw.replace(/\s/g,'').length<35){
    if(!ocrLoaded){
@@ -1047,7 +1008,7 @@ $('qb_save').addEventListener('click',async()=>{
    const answer=card.querySelector('.qb-answer').value;
    if(!text)throw Error('يوجد سؤال بدون نص.');
    if(!Number.isInteger(points)||points<1)throw Error('درجات الأسئلة لازم تكون أرقامًا صحيحة أكبر من صفر.');
-   if(type==='mcq'&&(options.length<2||answer===''||Number(answer)>=options.length))throw Error('كل سؤال اختيار من متعدد يحتاج اختيارين على الأقل وتحديد الإجابة الصحيحة.');
+   if(type==='mcq'&&(options.length!==4||answer===''||Number(answer)>=4))throw Error('كل سؤال اختيار من متعدد لازم يحتوي على 4 اختيارات كاملة وتحديد الإجابة الصحيحة. أكمل الاختيار الناقص أو استبعد السؤال.');
    rows.push({question_text:text,question_type:type,options:type==='mcq'?options:[],correct_index:type==='mcq'?Number(answer):null,points,page_number:Number(card.dataset.qbIndex)>=0?questionBankDraft[Number(card.dataset.qbIndex)].page_number:null,extraction_method:questionBankDraft[Number(card.dataset.qbIndex)].extraction_method,confidence:questionBankDraft[Number(card.dataset.qbIndex)].confidence});
   }
   if(!rows.length)throw Error('حدد سؤالًا واحدًا على الأقل لاعتماده.');
@@ -1060,53 +1021,32 @@ $('qb_save').addEventListener('click',async()=>{
   const payload=rows.map((q,i)=>({...q,import_id:importId,created_by:teacherId,grade,subject,unit,review_status:'approved',position:i}));
   const saved=await sb.from('question_bank_questions').insert(payload);
   if(saved.error){await sb.from('question_bank_imports').delete().eq('id',importId);await sb.storage.from('basma-question-bank-private').remove([path]);throw saved.error;}
-  qbStatus('تم اعتماد وحفظ '+rows.length+' سؤالًا في بنك الأسئلة. يمكنك الآن استخدامها عند إنشاء امتحان.');
+  qbStatus('تم حفظ '+rows.length+' سؤالًا في بنك الأسئلة. انتقل للخطوة ٢؛ جهزت لك الصف والمادة والوحدة تلقائيًا.');$('qbg_grade').value=grade;$('qbg_subject').value=subject;$('qbg_unit').value=unit;$('qbg_title').value='امتحان '+(unit||basmaSubjectLabel(subject))+' العشوائي';$('questionBankGenerator').scrollIntoView({behavior:'smooth',block:'start'});
   $('qb_preview').innerHTML='<div class="notice">تم الحفظ بنجاح — '+rows.length+' سؤالًا · '+grade+' · '+basmaSubjectLabel(subject)+' · '+(unit||'بدون تحديد وحدة')+'</div>';
   b.classList.add('hidden');questionBankDraft=[];questionBankFile=null;$('qb_file').value='';
  }catch(e){qbStatus('تعذر حفظ بنك الأسئلة: '+(e.message||String(e)));}finally{b.disabled=false;b.textContent='اعتماد الأسئلة المحددة وحفظها في البنك';}
 });
 
 
-/* Randomly compose an exam from approved bank questions */
+/* Random exam: simple draw from approved, complete bank questions */
 $('qbg_create').addEventListener('click',async()=>{
- const button=$('qbg_create'),status=$('qbg_status');
- const say=t=>status.textContent=t;
+ const button=$('qbg_create'),status=$('qbg_status'),say=t=>status.textContent=t;
  try{
-  const title=val('qbg_title'),grade=$('qbg_grade').value,subject=$('qbg_subject').value,unit=val('qbg_unit');
-  const minutes=Number($('qbg_minutes').value),mcq=Number($('qbg_mcq').value),essay=Number($('qbg_essay').value),total=mcq+essay;
+  const title=val('qbg_title'),grade=$('qbg_grade').value,subject=$('qbg_subject').value,unit=val('qbg_unit'),minutes=Number($('qbg_minutes').value),total=Number($('qbg_total').value);
   if(!title||!grade)throw Error('اكتب عنوان الامتحان واختر الصف.');
-  if(!Number.isInteger(minutes)||minutes<1||!Number.isInteger(mcq)||mcq<0||!Number.isInteger(essay)||essay<0||total<1)throw Error('راجع المدة وعدد الأسئلة.');
-  button.disabled=true;button.textContent='جاري تجهيز الامتحان...';say('جاري البحث عن أسئلة معتمدة مطابقة...');
-  const mcqFrom=Number($('qbg_mcq_from').value||1),mcqTo=Number($('qbg_mcq_to').value||999999),essayFrom=Number($('qbg_essay_from').value||1),essayTo=Number($('qbg_essay_to').value||999999);
-  if(![mcqFrom,mcqTo,essayFrom,essayTo].every(Number.isInteger)||mcqFrom<1||mcqTo<mcqFrom||essayFrom<1||essayTo<essayFrom)throw Error('راجع نطاق صفحات الاختياري والمقالي.');
-  let query=sb.from('question_bank_questions').select('id,question_text,question_type,options,correct_index,points,page_number').eq('grade',grade).eq('subject',subject).eq('review_status','approved');
-  if(unit)query=query.eq('unit',unit);
-  const {data:bank,error}=await query;
-  if(error)throw error;
-  const inRange=(q,from,to)=>Number(q.page_number)>=from&&Number(q.page_number)<=to;
-  const mcqPool=(bank||[]).filter(q=>q.question_type==='mcq'&&inRange(q,mcqFrom,mcqTo)&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.correct_index));
-  const essayPool=(bank||[]).filter(q=>q.question_type==='essay'&&inRange(q,essayFrom,essayTo));
-  if(mcqPool.length<mcq||essayPool.length<essay)throw Error('المتاح في البنك: '+mcqPool.length+' اختيار من متعدد و'+essayPool.length+' مقالي. المطلوب: '+mcq+' و'+essay+'. أضف أسئلة معتمدة أو قلل العدد.');
-  const pick=pool=>{const a=[...pool];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,mcqPool===pool?mcq:essay);};
-  const selected=[...pick(mcqPool),...pick(essayPool)];
-  for(let i=selected.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]];}
-  const desc=[unit?'الوحدة: '+unit:'',val('qbg_desc')].filter(Boolean).join('\n');
-  const created=await sb.from('exams').insert({title,grade,subject,minutes,description:desc,is_free:$('qbg_free').checked,is_published:$('qbg_pub').checked,question_count:0,planned_question_count:total,planned_mcq_count:mcq,planned_essay_count:essay,certificate_enabled:$('qbg_certificate').checked,certificate_min_percentage:Math.max(0,Math.min(100,Number($('qbg_certificate_min').value)||80)),certificate_style:$('qbg_certificate_style').value,position:0}).select('id').single();
-  if(created.error)throw created.error;
-  const examId=created.data.id;
-  try{
-   for(let i=0;i<selected.length;i++){
-    const q=selected[i],ins=await sb.from('exam_questions').insert({exam_id:examId,position:i+1,text:q.question_text,options:q.question_type==='mcq'?q.options:[],question_type:q.question_type,points:q.points||1}).select('id').single();
-    if(ins.error)throw ins.error;
-    if(q.question_type==='mcq'){const key=await sb.from('exam_answer_keys').insert({question_id:ins.data.id,correct_index:q.correct_index});if(key.error)throw key.error;}
-   }
-   const upd=await sb.from('exams').update({question_count:selected.length}).eq('id',examId);if(upd.error)throw upd.error;
-  }catch(inner){await sb.from('exams').delete().eq('id',examId);throw inner;}
-  await pushNoticeForSource('exams',examId);
-  say('تم إنشاء الامتحان بنجاح بـ '+selected.length+' سؤالًا مختارًا عشوائيًا.');
-  msg('تم إنشاء الامتحان العشوائي من بنك الأسئلة.');
-  $('qbg_title').value='';$('qbg_desc').value='';await loadAll();
- }catch(e){say('تعذر إنشاء الامتحان: '+(e.message||String(e)));msg('تعذر إنشاء الامتحان العشوائي: '+(e.message||String(e)));}
+  if(!Number.isInteger(minutes)||minutes<1||!Number.isInteger(total)||total<1||total>100)throw Error('راجع مدة الامتحان وعدد الأسئلة (من 1 إلى 100).');
+  button.disabled=true;button.textContent='جاري تجهيز الامتحان...';say('جاري البحث عن الأسئلة المعتمدة...');
+  let query=sb.from('question_bank_questions').select('id,question_text,question_type,options,correct_index,points,page_number').eq('grade',grade).eq('subject',subject).eq('review_status','approved');if(unit)query=query.eq('unit',unit);
+  const {data:bank,error}=await query;if(error)throw error;
+  const pool=(bank||[]).filter(q=>q.question_type==='essay'||(q.question_type==='mcq'&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correct_index)&&q.correct_index>=0&&q.correct_index<4));
+  if(pool.length<total)throw Error('المتاح في البنك '+pool.length+' سؤال مكتمل فقط، وأنت طلبت '+total+'. قلل العدد أو أضف أسئلة مكتملة للصف والمادة والوحدة.');
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const selected=pool.slice(0,total);for(let i=selected.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]];}
+  const mcqCount=selected.filter(q=>q.question_type==='mcq').length,essayCount=selected.length-mcqCount,desc=[unit?'الوحدة: '+unit:'',val('qbg_desc')].filter(Boolean).join('\n');
+  const created=await sb.from('exams').insert({title,grade,subject,minutes,description:desc,is_free:$('qbg_free').checked,is_published:$('qbg_pub').checked,question_count:0,planned_question_count:total,planned_mcq_count:mcqCount,planned_essay_count:essayCount,certificate_enabled:$('qbg_certificate').checked,certificate_min_percentage:Math.max(0,Math.min(100,Number($('qbg_certificate_min').value)||80)),certificate_style:$('qbg_certificate_style').value,position:0}).select('id').single();
+  if(created.error)throw created.error;const examId=created.data.id;
+  try{for(let i=0;i<selected.length;i++){const q=selected[i],ins=await sb.from('exam_questions').insert({exam_id:examId,position:i+1,text:q.question_text,options:q.question_type==='mcq'?q.options:[],question_type:q.question_type,points:q.points||1}).select('id').single();if(ins.error)throw ins.error;if(q.question_type==='mcq'){const key=await sb.from('exam_answer_keys').insert({question_id:ins.data.id,correct_index:q.correct_index});if(key.error)throw key.error;}}const upd=await sb.from('exams').update({question_count:selected.length}).eq('id',examId);if(upd.error)throw upd.error;}catch(inner){await sb.from('exams').delete().eq('id',examId);throw inner;}
+  await pushNoticeForSource('exams',examId);say('تم إنشاء الامتحان بنجاح من '+selected.length+' سؤال عشوائي.');msg('تم إنشاء الامتحان العشوائي بنجاح.');$('qbg_title').value='';$('qbg_desc').value='';await loadAll();
+ }catch(e){say('تعذر إنشاء الامتحان: '+(e.message||String(e)));msg('تعذر إنشاء الامتحان: '+(e.message||String(e)));}
  finally{button.disabled=false;button.textContent='إنشاء الامتحان العشوائي';}
 });
 
