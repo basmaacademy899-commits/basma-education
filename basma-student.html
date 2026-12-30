@@ -1466,6 +1466,18 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 .tabs .tab[data-tab="mistakes"]:before{content:"✕";font-size:19px;font-weight:1000;color:#9a4c32;text-shadow:0 1px 0 #fff0d4}
 @media(max-width:420px){.report-grid{gap:8px}.report-stat{padding:12px}.report-stat b{font-size:22px}}
 
+
+.notification-count{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;padding:0 5px;border-radius:99px;background:#a34e32;color:#fff;font-size:11px;font-weight:900}
+.training-question,.notification-card{background:linear-gradient(145deg,#fffaf0,#ead8b8);border:1px solid #c9a66e;border-radius:16px;padding:15px;margin:12px 0}
+.training-question h3,.notification-card h3{color:#4b2d1c;margin:9px 0 12px;line-height:1.8}
+.training-option{display:flex!important;align-items:center;gap:10px;padding:10px 12px;margin:7px 0;border:1px solid #d7c19a;border-radius:11px;background:#fffaf1;color:#432a19!important}
+.training-option input{width:auto!important;min-width:17px;min-height:17px;accent-color:#684329}
+.training-result{margin-top:10px;padding:10px;border-radius:10px;font-weight:900}
+.training-correct{background:#e0edda;color:#285b31}
+.training-wrong{background:#f3ded4;color:#8c3829}
+.notification-unread{border-right:5px solid #b8893d}
+.notification-read{opacity:.78}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
@@ -1492,7 +1504,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <div class="courses-block"><div class="section-heading"><div><span class="eyebrow">اختار المادة المناسبة</span><h2>الاشتراكات المتاحة</h2></div></div><div id="availableCourses" class="courses-list">جاري تحميل الاشتراكات...</div></div>
 </section>
 <div class="tabs">
-<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="report">تقريري</button><button class="tab" data-tab="mistakes">مراجعة أخطائي</button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
+<button class="tab active" data-tab="lectures">الفيديوهات</button><button class="tab" data-tab="notes">المذكرات</button><button class="tab" data-tab="exams">الامتحانات</button><button class="tab" data-tab="report">تقريري</button><button class="tab" data-tab="mistakes">مراجعة أخطائي</button><button class="tab" data-tab="training">تدريب أخطائي</button><button class="tab" data-tab="notifications">التنبيهات <span id="notificationCount" class="notification-count hidden">0</span></button><button class="tab" data-tab="subscriptions">اشتراكاتي</button>
 </div>
 <section class="panel" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
 <section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الإجابات</button><div id="examResult" class="notice hidden"></div></section>
@@ -1503,7 +1515,8 @@ const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
 const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],mistakes:[]}, current='lectures';
+let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],mistakes:[],notifications:[],notificationReads:[]}, current='lectures';
+let trainingAnswers={},trainingChecked=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
 function render(){
@@ -1529,6 +1542,22 @@ function render(){
     <div class="muted" style="margin-top:8px">درجة السؤال: ${Number(m.points)||1}</div>
    </div>`;
   }).join('');
+  return;
+ }
+
+ if(current==='training'){
+  $('sectionTitle').textContent='تدريب على أخطائي';
+  const mistakes=data.mistakes||[];
+  if(data.mistakesError){$('items').innerHTML='<div class="notice">تعذر تحميل الأسئلة الخاطئة. حاول تحديث الصفحة.</div>';return;}
+  if(!mistakes.length){$('items').innerHTML='<div class="empty">مفيش أسئلة غلط عندك حاليًا. بعد حل أي امتحان هتظهر أخطاؤك هنا للتدريب عليها.</div>';return;}
+  const score=mistakes.filter(m=>Number.isInteger(trainingAnswers[m.question_id])&&trainingAnswers[m.question_id]===Number(m.correct_index)).length;
+  $('items').innerHTML='<div class="notice" style="margin-bottom:14px">تدريب خاص من الأسئلة اللي أخطأت فيها قبل كده. جاوب، وبعدها اضغط «صحح التدريب». التدريب ده مش امتحان رسمي ومش بيغير درجاتك أو تقريرك.</div>'+
+   (trainingChecked?'<div class="report-block"><b>نتيجتك في التدريب: '+score+' من '+mistakes.length+'</b></div>':'')+
+   mistakes.map((m,i)=>{const selected=trainingAnswers[m.question_id];return '<div class="report-block training-question"><div class="muted">السؤال '+(i+1)+' · '+esc(m.subject||'')+' · '+esc(m.exam_title||'امتحان سابق')+'</div><h3>'+esc(m.question_text)+'</h3>'+
+    (m.options||[]).map((o,j)=>'<label class="training-option"><input type="radio" name="train_'+m.question_id+'" '+(selected===j?'checked':'')+' '+(trainingChecked?'disabled':'')+' onchange="chooseTrainingAnswer(\''+m.question_id+'\','+j+')"><span>'+esc(o)+'</span></label>').join('')+
+    (trainingChecked?'<div class="training-result '+(selected===Number(m.correct_index)?'training-correct':'training-wrong')+'">'+(selected===Number(m.correct_index)?'إجابة صحيحة':'إجابة غير صحيحة')+' · الإجابة الصحيحة: '+esc(m.correct_answer||'غير متاحة')+'</div>':'')+
+   '</div>'}).join('')+
+   (trainingChecked?'<button class="tab active" onclick="resetMistakeTraining()">إعادة التدريب</button>':'<button class="tab active" onclick="submitMistakeTraining()">صحح التدريب</button>');
   return;
  }
  if(current==='report'){
@@ -1557,6 +1586,17 @@ function render(){
   <div class="notice report-note">${average===null?'ابدأ بحل امتحان عشان يظهر تقرير مستواك هنا.':'استمر في المذاكرة ومراجعة أخطائك بعد كل امتحان لتحسين نتيجتك.'} ${pending?' عندك '+pending+' محاولة في انتظار مراجعة المدرس.':''}</div>`;
   return;
  }
+
+ if(current==='notifications'){
+  $('sectionTitle').textContent='تنبيهات المنصة';
+  if(data.notificationError){$('items').innerHTML='<div class="notice">تعذر تحميل التنبيهات حاليًا. حدّث الصفحة وحاول مرة أخرى.</div>';return;}
+  const notices=data.notifications||[],reads=data.notificationReads||[];
+  const unread=notices.filter(n=>!reads.includes(n.id)).length;
+  $('items').innerHTML=(notices.length?'<div class="report-line"><span class="muted">آخر التنبيهات الخاصة بصفك</span><button class="tab" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button></div>':'')+
+   (notices.map(n=>{const read=reads.includes(n.id);const kind=n.category==='exam'?'امتحان جديد':n.category==='lecture'?'محاضرة جديدة':n.category==='note'?'مذكرة جديدة':'رسالة من المدرس';return '<div class="report-block notification-card '+(read?'notification-read':'notification-unread')+'"><div class="report-line"><b>'+esc(kind)+'</b><span class="muted">'+new Date(n.created_at).toLocaleString('ar-EG')+'</span></div><h3>'+esc(n.title)+'</h3><div>'+esc(n.message)+'</div>'+(read?'<span class="pill">تمت القراءة</span>':'<button class="tab active" onclick="markNotificationRead(\''+n.id+'\')">تمت القراءة</button>')+'</div>'}).join('')||'<div class="empty">لسه مفيش تنبيهات. أول ما المدرس ينزل امتحان أو محاضرة أو مذكرة، هتظهر هنا.</div>');
+  return;
+ }
+
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
  const arr=current==='exams'?(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at)>new Date()):(data[current]||[]);
@@ -1590,6 +1630,31 @@ window.buyCourse=async(subject)=>{if(!confirm('هل تريد شراء اشترا
 window.openNote=async(path)=>{try{if(!path)throw Error('رابط الملف غير متاح.');const {data,error}=await sb.storage.from('basma-notes-private').createSignedUrl(path,300);if(error)throw error;window.open(data.signedUrl,'_blank','noopener')}catch(e){showNotice('تعذر فتح المذكرة: '+e.message)}};
 window.openLectureVideo=async (encodedPath)=>{const tab=window.open('about:blank','_blank');try{if(!tab)throw Error('اسمح بفتح نافذة جديدة لمشاهدة الفيديو.');const path=decodeURIComponent(encodedPath);if(path.startsWith('http://')||path.startsWith('https://')){tab.location.href=path;return;}const {data,error}=await sb.storage.from('basma-videos-private').createSignedUrl(path,3600);if(error)throw error;tab.location.href=data.signedUrl;}catch(e){if(tab)tab.close();showNotice('تعذر تشغيل الفيديو: '+e.message)}};
 
+function chooseTrainingAnswer(id,index){if(!trainingChecked){trainingAnswers[id]=index;}}
+function submitMistakeTraining(){trainingChecked=true;render();}
+function resetMistakeTraining(){trainingAnswers={};trainingChecked=false;render();}
+async function refreshNotifications(uid){
+ const userId=uid||(await sb.auth.getUser()).data.user?.id;
+ if(!userId)return;
+ const [n,r]=await Promise.all([
+  sb.from('notifications').select('id,title,message,category,created_at,grade').order('created_at',{ascending:false}).limit(30),
+  sb.from('notification_reads').select('notification_id').eq('student_id',userId)
+ ]);
+ data.notifications=n.data||[];data.notificationReads=(r.data||[]).map(x=>x.notification_id);data.notificationError=!!(n.error||r.error);
+ const unread=data.notifications.filter(x=>!data.notificationReads.includes(x.id)).length;
+ const badge=$('notificationCount');badge.textContent=unread>99?'99+':String(unread);badge.classList.toggle('hidden',unread===0);
+}
+window.markNotificationRead=async function(id){
+ const {data:{user}}=await sb.auth.getUser();if(!user)return;
+ if(!(data.notificationReads||[]).includes(id)){const {error}=await sb.from('notification_reads').insert({notification_id:id,student_id:user.id});if(error&&error.code!=='23505'){showNotice('تعذر تحديث حالة التنبيه: '+error.message);return;}}
+ await refreshNotifications(user.id);render();
+};
+window.markAllNotificationsRead=async function(){
+ const {data:{user}}=await sb.auth.getUser();if(!user)return;
+ const missing=(data.notifications||[]).filter(n=>!(data.notificationReads||[]).includes(n.id));
+ if(missing.length){const {error}=await sb.from('notification_reads').insert(missing.map(n=>({notification_id:n.id,student_id:user.id})));if(error&&error.code!=='23505'){showNotice('تعذر تحديث التنبيهات: '+error.message);return;}}
+ await refreshNotifications(user.id);render();
+};
 async function init(){
  const {data:{session},error}=await sb.auth.getSession();
  if(error||!session){location.replace('basma-auth.html');return}
@@ -1612,7 +1677,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at').eq('grade',profile.grade).eq('is_published',true).gt('question_count',0).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];const [attempts,mistakes]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];await refreshNotifications(uid);const [attempts,mistakes]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
@@ -1660,6 +1725,7 @@ $('submitExam').addEventListener('click',()=>submitCurrentExam(false));
 
 $('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.replace('basma-auth.html')});
 init().catch(e=>showNotice('حصل خطأ أثناء تحميل الصفحة: '+e.message));
+setInterval(async()=>{try{await refreshNotifications();if(current==='notifications')render()}catch(e){}},60000);
 </script><script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
