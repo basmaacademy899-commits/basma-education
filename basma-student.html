@@ -1905,7 +1905,15 @@ function render(){
  }).join('')+(current==='exams'?'<h3>نتائج امتحاناتك السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=a.exam;const pct=Number(a.total)>0?100*Number(a.score)/Number(a.total):0;const eligible=ex?.certificate_enabled&&a.review_status!=='pending_manual'&&pct>=Number(ex.certificate_min_percentage||80);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">إجاباتك المقالية قيد التصحيح</span>':'<b>النتيجة: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+(eligible?'<button class="tab active" onclick="downloadCertificateForAttempt(\''+a.exam_id+'\',\''+a.created_at+'\')">تنزيل شهادة التقدير</button>':'')+'</div>'}).join(''):'');
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;$('contentPanel').classList.remove('hidden');render()}));
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-tab]');
+ if(!button)return;
+ event.preventDefault();
+ document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
+ current=button.dataset.tab;
+ $('contentPanel').classList.remove('hidden');
+ render();
+},true);
 
 async function loadWalletFeatures(uid){
  const {data:requests,error}=await sb.from('wallet_topup_requests').select('amount,reference_code,status,created_at').eq('student_id',uid).order('created_at',{ascending:false}).limit(8);
