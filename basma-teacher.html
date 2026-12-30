@@ -769,7 +769,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 </details></section><section class="panel" id="questionBankGenerator" style="background:#fffaf0;border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0"><h3 style="margin-top:0">🎲 الخطوة ٢: إنشاء امتحان عشوائي</h3><p class="muted">بعد حفظ الأسئلة في بنك الأسئلة، اختَر الصف والمادة وعدد الأسئلة فقط. المنصة تسحب عشوائيًا من الأسئلة المكتملة والمعتمدة.</p><div class="grid"><div><label>عنوان الامتحان</label><input id="qbg_title" placeholder="امتحان الوحدة الأولى"></div><div><label>الصف</label><select id="qbg_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label>المادة</label><select id="qbg_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label>الوحدة (اختياري)</label><input id="qbg_unit" placeholder="اتركها فارغة للسحب من كل الوحدات"></div><div><label>مدة الامتحان بالدقائق</label><input id="qbg_minutes" type="number" min="1" value="30"></div><div><label>إجمالي عدد الأسئلة</label><input id="qbg_total" type="number" min="1" max="100" value="10"></div></div><label>وصف أو تعليمات للطلاب (اختياري)</label><textarea id="qbg_desc" placeholder="تعليمات الامتحان..."></textarea><div class="notice" style="margin:12px 0"><label><input id="qbg_certificate" type="checkbox" style="width:auto"> منح شهادة تقدير للطلاب المتفوقين</label><div class="grid"><div><label>الحد الأدنى للشهادة (%)</label><input id="qbg_certificate_min" type="number" min="0" max="100" value="80"></div><div><label>شكل الشهادة</label><select id="qbg_certificate_style"><option value="classic">كلاسيكية بإطار ذهبي</option><option value="modern">عصرية بخطوط ذهبية</option><option value="ornate">مزخرفة وفخمة</option><option value="premium">ذهبي وبني فاخر</option></select></div></div></div><div class="grid"><label><input id="qbg_free" type="checkbox" checked style="width:auto"> امتحان مجاني</label><label><input id="qbg_pub" type="checkbox" checked style="width:auto"> نشر للطلاب فورًا</label></div><div class="notice" id="qbg_status">أولًا احفظ أسئلة الملزمة في بنك الأسئلة. لو البنك جاهز، ابدأ باختيار الصف والمادة.</div><button type="button" class="primary" id="qbg_create">إنشاء الامتحان العشوائي</button></section>
 <section class="panel" id="aiQuestionGenerator" style="background:linear-gradient(145deg,#fffaf0,#f5ead5);border:1px solid #d6bb86;border-radius:18px;padding:18px;margin:14px 0">
 <h3 style="margin-top:0">✨ الخطوة ٣: توليد أسئلة جديدة بالذكاء الاصطناعي</h3>
-<p class="muted">استخدم نص الملزمة الذي استخرجته في الخطوة ١، أو الصق نص الدرس هنا. الذكاء الاصطناعي ينشئ أسئلة جديدة من النص فقط، ثم تراجعها قبل إضافتها لبنك الأسئلة.</p>
+<p class="muted">ارفع ملف الملزمة PDF مباشرة، أو استخدم النص المستخرج في الخطوة ١، أو الصق نص الدرس. سيتم قراءة الملف ثم توليد أسئلة جديدة منه، وتراجعها قبل إضافتها لبنك الأسئلة.</p>
 <div class="grid">
  <div><label>الصف</label><select id="ai_qb_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div>
  <div><label>المادة</label><select id="ai_qb_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div>
@@ -777,6 +777,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
  <div><label>عدد الأسئلة</label><input id="ai_qb_count" type="number" min="3" max="30" value="10"></div>
  <div><label>مستوى الصعوبة</label><select id="ai_qb_difficulty"><option value="mixed">متنوع</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div>
 </div>
+<label>رفع ملف الملزمة مباشرة (PDF)</label><input id="ai_qb_file" type="file" accept="application/pdf,.pdf"><button type="button" class="primary" id="ai_qb_upload_generate" style="margin:8px 0">قراءة الملف وتوليد الأسئلة منه</button><div class="muted" id="ai_qb_file_status">ارفع ملف PDF، وحدد الصف والمادة بالأعلى. ستتم قراءة صفحات الملف تلقائيًا.</div>
 <button type="button" class="primary" id="ai_qb_use_extracted" style="margin:8px 0">استخدام نص الملزمة المستخرج في الخطوة ١</button>
 <label>نص الملزمة أو الدرس</label><textarea id="ai_qb_source" rows="8" placeholder="استخرج صفحات الملزمة أولًا، أو الصق نص الدرس هنا..."></textarea>
 <div class="notice" id="ai_qb_status">ميزة التوليد تستخدم نموذجًا مجانيًا بحدود استخدام يومية. لن تُحفظ الأسئلة إلا بعد مراجعتك واعتمادك.</div>
@@ -1086,6 +1087,35 @@ $('qbg_create').addEventListener('click',async()=>{
 
 /* AI question generation: source-grounded drafts reviewed by the teacher before saving */
 function aiQuestionStatus(message){const el=$('ai_qb_status');if(el)el.textContent=message;}
+$('ai_qb_upload_generate').addEventListener('click',async()=>{
+ const button=$('ai_qb_upload_generate'),file=$('ai_qb_file').files?.[0],fileStatus=$('ai_qb_file_status');
+ try{
+  if(!file)throw Error('اختر ملف PDF أولًا.');
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('الملف لازم يكون بصيغة PDF.');
+  if(file.size>50*1024*1024)throw Error('حجم الملف أكبر من 50 ميجابايت.');
+  if(!$('ai_qb_grade').value)throw Error('اختر الصف أولًا.');
+  button.disabled=true;button.textContent='جاري قراءة الملف...';
+  aiQuestionStatus('جاري فتح ملف الملزمة وقراءة صفحاته. قد تستغرق الملفات المصورة وقتًا أطول...');
+  await qbLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  if(!window.pdfjsLib)throw Error('تعذر تهيئة قارئ PDF.');
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const transfer=new DataTransfer();transfer.items.add(file);$('qb_file').files=transfer.files;
+  $('qb_grade').value=$('ai_qb_grade').value;$('qb_subject').value=$('ai_qb_subject').value;$('qb_unit').value=val('ai_qb_unit');
+  $('qb_page_start').value='1';$('qb_page_end').value=String(pdf.numPages);
+  await qbExtract();
+  if(!questionBankSourceText.trim())throw Error('لم أتمكن من استخراج نص من الملف. جرّب ملفًا أوضح.');
+  const source=questionBankSourceText.slice(0,24000);
+  $('ai_qb_source').value=source;
+  if(questionBankSourceText.length>24000)aiQuestionStatus('تمت قراءة الملف. استخدمت أول 24 ألف حرف بسبب حد التوليد؛ يمكنك تقسيم الملزمة إلى ملفات أصغر للحصول على تغطية أوسع.');
+  else aiQuestionStatus('تمت قراءة الملف بنجاح. جاري تجهيز الأسئلة...');
+  fileStatus.textContent='تمت قراءة '+pdf.numPages+' صفحة من الملف. '+(questionBankSourceText.length>24000?'سيُستخدم أول 24 ألف حرف في هذه الجولة.':'النص جاهز للتوليد.');
+  $('ai_qb_generate').click();
+ }catch(error){
+  const message=error?.message||String(error);
+  aiQuestionStatus('تعذر قراءة الملف: '+message);
+  if(fileStatus)fileStatus.textContent='تعذر قراءة الملف: '+message;
+ }finally{button.disabled=false;button.textContent='قراءة الملف وتوليد الأسئلة';}
+});
 function aiRenderDraft(){
  const box=$('ai_qb_preview'),save=$('ai_qb_save');if(!box||!save)return;
  if(!aiQuestionDraft.length){box.innerHTML='';save.classList.add('hidden');return;}
