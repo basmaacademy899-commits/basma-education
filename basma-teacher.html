@@ -974,7 +974,7 @@ async function qbExtract(){
  if(!Number.isInteger(pageStart)||!Number.isInteger(pageEnd)||pageStart<1||pageEnd<pageStart||pageEnd>pdf.numPages)throw Error('حدد نطاق صفحات صحيحًا. عدد صفحات الملف '+pdf.numPages+'.');
  let ocrWorker=null,ocrLoaded=false;
  for(let p=pageStart;p<=pageEnd;p++){
-  qbStatus('قراءة الصفحة '+p+' من '+pdf.numPages+'...');
+  qbStatus('استخراج الصفحة '+(p-pageStart+1)+' من '+(pageEnd-pageStart+1)+' — رقم الصفحة '+p+'...');
   const page=await pdf.getPage(p),content=await page.getTextContent();
   const raw=(content.items||[]).map(x=>String(x.str||'')+(x.hasEOL?'\n':' ')).join('').replace(/[ ]+\n/g,'\n').trim();
   let pageText=raw,method='text';
@@ -986,7 +986,7 @@ async function qbExtract(){
     await ocrWorker.setParameters({tessedit_pageseg_mode:'6'});
     ocrLoaded=true;
    }
-   const viewport=page.getViewport({scale:2}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   const viewport=page.getViewport({scale:1.5}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
    await page.render({canvasContext:ctx,viewport}).promise;
    const result=await ocrWorker.recognize(canvas);pageText=result.data.text||'';method='ocr';canvas.width=canvas.height=1;
