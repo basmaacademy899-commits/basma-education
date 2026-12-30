@@ -1215,7 +1215,17 @@ $('sendTeacherNotice').onclick=async()=>{
   if(error)throw error;
   const pushResult=await sb.functions.invoke('send-push-notification',{body:{notification_id:notice.id}});
   $('teacherNoticeTitle').value='';$('teacherNoticeMessage').value='';
-  msg(pushResult.error?(grade?'تم إرسال التنبيه داخل المنصة لطلاب الصف المحدد. لتفعيل إشعار الهاتف أضف مفتاح VAPID السري في إعدادات Supabase.':'تم إرسال التنبيه داخل المنصة لكل الطلاب. لتفعيل إشعار الهاتف أضف مفتاح VAPID السري في إعدادات Supabase.'):(grade?'تم إرسال التنبيه لطلاب الصف المحدد وإشعارات الهاتف.':'تم إرسال التنبيه لكل الطلاب وإشعارات الهاتف.'));
+  const pushData=pushResult.data||{};
+  if(pushResult.error||pushData.error){
+   const reason=pushData.error||pushResult.error?.message||'تعذر تحديد السبب';
+   msg('تم حفظ التنبيه داخل المنصة، لكن إشعار الهاتف لم يكتمل. السبب: '+reason);
+  }else if(Number(pushData.sent||0)>0){
+   msg('تم إرسال التنبيه داخل المنصة، ووصل طلب إشعار الهاتف بنجاح إلى '+Number(pushData.sent)+' جهاز'+(Number(pushData.failed||0)>0?'، وتعذر الإرسال إلى '+Number(pushData.failed)+' جهاز آخر.':'.'));
+  }else if(Number(pushData.total||0)===0){
+   msg('تم حفظ التنبيه داخل المنصة، لكن لا توجد اشتراكات إشعارات هاتف صالحة للطلاب المستهدفين حاليًا.');
+  }else{
+   msg('تم حفظ التنبيه داخل المنصة، لكن تعذر تسليم إشعار الهاتف لأي جهاز. عدد المحاولات: '+Number(pushData.total||0)+'؛ الفاشلة: '+Number(pushData.failed||0)+'.');
+  }
   await loadTeacherNotifications();
  }catch(e){msg('تعذر إرسال التنبيه: '+e.message);}
  finally{btn.disabled=false;btn.textContent='إرسال التنبيه';}
