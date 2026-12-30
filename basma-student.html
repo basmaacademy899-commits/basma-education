@@ -892,6 +892,106 @@ main>section:last-child{padding:18px!important}#questionArea .item{background:#d
 @media(max-width:680px){main.wrap{padding-inline:12px!important}.student-hero{padding:24px 14px 49px!important}.student-hero .brand-seal{width:84px!important;height:84px!important;flex-basis:84px!important}.student-hero .brand-seal .fingerprint-logo{width:58px!important;height:58px!important}.student-hero .brand.basma-brand>span:last-child{font-size:45px!important}.welcome{padding:19px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats .stat:last-child{grid-column:1/-1!important}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.tabs .tab,.tabs .tab[data-tab="subscriptions"]{min-height:82px!important;flex-direction:row!important;justify-content:flex-start!important;padding:12px!important;text-align:right!important}.tabs .tab:before{width:34px!important;height:34px!important;flex-basis:34px!important}#items{grid-template-columns:1fr!important}#contentPanel,#examRunner{padding:16px!important}.wallet-panel{padding:16px!important}}
 @media(min-width:900px){main.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:15px!important;align-items:start!important}main.wrap>.welcome,main.wrap>#statusNotice,main.wrap>#examRunner,main.wrap>section:last-child{grid-column:1/-1!important}main.wrap>.wallet-panel{grid-column:1!important}main.wrap>.tabs{grid-column:2!important;align-self:start!important;margin-top:0!important}main.wrap>#contentPanel{grid-column:2!important}}
 
+
+/* BASMA — WARM CREAM BALANCE + EDITORIAL DETAILS */
+:root{--cream-surface:#e5d2af;--cream-surface-2:#dcc49a;--cream-edge:#b99562;--ink-rich:#392416;--gold-rich:#d8b56e}
+.welcome,.panel,#contentPanel,#examRunner,main>section:last-child{
+ background:linear-gradient(145deg,#eadbbf 0%,#e2cda8 52%,#d8bd91 100%)!important;
+ border:1px solid #b99562!important;
+ box-shadow:0 15px 32px #1009034a,inset 0 1px 0 #fff4df!important;
+ color:#392416!important;
+}
+.welcome{
+ background:linear-gradient(115deg,#50331f 0%,#402819 62%,#5a3c25 100%)!important;
+ border-color:#c69e5c!important;
+}
+#contentPanel,#examRunner,main>section:last-child,.wallet-panel{
+ position:relative!important;
+}
+#contentPanel:before,#examRunner:before,main>section:last-child:before,.wallet-panel:before{
+ content:"";position:absolute;inset:8px;border:1px solid #a9824d55;
+ border-radius:16px;pointer-events:none;z-index:0;
+}
+#contentPanel>*,#examRunner>*,main>section:last-child>*,.wallet-panel>*{position:relative;z-index:1}
+#contentPanel h2,#examRunner h2,.panel h2,.section-heading h2{
+ color:#3b2618!important;text-shadow:0 1px #fff2d8!important;
+}
+.section-heading{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ padding-bottom:13px!important;border-bottom:1px solid #a987584d!important;
+}
+.section-heading:after{
+ content:"✦  ─────";margin-right:auto;color:#a77b3e;
+ font-size:12px;letter-spacing:2px;white-space:nowrap;
+}
+.eyebrow{
+ display:inline-block!important;padding:5px 10px!important;
+ border-radius:99px!important;background:#63452b!important;
+ color:#f0d9a8!important;font-size:11px!important;letter-spacing:.3px;
+}
+.section-icon{
+ width:42px!important;height:42px!important;border-radius:14px!important;
+ display:grid!important;place-items:center!important;
+ background:linear-gradient(145deg,#65472d,#392416)!important;
+ color:#f2d99f!important;box-shadow:0 5px 12px #39241635!important;
+}
+.stats .stat{
+ background:linear-gradient(145deg,#705137,#4c3220)!important;
+ border:1px solid #c49a5c!important;
+ box-shadow:inset 0 1px #fff2,0 6px 13px #170e0833!important;
+}
+.tabs .tab,.tabs .tab[data-tab="subscriptions"]{
+ background:linear-gradient(145deg,#ead9b9,#d7bd91)!important;
+ border:1px solid #b18b57!important;
+ box-shadow:0 8px 17px #10090342,inset 0 1px #fff5e2!important;
+}
+.tabs .tab.active{
+ background:linear-gradient(145deg,#64452c,#3a2417)!important;
+ border:1px solid #d8b56e!important;
+}
+#items>.item{
+ background:linear-gradient(145deg,#f0e1c4 0%,#dfc69b 100%)!important;
+ border:1px solid #b18b57!important;
+ box-shadow:0 9px 18px #39241622,inset 0 1px #fff8e9!important;
+}
+#items>.item:after{
+ content:"";position:absolute;top:-28px;left:-24px;width:78px;height:78px;
+ border:1px solid #a77b3e38;border-radius:50%;
+ box-shadow:0 0 0 7px #a77b3e0d,0 0 0 14px #a77b3e0a;
+ pointer-events:none;
+}
+#items>.item strong{color:#382416!important}
+.topup-form,.courses-list .item{
+ background:linear-gradient(145deg,#ecddc0,#ddc49a)!important;
+ border:1px solid #b18b57!important;
+ box-shadow:inset 0 1px #fff7!important;
+}
+.notice,#statusNotice,.wallet-notice{
+ background:linear-gradient(120deg,#ead9b8,#dcc49b)!important;
+ border:1px solid #b18b57!important;color:#49301d!important;
+}
+input,select,textarea,.field input,.field select,.field textarea{
+ background:#f0e2c7!important;border:1px solid #aa8756!important;
+ color:#382416!important;box-shadow:inset 0 1px 3px #50351b12!important;
+}
+.primary-action,#submitExam,#items>.item button,#items>.item a,.courses-list button{
+ background:linear-gradient(120deg,#755033,#3b2417)!important;
+ border:1px solid #c49a5c!important;color:#f7e8c9!important;
+ box-shadow:0 5px 12px #2b1a102e,inset 0 1px #fff2!important;
+}
+#questionArea .item{
+ background:linear-gradient(145deg,#edddbd,#ddc49a)!important;
+ border:1px solid #b18b57!important;
+}
+#questionArea label{color:#392416!important}
+.empty,.panel .muted,.item .muted{color:#70563a!important}
+.welcome .muted{color:#e0cba5!important}
+@media(max-width:680px){
+ .welcome,.panel,#contentPanel,#examRunner,main>section:last-child{border-radius:20px!important}
+ .section-heading:after{font-size:10px;letter-spacing:1px}
+ #items>.item{padding:16px!important}
+}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=5">
