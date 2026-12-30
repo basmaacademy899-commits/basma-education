@@ -771,8 +771,13 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <summary><span>📝 الطريقة ٢: لصق نص الأسئلة</span><small>الصق الأسئلة كما هي، والمنصة ترتبها للمراجعة</small></summary>
 <div class="notice">الصق نص الأسئلة كاملًا في المربع. لازم يكون كل سؤال مرقمًا (١- أو 1) أو يبدأ بكلمة «سؤال». المنصة تفصل السؤال والاختيارات فقط، ولا تعيد صياغة النص ولا تنشئ أسئلة جديدة. أنت تحدد الإجابة الصحيحة بنفسك بعد التنظيم.</div>
 <div class="grid"><div><label for="qb_paste_grade">الصف</label><select id="qb_paste_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div><div><label for="qb_paste_subject">المادة</label><select id="qb_paste_subject"><option value="تاريخ">التاريخ</option><option value="جغرافيا">الجغرافيا</option></select></div><div><label for="qb_paste_unit">الوحدة / الدرس</label><input id="qb_paste_unit" placeholder="مثال: الوحدة الثانية"></div></div>
-<label for="qb_paste_text">نص الأسئلة</label>
-<textarea id="qb_paste_text" rows="12" placeholder="١- اكتب نص السؤال هنا؟\nأ) الاختيار الأول\nب) الاختيار الثاني\nج) الاختيار الثالث\nد) الاختيار الرابع\n\n٢- السؤال التالي..."></textarea>
+<label for="qb_paste_text">أولًا: أسئلة الاختيار من متعدد (بالأسئلة والاختيارات فقط)</label>
+<textarea id="qb_paste_text" rows="10" placeholder="١- اكتب نص السؤال هنا؟\nأ) الاختيار الأول\nب) الاختيار الثاني\nج) الاختيار الثالث\nد) الاختيار الرابع\n\n٢- السؤال التالي..."></textarea>
+<label for="qb_paste_answer_key">ثانيًا: مفتاح الإجابة (رقم السؤال وبجواره الاختيار الصحيح)</label>
+<textarea id="qb_paste_answer_key" rows="5" placeholder="1- أ\n2- ج\n3- ب\n4- د\n...\n40- أ"></textarea>
+<div class="notice">المنصة ستربط الإجابات بأرقام أسئلة الاختياري بالترتيب. أي إجابة ناقصة ستظل مطلوبة منك في المعاينة.</div>
+<label for="qb_paste_essay_text">ثالثًا: الأسئلة المقالية (إن وجدت)</label>
+<textarea id="qb_paste_essay_text" rows="6" placeholder="1- اكتب السؤال المقالي الأول\n2- اكتب السؤال المقالي الثاني..."></textarea>
 <div class="qb-actions"><button type="button" class="primary" id="qb_parse_paste">تنظيم النص ومعاينة الأسئلة</button></div>
 <div id="qb_paste_status" class="notice">بعد التنظيم راجع كل سؤال وحدد إجابته الصحيحة قبل الحفظ.</div>
 </details>
@@ -1073,26 +1078,39 @@ async function qbExtract(){
 }
 
 $('qb_parse_paste').addEventListener('click',()=>{
- const button=$('qb_parse_paste'),raw=$('qb_paste_text').value;
+ const button=$('qb_parse_paste'),mcqRaw=$('qb_paste_text').value,answerRaw=$('qb_paste_answer_key').value,essayRaw=$('qb_paste_essay_text').value;
  try{
   $('qb_grade').value=$('qb_paste_grade').value;
   $('qb_subject').value=$('qb_paste_subject').value;
   $('qb_unit').value=$('qb_paste_unit').value;
   if(!$('qb_grade').value)throw Error('اختر الصف أولًا.');
-  if(raw.trim().length<20)throw Error('الصق نص الأسئلة أولًا.');
+  if(mcqRaw.trim().length<10&&!essayRaw.trim())throw Error('اكتب أسئلة الاختياري أو الأسئلة المقالية أولًا.');
   button.disabled=true;button.textContent='جاري التنظيم...';
-  questionBankFile=null;questionBankSourceKind='paste';questionBankSourceText=raw;
-  questionBankDraft=qbParsePage(raw,null,'text');
-  if(!questionBankDraft.length)throw Error('لم أتعرف على بداية الأسئلة. رقّم الأسئلة بوضوح مثل 1- أو ١) ثم حاول مرة أخرى.');
+  questionBankFile=null;questionBankSourceKind='paste';questionBankSourceText=[mcqRaw,answerRaw,essayRaw].filter(Boolean).join('\n\n');
+  const mcqDraft=mcqRaw.trim()?qbParsePage(mcqRaw,null,'text').map(q=>({...q,question_type:'mcq'})):[];
+  const essayDraft=essayRaw.trim()?qbParsePage(essayRaw,null,'text').map(q=>({...q,question_type:'essay',options:[],correct_index:null,needs_review:false})):[];
+  const labels=['أ','ب','ج','د'],answerMap=new Map();
+  const normalizedKey=qbDigits(answerRaw).replace(/[إأا]/g,'أ').replace(/\r/g,'\n');
+  const keyPattern=/(?:^|[\s،,;؛])([0-9]{1,3})\s*(?:[-.)：:]\s*|\s+)([أبجد]|[ABCD])(?=$|[\s،,;؛])/g;
+  let match;
+  while((match=keyPattern.exec(normalizedKey))!==null){
+   const n=Number(match[1]),rawLetter=match[2].toUpperCase();
+   const letter=rawLetter==='A'?'أ':rawLetter==='B'?'ب':rawLetter==='C'?'ج':rawLetter==='D'?'د':rawLetter;
+   if(n>0&&labels.includes(letter))answerMap.set(n,labels.indexOf(letter));
+  }
+  let applied=0;
+  mcqDraft.forEach((q,i)=>{if(answerMap.has(i+1)){q.correct_index=answerMap.get(i+1);applied++;}});
+  questionBankDraft=[...mcqDraft,...essayDraft];
+  if(!questionBankDraft.length)throw Error('لم أتعرف على الأسئلة. رقّم أسئلة الاختياري والمقالي بوضوح مثل 1- أو ١).');
   qbRenderDraft();
-  $('qb_status').textContent='تم تنظيم '+questionBankDraft.length+' سؤالًا من النص الملصوق. راجع النص والاختيارات وحدد الإجابة الصحيحة بنفسك لكل سؤال قبل الحفظ.';
-  $('qb_paste_status').textContent='تم العثور على '+questionBankDraft.length+' سؤالًا. راجعها في المعاينة بالأسفل.';
+  const missing=mcqDraft.length-applied;
+  $('qb_status').textContent='تم تنظيم '+questionBankDraft.length+' سؤالًا من النص الملصوق. راجع الأسئلة قبل الحفظ.';
+  $('qb_paste_status').textContent='تم تنظيم '+mcqDraft.length+' اختياري و'+essayDraft.length+' مقالي. تم تطبيق مفتاح الإجابة على '+applied+' سؤال اختياري'+(missing>0?'، ويتبقى '+missing+' إجابة تحتاج تحديدًا يدويًا.':'.');
   $('qb_save').classList.remove('hidden');
   $('qb_preview').scrollIntoView({behavior:'smooth',block:'start'});$('qb_save').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$('qb_paste_status').textContent='تعذر تنظيم النص: '+(e.message||String(e));}
  finally{button.disabled=false;button.textContent='تنظيم النص ومعاينة الأسئلة';}
 });
-
 $('qb_extract').addEventListener('click',async()=>{
  const b=$('qb_extract');b.disabled=true;b.textContent='جاري الاستخراج...';
  try{await qbExtract();}catch(e){qbStatus('تعذر استخراج الملف: '+(e.message||String(e)));}finally{b.disabled=false;b.textContent='استخراج الأسئلة ومعاينتها';}
