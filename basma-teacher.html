@@ -337,6 +337,40 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
 .lecture-current>p{margin:0 0 12px;color:#725638;font-size:13px;font-weight:700}
 @media(max-width:760px){.teacher-nav .tab{min-height:68px!important;font-size:15px!important}.teacher-nav .teacher-nav-icon{width:32px!important;height:32px!important;flex-basis:32px!important}.teacher-nav .teacher-nav-label{font-size:14px!important}}
 @media(max-width:420px){.lecture-heading{padding:12px}.lecture-heading-icon{width:46px;height:46px;flex-basis:46px}.lecture-step{padding:12px}.lecture-step-title b{font-size:16px}.teacher-nav .tab{padding:10px!important;gap:9px!important}}
+
+/* BASMA TEACHER DASHBOARD — STUDENT-STYLE VISUAL REDESIGN */
+:root{--teacher-cream:#f4e6ca;--teacher-card:#fff8e9;--teacher-brown:#4b2d1c;--teacher-gold:#c99d54}
+html,body{background:radial-gradient(ellipse at 12% 0%,#80603b44,transparent 32%),linear-gradient(145deg,#4a3426 0%,#362419 58%,#281a12 100%)!important}
+main.wrap{max-width:1120px!important;margin:20px auto 0!important;padding:0 15px 42px!important}
+header{border-radius:0 0 30px 30px!important;padding:24px 15px 29px!important}
+header .wrap{max-width:1120px!important}
+.teacher-welcome{font-size:clamp(18px,4vw,22px)!important;line-height:1.85!important}
+.teacher-nav{display:flex!important;flex-direction:column!important;gap:15px!important;overflow:visible!important;margin:18px 0 22px!important}
+.teacher-nav-group{display:block!important;padding:15px!important;border:1px solid #c39d68!important;border-radius:21px!important;background:linear-gradient(145deg,#ead7b5,#d9bd91)!important;box-shadow:0 9px 22px #160d0828!important}
+.teacher-nav-group h3{display:flex!important;align-items:center!important;gap:10px!important;margin:0 2px 12px!important;padding:0 0 10px!important;border-bottom:1px solid #b99568!important;color:#563720!important;font-size:18px!important;font-weight:1000!important;line-height:1.5!important}
+.teacher-nav-group h3:before{content:"";display:inline-block;flex:0 0 9px;width:9px;height:25px;border-radius:9px;background:linear-gradient(180deg,#d7b46e,#79502e);box-shadow:0 2px 5px #50301930}
+.teacher-nav-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important}
+.teacher-nav .tab{min-width:0!important;min-height:112px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:13px 8px!important;white-space:normal!important;text-align:center!important;border-radius:17px!important;border:1px solid #c3a16f!important;background:linear-gradient(145deg,#fff8e9,#e7d1aa)!important;color:#4b2d1c!important;font-size:16px!important;font-weight:1000!important;line-height:1.45!important;box-shadow:0 5px 13px #3f27131a!important;transition:transform .18s,box-shadow .18s!important}
+.teacher-nav .tab:hover{transform:translateY(-2px)!important;box-shadow:0 9px 17px #3f271326!important}
+.teacher-nav .teacher-nav-icon{display:block!important;width:42px!important;height:42px!important;flex:0 0 42px!important;fill:none!important;stroke:#805528!important;stroke-width:2.35!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.teacher-nav .teacher-nav-label{display:block!important;font-size:15.5px!important;font-weight:1000!important;line-height:1.5!important;overflow-wrap:anywhere}
+.teacher-nav .tab.active{background:linear-gradient(145deg,#80552f,#432719)!important;color:#fff2d6!important;border-color:#e0bd79!important;box-shadow:0 9px 19px #25170e42!important;transform:translateY(-1px)!important}
+.teacher-nav .tab.active .teacher-nav-icon{stroke:#f2d69c!important;stroke-width:2.6!important}
+.panel{border-radius:22px!important;background:linear-gradient(145deg,#fff7e7,#e7d0a7)!important;border:1px solid #c8a675!important;box-shadow:0 16px 34px #160d0835!important;padding:clamp(17px,3vw,26px)!important;color:#382418!important}
+.panel h2{font-size:clamp(23px,5vw,28px)!important;font-weight:1000!important;color:#432918!important;margin:0 0 17px!important}
+.panel h3{font-size:19px!important;font-weight:1000!important;color:#432918!important}
+.panel label{font-size:15px!important;font-weight:950!important;color:#563720!important}
+.panel input:not([type=checkbox]),.panel select,.panel textarea{min-height:50px!important;border-radius:13px!important;border:1.5px solid #c8a675!important;background:#fffaf0!important;color:#382418!important;font-size:16px!important;font-weight:650!important}
+.panel textarea{min-height:100px!important}
+.panel input:focus,.panel select:focus,.panel textarea:focus{outline:none!important;border-color:#a87932!important;box-shadow:0 0 0 4px #c99d5430!important}
+.panel button.primary{min-height:50px!important;border-radius:13px!important;font-size:16px!important;font-weight:1000!important;background:linear-gradient(125deg,#80532d,#4b2d1c)!important;border:1px solid #c79a50!important;color:#fff3d7!important;box-shadow:0 7px 16px #56351f22!important}
+.panel .item{border-radius:14px!important;background:#fffaf0!important;border:1px solid #d6bd91!important;padding:14px!important;margin:10px 0!important;color:#49301e!important}
+.panel .item b{font-size:16px!important;font-weight:1000!important;color:#3e2818!important}
+.panel .muted{color:#725638!important;font-size:14px!important;font-weight:750!important;line-height:1.85!important}
+.notice{border-radius:14px!important;font-size:15px!important;font-weight:800!important}
+@media(max-width:620px){main.wrap{padding-inline:12px!important}.teacher-nav-group{padding:12px!important}.teacher-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.teacher-nav .tab{min-height:104px!important;padding:11px 6px!important}.teacher-nav .teacher-nav-icon{width:39px!important;height:39px!important;flex-basis:39px!important}.teacher-nav .teacher-nav-label{font-size:14.5px!important}.teacher-nav-group h3{font-size:17px!important}}
+@media(max-width:360px){.teacher-nav .tab{min-height:96px!important}.teacher-nav .teacher-nav-icon{width:35px!important;height:35px!important;flex-basis:35px!important}.teacher-nav .teacher-nav-label{font-size:13.5px!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
