@@ -13,7 +13,7 @@
   "theme_color": "#eadcc3",
   "icons": [
     {
-      "src": "icons/basma-icon.svg?v=9",
+      "src": "icons/basma-icon.svg?v=10",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
