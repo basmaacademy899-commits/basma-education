@@ -400,6 +400,75 @@ main.wrap>.panel{margin:0 0 20px!important}
 @media(max-width:680px){header .wrap{grid-template-columns:1fr auto!important;gap:9px 8px!important}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.overview-stat{padding:11px 10px!important}.overview-stat b{font-size:21px!important}.overview-heading p{font-size:13px!important}.overview-seal{width:50px!important;height:50px!important;flex-basis:50px!important}}
 @media(max-width:370px){.overview-stat{gap:7px!important;padding:9px 7px!important}.overview-stat-icon{width:33px!important;height:33px!important;flex-basis:33px!important}.overview-stat small{font-size:11px!important}}
 
+
+/* BASMA TEACHER STUDIO — COMPLETE CLEAN REDESIGN */
+:root{--studio-bg:#f4eee3;--studio-card:#fffdf8;--studio-ink:#382719;--studio-muted:#78634c;--studio-brown:#50321f;--studio-gold:#c69a52;--studio-line:#e4d5bd}
+html,body{min-height:100%;background:var(--studio-bg)!important;color:var(--studio-ink)!important}
+body{font-family:Tahoma,Arial,sans-serif!important;background:linear-gradient(180deg,#f8f3ea 0,#efe5d5 100%)!important;padding-bottom:28px!important}
+body:after{display:none!important}
+header{border-radius:0 0 26px 26px!important;padding:20px 16px 25px!important;background:linear-gradient(120deg,#342116 0%,#563922 62%,#76532f 100%)!important;box-shadow:0 8px 24px #3b281b20!important;border:0!important}
+header:after,header:before{display:none!important;content:none!important}
+header .wrap{display:block!important;max-width:1180px!important;text-align:right!important}
+.brand.basma-brand{width:auto!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:13px!important;padding:0 0 13px!important;border:0!important;text-align:right!important}
+.brand-seal{width:58px!important;height:58px!important;flex:0 0 58px!important;border:1px solid #f4dda8!important;box-shadow:0 0 0 4px #d9b66c22!important}
+.brand-seal:before,.brand-seal:after{display:none!important}
+.brand-seal .fingerprint-logo{width:42px!important;height:42px!important}
+.brand.basma-brand>span:last-child{font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(31px,6vw,40px)!important;letter-spacing:0!important;color:#f5d99d!important}
+.teacher-welcome{width:auto!important;max-width:none!important;text-align:right!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f7eddd!important;font-size:16px!important;font-weight:700!important;line-height:1.9!important}
+.teacher-name-marker{font-size:1em!important;padding:1px 7px!important;margin:0!important;border-radius:6px!important;background:#e4c17b!important;color:#3b2617!important;box-shadow:none!important}
+header .ghost{margin:13px 0 0!important;padding:8px 15px!important;border-radius:10px!important;background:#ffffff12!important}
+main.wrap{max-width:1180px!important;margin:20px auto 0!important;padding:0 16px 38px!important}
+.teacher-dashboard-overview{margin:0 0 16px!important;padding:20px!important;border:1px solid #dfcba8!important;border-radius:19px!important;background:var(--studio-card)!important;box-shadow:0 5px 18px #49321d0b!important;color:var(--studio-ink)!important}
+.overview-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+.overview-eyebrow{color:#9a7138!important;font-weight:900!important;font-size:12px!important}
+.overview-heading h1{margin:5px 0!important;font-size:clamp(22px,4vw,29px)!important;color:#49301e!important;font-weight:900!important}
+.overview-heading p{margin:0!important;color:var(--studio-muted)!important;font-size:14px!important;line-height:1.8!important}
+.overview-seal{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:15px!important;background:#f0e2c8!important;border:1px solid #dfc59a!important;color:#674525!important;font-size:23px!important}
+.overview-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:17px!important}
+.overview-stat{display:flex!important;align-items:center!important;gap:10px!important;padding:12px!important;border:1px solid #e7d9c2!important;border-radius:13px!important;background:#faf5eb!important;color:#49301e!important}
+.overview-stat-icon{width:35px!important;height:35px!important;flex:0 0 35px!important;display:grid!important;place-items:center!important;border-radius:10px!important;background:#ead8b7!important;color:#68472c!important;font-size:17px!important}
+.overview-stat b{display:block!important;color:#4b2d1c!important;font-size:21px!important;font-weight:900!important;line-height:1.2!important}
+.overview-stat small{color:#79634b!important;font-size:12px!important;font-weight:800!important}
+.teacher-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0 0 17px!important;overflow:visible!important}
+.teacher-nav-group{min-width:0!important;padding:13px!important;border:1px solid #e0cfb2!important;border-radius:17px!important;background:#fffdf8!important;box-shadow:0 4px 14px #49321d09!important}
+.teacher-nav-group h3{margin:0 0 10px!important;padding:0 0 9px!important;border-bottom:1px solid #eee3d1!important;color:#8a6538!important;font-size:13px!important;font-weight:900!important}
+.teacher-nav-items{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
+.teacher-nav .tab{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:48px!important;padding:8px 10px!important;border:1px solid transparent!important;border-radius:11px!important;background:#f8f3e9!important;color:#50321f!important;font-size:14px!important;font-weight:800!important;text-align:right!important;box-shadow:none!important}
+.teacher-nav .tab:before{display:none!important}
+.teacher-nav-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.teacher-nav .tab.active{background:#50321f!important;border-color:#c69a52!important;color:#fff4dc!important;box-shadow:0 4px 10px #50321f20!important}
+.panel{margin:0 0 16px!important;padding:clamp(16px,2.6vw,25px)!important;border:1px solid #dfcfb4!important;border-radius:19px!important;background:var(--studio-card)!important;color:var(--studio-ink)!important;box-shadow:0 5px 18px #49321d0b!important}
+.panel:before{display:none!important}
+.panel h2{margin:0 0 16px!important;padding:0 0 12px!important;border-bottom:1px solid #eee3d1!important;color:#49301e!important;font-size:clamp(21px,3.5vw,26px)!important;font-weight:900!important}
+.panel h3{color:#604329!important;font-size:17px!important;font-weight:900!important}
+.panel .muted,.panel label,.item .muted{color:#78634c!important}
+label{margin:12px 0 6px!important;color:#604329!important;font-size:14px!important;font-weight:800!important}
+input,select,textarea,.field input,.field select{width:100%!important;min-height:46px!important;padding:11px 12px!important;border:1px solid #dfcfb4!important;border-radius:11px!important;background:#fffefa!important;color:#382719!important;font:inherit!important}
+textarea{min-height:90px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#b88a45!important;box-shadow:0 0 0 3px #c69a5226!important}
+button.primary{min-height:46px!important;padding:11px 17px!important;border:1px solid #a77b3d!important;border-radius:11px!important;background:#50321f!important;color:#fff5e3!important;font-size:14px!important;font-weight:900!important;box-shadow:none!important}
+button.primary:hover,.teacher-nav .tab:hover{filter:brightness(1.04)!important}
+.notice{padding:12px 14px!important;border:1px solid #e5d1a8!important;border-radius:12px!important;background:#fbf1dc!important;color:#634526!important;font-size:14px!important;line-height:1.85!important}
+.item{padding:13px!important;margin:9px 0!important;border:1px solid #e8dcc8!important;border-radius:12px!important;background:#fffaf1!important;color:#49301e!important;box-shadow:none!important;line-height:1.8!important}
+.item b{color:#3f2919!important;font-weight:900!important}
+.tag{display:inline-block!important;padding:4px 8px!important;border-radius:7px!important;background:#efe2c9!important;color:#634526!important;font-size:11px!important;font-weight:800!important}
+.lecture-step,.lecture-current{padding:15px!important;margin:13px 0!important;border:1px solid #e7d9c2!important;border-radius:14px!important;background:#fffaf1!important;box-shadow:none!important}
+.lecture-step-title{gap:11px!important}
+.lecture-step-title>span{width:34px!important;height:34px!important;border-radius:10px!important;background:#ead8b7!important;color:#50321f!important;font-weight:900!important}
+.lecture-heading{margin-bottom:15px!important}
+.lecture-heading h2{border:0!important;padding:0!important;margin:3px 0!important}
+.lecture-heading p,.lecture-current p{color:#78634c!important}
+.lecture-heading-icon{border-radius:13px!important;background:#efe2c9!important;color:#50321f!important}
+#notifications .item,#questions .item,#questions .ask-card,#students .activity-student{background:#fffaf1!important;border-color:#e5d8c3!important;color:#49301e!important}
+#questions .ask-mine{background:#ead8b7!important;color:#432a19!important}
+#questions .ask-teacher{background:#fff!important;border-color:#dfcfb4!important;color:#49301e!important}
+#students .activity-stat{background:#faf5eb!important;border-color:#e5d8c3!important;color:#49301e!important}
+#students .activity-stat b{color:#80572d!important}
+.hidden,[hidden]{display:none!important}
+@media(max-width:850px){.teacher-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){header{padding:17px 13px 20px!important;border-radius:0 0 20px 20px!important}.brand-seal{width:50px!important;height:50px!important;flex-basis:50px!important}.brand-seal .fingerprint-logo{width:36px!important;height:36px!important}.brand.basma-brand>span:last-child{font-size:34px!important}.teacher-welcome{font-size:14px!important}main.wrap{margin-top:13px!important;padding:0 11px 28px!important}.teacher-dashboard-overview{padding:15px!important}.overview-heading h1{font-size:21px!important}.overview-heading p{font-size:12px!important}.overview-stats{gap:7px!important}.overview-stat{padding:9px!important;gap:7px!important}.overview-stat-icon{width:30px!important;height:30px!important;flex-basis:30px!important}.overview-stat b{font-size:18px!important}.overview-stat small{font-size:11px!important}.teacher-nav{gap:8px!important}.teacher-nav-group{padding:9px!important;border-radius:13px!important}.teacher-nav-group h3{font-size:12px!important}.teacher-nav .tab{min-height:44px!important;padding:7px!important;gap:7px!important;font-size:12px!important}.teacher-nav-icon{width:21px!important;height:21px!important;flex-basis:21px!important}.panel{padding:14px!important;border-radius:15px!important}.lecture-step,.lecture-current{padding:11px!important}.grid{gap:9px!important}}
+@media(max-width:360px){.teacher-nav{grid-template-columns:1fr!important}.overview-stat{padding:8px 6px!important}}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -594,7 +663,7 @@ async function deleteTeachingContent(table,id){
   const bucket=isLecture?'basma-videos-private':'basma-notes-private';
   const storedPath=isLecture?item.video_url:item.file_path;
   let storageWarning='';
-  if(storedPath&&typeof storedPath==='string'&&!/^https?:\\/\\//i.test(storedPath)){
+   if(storedPath&&typeof storedPath==='string'&&!/^https?:/i.test(storedPath)){
    const {error:storageError}=await sb.storage.from(bucket).remove([storedPath]);
    if(storageError)storageWarning=' لكن تعذر حذف الملف من التخزين: '+storageError.message;
   }
