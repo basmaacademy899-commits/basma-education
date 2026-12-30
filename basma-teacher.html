@@ -270,6 +270,16 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
 #notifications label{display:block;font-weight:800;color:#65472f;margin-top:10px}
 #notifications .item{background:#fff8e9;border:1px solid #d8c19a;border-radius:13px;padding:13px;margin:10px 0;line-height:1.8}
 
+
+#questions .item{background:#fff8e9;border:1px solid #d8c19a;border-radius:13px;padding:13px;margin:10px 0;line-height:1.8}
+#questions .ask-card{background:#fff8e9;border:1px solid #d8c19a;border-radius:15px;padding:15px;color:#49301d}
+#questions textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cdb995;border-radius:11px;background:#fffdf7;color:#432a19;font:inherit;margin:10px 0}
+#questions .ask-thread{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+#questions .ask-message{padding:11px 13px;border-radius:13px;max-width:92%;line-height:1.8}
+#questions .ask-mine{align-self:flex-end;background:#e5d0aa;color:#422b1a}
+#questions .ask-teacher{align-self:flex-start;background:#fff;border:1px solid #d7c19a;color:#49301d}
+#questions .ask-message small{display:block;color:#81684c;margin-top:5px}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -278,7 +288,7 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
 </head><body>
 <header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome">أهلاً بيك يا مستر أحمد<br>لوحة إدارة منصة <span class="teacher-name-marker">مستر أحمد سمير</span></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div><div class="tabs">
-<button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures">المحاضرات</button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams">الامتحانات</button><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices">أسعار الاشتراكات</button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups">المحافظ والشحن</button><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students">الطلاب</button><button class="tab" type="button" onclick="openBasmaTab('notifications')" data-tab="notifications">التنبيهات</button>
+<button class="tab active" type="button" onclick="openBasmaTab('lectures')" data-tab="lectures">المحاضرات</button><button class="tab" type="button" onclick="openBasmaTab('notes')" data-tab="notes">الملفات والمذكرات PDF</button><button class="tab" type="button" onclick="openBasmaTab('exams')" data-tab="exams">الامتحانات</button><button class="tab" type="button" onclick="openBasmaTab('prices')" data-tab="prices">أسعار الاشتراكات</button><button class="tab" type="button" onclick="openBasmaTab('topups')" data-tab="topups">المحافظ والشحن</button><button class="tab" type="button" onclick="openBasmaTab('students')" data-tab="students">الطلاب</button><button class="tab" type="button" onclick="openBasmaTab('notifications')" data-tab="notifications">التنبيهات</button><button class="tab" type="button" onclick="openBasmaTab('questions')" data-tab="questions">أسئلة الطلاب</button>
 </div>
 <section class="panel" id="lectures"><h2>إضافة محاضرة فيديو</h2><div class="grid">
 <div><label>عنوان المحاضرة</label><input id="l_title" placeholder="مثال: الدرس الأول"></div>
@@ -333,11 +343,17 @@ button.primary{border:1px solid #d9b66c!important;border-radius:14px!important;b
  <button class="primary" id="sendTeacherNotice" type="button">إرسال التنبيه</button>
  <h3>التنبيهات المرسلة</h3><div id="teacherNoticeList" class="muted">جاري تحميل التنبيهات...</div>
 </section>
+<section class="panel hidden" id="questions">
+ <h2>اسأل مستر أحمد</h2>
+ <div class="notice">هنا هتلاقي أسئلة الطلاب. افتح أي سؤال ورد عليه، والطالب هيشوف ردك داخل حسابه.</div>
+ <div id="teacherQuestionInbox">جاري تحميل الأسئلة...</div>
+ <div id="teacherQuestionThread" class="hidden"></div>
+</section>
 </main>
 <script>
 /* تبويبات لوحة المدرس تعمل بصورة مستقلة عن تحميل Supabase */
 (function(){
- const ids=['lectures','notes','exams','prices','topups','students','notifications'];
+ const ids=['lectures','notes','exams','prices','topups','students','notifications','questions'];
  function openTab(id){
   if(!ids.includes(id)) return;
   document.querySelectorAll('[data-tab]').forEach(function(b){
@@ -396,8 +412,8 @@ let teacherId=null;
 function msg(t){$('notice').textContent=t;$('notice').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function val(id){return $(id).value.trim()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTeacherTab(id){const allowed=['lectures','notes','exams','prices','topups','students','notifications'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
-async function init(){const {data:{session}}=await sb.auth.getSession();if(!session){location.href='basma-auth.html';return}teacherId=session.user.id;const {data:role,error}=await sb.from('user_roles').select('role').eq('user_id',teacherId).maybeSingle();if(error||role?.role!=='teacher'){msg('تعذر تأكيد صلاحية المدرس: '+(error?.message||('الدور الحالي: '+(role?.role||'غير مسجل')))+'. جرّب تسجيل الخروج ثم الدخول بحساب المدرس.');return}const jobs=[loadAll(),loadPrices(),loadTopups(),loadTeacherNotifications()];loadStudents();await Promise.allSettled(jobs)}
+function showTeacherTab(id){const allowed=['lectures','notes','exams','prices','topups','students','notifications','questions'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
+async function init(){const {data:{session}}=await sb.auth.getSession();if(!session){location.href='basma-auth.html';return}teacherId=session.user.id;const {data:role,error}=await sb.from('user_roles').select('role').eq('user_id',teacherId).maybeSingle();if(error||role?.role!=='teacher'){msg('تعذر تأكيد صلاحية المدرس: '+(error?.message||('الدور الحالي: '+(role?.role||'غير مسجل')))+'. جرّب تسجيل الخروج ثم الدخول بحساب المدرس.');return}const jobs=[loadAll(),loadPrices(),loadTopups(),loadTeacherNotifications(),loadTeacherQuestions()];loadStudents();await Promise.allSettled(jobs)}
 async function deleteExam(examId){
  if(!examId)return;
  const confirmed=confirm('تحذير مهم: حذف هذا الامتحان نهائيًا سيحذف جميع أسئلته ومحاولات الطلاب وإجاباتهم ودرجاتهم وتعليقات التصحيح، ولا يمكن استعادتها. هل تريد المتابعة؟');
@@ -491,6 +507,21 @@ async function loadStudents(){
  $('studentList').innerHTML=(data||[]).map(p=>`<div class="item"><b>${esc(p.full_name)}</b><div>${esc(p.phone)} · ${esc(p.grade)} · الحالة: ${esc(p.status)}</div>${p.status!=='active'?`<button class="primary small" onclick="setStudentStatus('${p.id}','active')">تفعيل الحساب</button>`:''}${p.status!=='suspended'?` <button class="primary small danger" onclick="setStudentStatus('${p.id}','suspended')">إيقاف الحساب</button>`:''}</div>`).join('')||'لا يوجد طلاب مسجلون.'}
 window.setStudentStatus=async(id,status)=>{const {error}=await sb.from('profiles').update({status}).eq('id',id);if(error){msg('تعذر تحديث حالة الطالب: '+error.message);return}msg('تم تحديث حالة الطالب.');await loadStudents()};
 
+
+
+let activeTeacherQuestion=null;
+async function loadTeacherQuestions(){
+ const el=$('teacherQuestionInbox');if(!el)return;
+ const {data:qs,error}=await sb.from('student_questions').select('id,student_id,title,subject,status,created_at,updated_at').order('updated_at',{ascending:false});
+ if(error){el.textContent='تعذر تحميل أسئلة الطلاب: '+error.message;return;}
+ const ids=[...new Set((qs||[]).map(q=>q.student_id))];
+ let profiles=[];
+ if(ids.length){const p=await sb.from('profiles').select('id,full_name,grade,phone').in('id',ids);if(p.error){el.textContent='تعذر تحميل بيانات الطلاب: '+p.error.message;return;}profiles=p.data||[];}
+ el.innerHTML=(qs||[]).map(q=>{const p=profiles.find(x=>x.id===q.student_id)||{};return '<div class="item"><b>'+esc(q.title)+'</b><div class="muted">'+esc(p.full_name||'طالب')+' · '+esc(p.grade||'')+' · '+esc(q.subject)+' · '+new Date(q.updated_at).toLocaleString('ar-EG')+'</div><span class="tag">'+(q.status==='answered'?'تم الرد':q.status==='closed'?'مغلق':'جديد / في انتظار الرد')+'</span><button class="primary small" onclick="openTeacherQuestion(\''+q.id+'\')">فتح والرد</button></div>'}).join('')||'لا توجد أسئلة من الطلاب حتى الآن.';
+}
+window.openTeacherQuestion=async function(id){try{const {data:q,error:qe}=await sb.from('student_questions').select('id,student_id,title,subject,status').eq('id',id).single();if(qe)throw qe;const {data:ms,error}=await sb.from('student_question_messages').select('id,sender_id,message,created_at').eq('question_id',id).order('created_at');if(error)throw error;const {data:p}=await sb.from('profiles').select('full_name,grade').eq('id',q.student_id).single();activeTeacherQuestion=q;$('teacherQuestionInbox').classList.add('hidden');const box=$('teacherQuestionThread');box.classList.remove('hidden');box.innerHTML='<div class="ask-card"><div class="report-line"><b>'+esc(q.title)+'</b><button class="tab" onclick="closeTeacherQuestion()">رجوع للأسئلة</button></div><div class="muted">'+esc(p?.full_name||'طالب')+' · '+esc(p?.grade||'')+' · '+esc(q.subject)+'</div><div class="ask-thread">'+(ms||[]).map(m=>'<div class="ask-message '+(m.sender_id===teacherId?'ask-mine':'ask-teacher')+'"><b>'+(m.sender_id===teacherId?'مستر أحمد':'الطالب')+'</b><div>'+esc(m.message)+'</div><small>'+new Date(m.created_at).toLocaleString('ar-EG')+'</small></div>').join('')+'</div><textarea id="teacherQuestionReply" rows="4" maxlength="4000" placeholder="اكتب ردك للطالب..."></textarea><button class="primary" onclick="sendTeacherQuestionReply()">إرسال الرد</button></div>';}catch(e){msg('تعذر فتح سؤال الطالب: '+e.message);}};
+window.closeTeacherQuestion=function(){activeTeacherQuestion=null;$('teacherQuestionThread').classList.add('hidden');$('teacherQuestionInbox').classList.remove('hidden');loadTeacherQuestions();};
+window.sendTeacherQuestionReply=async function(){try{const message=$('teacherQuestionReply')?.value.trim();if(!message)throw Error('اكتب الرد أولًا.');const {error}=await sb.from('student_question_messages').insert({question_id:activeTeacherQuestion.id,sender_id:teacherId,message});if(error)throw error;await openTeacherQuestion(activeTeacherQuestion.id);msg('تم إرسال الرد للطالب.');await loadTeacherQuestions();}catch(e){msg('تعذر إرسال الرد: '+e.message);}};
 
 async function loadTeacherNotifications(){
  const el=$('teacherNoticeList');if(!el)return;
