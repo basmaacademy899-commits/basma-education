@@ -231,12 +231,77 @@ body{background-clip:border-box!important}
 ::-webkit-scrollbar-track{background:#302016!important}
 ::-webkit-scrollbar-thumb{background:#49311f!important;border:1px solid #49311f!important;border-radius:8px}
 
+
+/* BASMA FINAL CREAM SIGNATURE — CLEAN, HIGH-CONTRAST ENTRY */
+html,body{background:#eadcc3!important}
+body{
+ min-height:100svh!important;padding:22px 15px!important;
+ background:#eadcc3!important;background-image:none!important;
+ color:#3b281b!important;
+}
+body:before,body:after{display:none!important;content:none!important}
+main{width:min(100%,560px)!important}
+.brand{
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:24px 12px 22px!important;margin:0 0 18px!important;
+}
+.brand:before,.brand:after{display:none!important;content:none!important}
+.brand .mark{
+ width:120px!important;height:120px!important;margin:0 auto 15px!important;
+ border-radius:50%!important;transform:none!important;
+ background:linear-gradient(145deg,#fff5dc 0%,#e8c987 58%,#c99b50 100%)!important;
+ border:2px solid #b88943!important;
+ box-shadow:0 0 0 6px #c49a5522,0 12px 25px #65431d24,inset 0 2px 5px #fff!important;
+}
+.brand .mark:after{inset:8px!important;border:1px solid #8d622e88!important;border-radius:50%!important}
+.brand .fingerprint-mark{
+ width:82px!important;height:82px!important;color:#54351f!important;
+ filter:none!important;stroke-width:1.35!important;
+}
+.brand h1{
+ margin:0!important;color:#bd914d!important;
+ font-family:'Amiri','Cairo',serif!important;
+ font-size:clamp(54px,12vw,68px)!important;font-weight:900!important;
+ line-height:1.18!important;text-shadow:0 1px #fff8e8!important;
+}
+.brand .tagline{
+ max-width:510px!important;margin:17px auto 0!important;
+ color:#57391f!important;font-family:'Cairo',Tahoma,sans-serif!important;
+ font-size:clamp(21px,5.1vw,27px)!important;font-weight:900!important;
+ line-height:1.85!important;text-shadow:none!important;
+}
+.brand .welcome{
+ margin:13px auto 0!important;padding-top:12px!important;
+ border-top:1px solid #b88b4b!important;color:#79552e!important;
+ font-size:16px!important;font-weight:800!important;
+}
+.card{
+ background:#f4ead8!important;background-image:none!important;
+ border:1px solid #c9aa78!important;border-radius:24px!important;
+ box-shadow:0 12px 30px #5c402019,inset 0 1px #fff!important;
+}
+.card:before,.card:after{display:none!important;content:none!important}
+.card .entry-intro h2{color:#54351f!important}
+.card .entry-intro p{color:#745b40!important}
+.foot{color:#745b40!important}
+@media(max-width:420px){
+ body{padding:17px 13px!important}
+ .brand{padding:20px 8px 18px!important}
+ .brand .mark{width:108px!important;height:108px!important}
+ .brand .fingerprint-mark{width:73px!important;height:73px!important}
+ .brand h1{font-size:59px!important}
+ .brand .tagline{font-size:21px!important;line-height:1.9!important;margin-top:14px!important}
+ .brand .welcome{font-size:14px!important}
+ .card{border-radius:21px!important}
+}
+
 </style>
 
-<meta name="theme-color" content="#4a3426">
-<link rel="manifest" href="manifest.webmanifest?v=6">
-<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg?v=6">
-<link rel="apple-touch-icon" href="icons/basma-icon.svg?v=5">
+<meta name="theme-color" content="#eadcc3">
+<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="icon" type="image/svg+xml" href="icons/basma-icon.svg?v=8">
+<link rel="apple-touch-icon" href="icons/basma-icon.svg?v=8">
 
 <style id="basma-entry-redesign-v3">
 /* A calmer, editorial-style signature entrance */
@@ -725,7 +790,7 @@ $('authForm').addEventListener('submit',async e=>{
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=8').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=9').catch(() => {}));
 }
 </script>
 </body>
