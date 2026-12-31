@@ -1869,26 +1869,26 @@ function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').cla
 function basmaIsPrepGrade(grade){return /الإعدادي/.test(grade||'');}
 function basmaSubjectLabel(subject){return subject==='دراسات'?'الدراسات الاجتماعية':subject==='تاريخ'?'التاريخ':subject==='جغرافيا'?'الجغرافيا':subject||'';}
 async function loadWardSettings(uid){
- const {data,error}=await sb.from('student_ward_preferences').select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').eq('user_id',uid).maybeSingle();
+ const {data,error}=await sb.from('student_ward_preferences').select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_minutes').eq('user_id',uid).maybeSingle();
  if(error)throw error;
  if(data){wardSettings=data;return;}
- const {data:created,error:createError}=await sb.from('student_ward_preferences').insert({user_id:uid}).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+ const {data:created,error:createError}=await sb.from('student_ward_preferences').insert({user_id:uid}).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_minutes').single();
  if(createError)throw createError;
  wardSettings=created;
 }
 window.saveWardSetting=async function(field,value){
- const allowed=['governorate','adhkar_interval_hours'];
+ const allowed=['governorate','adhkar_interval_minutes'];
  if(!allowed.includes(field))return;
  try{
-  const patch={updated_at:new Date().toISOString()};patch[field]=value||null;
-  const {data,error}=await sb.from('student_ward_preferences').update(patch).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+  const patch={updated_at:new Date().toISOString()};patch[field]=value??null;
+  const {data,error}=await sb.from('student_ward_preferences').update(patch).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_minutes').single();
   if(error)throw error;wardSettings=data;showNotice('تم حفظ إعدادات ورد بَصمة.');
  }catch(e){showNotice('تعذر حفظ الإعداد: '+e.message);}
 };
 window.setWardToggle=async function(field,value){
  if(!['enabled','prayer_enabled','adhkar_enabled'].includes(field))return;
  try{
-  const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_hours').single();
+  const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_minutes').single();
   if(error)throw error;wardSettings=data;showNotice('تم تحديث اختيارك.');
  }catch(e){showNotice('تعذر تحديث الاختيار: '+e.message);render();}
 };
@@ -1923,14 +1923,14 @@ function render(){
  }
  if(current==='ward'){
   $('sectionTitle').textContent='ورد بَصمة';
-  const w=wardSettings||{enabled:true,prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_hours:3};
+  const w=wardSettings||{enabled:true,prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_minutes:3};
   const opts=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','الدقهلية','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   $('items').innerHTML=`<div class="ward-intro"><div class="ward-moon">☾</div><div><h3>ورد بَصمة — لحظات تذكير وطمأنينة</h3><p>اختار اللي يناسبك. تقدر توقف الخاصية بالكامل أو تتحكم في كل تذكير لوحده.</p></div></div>
    <div class="ward-setting"><div><b>تفعيل ورد بَصمة بالكامل</b><small>لو مش حابب التذكيرات، اقفل الزر ده لإيقافها كلها.</small></div><label class="ward-switch"><input type="checkbox" ${w.enabled!==false?'checked':''} onchange="setWardToggle('enabled',this.checked)"><span></span></label></div>
    <div class="ward-setting"><div><b>تذكير بمواقيت الصلاة</b><small>تنبيه عند دخول وقت كل صلاة.</small></div><label class="ward-switch"><input type="checkbox" ${w.prayer_enabled?'checked':''} onchange="setWardToggle('prayer_enabled',this.checked)"><span></span></label></div>
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
-   <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_hours',Number(this.value))">${[2,3,4,5,6].map(x=>`<option value="${x}" ${Number(w.adhkar_interval_hours)===x?'selected':''}>كل ${x} ساعات</option>`).join('')}</select></div>
+   <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_minutes',Number(this.value))">${[{value:10,label:'10 دقائق'},{value:30,label:'30 دقيقة'},{value:60,label:'ساعة'}].map(x=>`<option value="${x.value}" ${Number(w.adhkar_interval_minutes||10)===x.value?'selected':''}>كل ${x.label}</option>`).join('')}</select></div>
    <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الهاتف</button></div>
    <p class="ward-footnote">تفعيل ورد بَصمة اختياري بالكامل، وتقدر توقفه في أي وقت. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
   return;
