@@ -1560,29 +1560,59 @@ if ('serviceWorker' in navigator) {
 /* BASMA_TEACHER_FULL_SCREEN_SECTIONS_CONTROLLER_V1 */
 (function(){
  const ids=['lectures','notes','importantPoints','exams','prices','topups','students','notifications','teacherWard','questions'];
+ function setVisible(el,visible){
+  if(!el)return;
+  el.classList.toggle('hidden',!visible);
+  el.hidden=!visible;
+  el.style.setProperty('display',visible?'block':'none','important');
+ }
  function dashboard(){
   document.body.classList.remove('teacher-section-open');
-  ids.forEach(id=>{const p=document.getElementById(id);if(p){p.classList.add('hidden');p.hidden=true;p.style.setProperty('display','none','important');p.classList.remove('teacher-fullscreen-panel');}});
+  document.querySelectorAll('main.wrap > section[id]').forEach(p=>setVisible(p,false));
   document.querySelectorAll('.teacher-fullscreen-back').forEach(b=>b.remove());
+  document.querySelectorAll('.teacher-nav,.teacher-dashboard-overview').forEach(el=>el.style.removeProperty('display'));
   window.scrollTo({top:0,behavior:'smooth'});
  }
  function show(id){
   if(!ids.includes(id))return;
   const panel=document.getElementById(id);if(!panel)return;
   document.body.classList.add('teacher-section-open');
-  ids.forEach(key=>{const p=document.getElementById(key);if(!p)return;const active=key===id;p.classList.toggle('hidden',!active);p.hidden=!active;p.style.setProperty('display',active?'block':'none','important');p.classList.toggle('teacher-fullscreen-panel',active);});
+  document.querySelectorAll('main.wrap > section[id]').forEach(p=>{
+   const active=p===panel;
+   setVisible(p,active);
+   p.classList.toggle('teacher-fullscreen-panel',active);
+  });
+  document.querySelectorAll('.teacher-nav,.teacher-dashboard-overview').forEach(el=>el.style.setProperty('display','none','important'));
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+   const active=b.getAttribute('data-tab')===id;
+   b.classList.toggle('active',active);
+   b.setAttribute('aria-selected',active?'true':'false');
+  });
   if(!panel.querySelector(':scope > .teacher-fullscreen-back')){
-   const back=document.createElement('button');back.type='button';back.className='teacher-fullscreen-back';back.textContent='← الرجوع إلى لوحة المدرس';back.addEventListener('click',dashboard);panel.insertBefore(back,panel.firstChild);
+   const back=document.createElement('button');
+   back.type='button';back.className='teacher-fullscreen-back';
+   back.textContent='← الرجوع إلى لوحة المدرس';
+   back.addEventListener('click',dashboard);
+   panel.insertBefore(back,panel.firstChild);
   }
   window.scrollTo({top:0,behavior:'instant'});
  }
  document.addEventListener('click',function(e){
-  const tab=e.target.closest('[data-tab]');if(tab){const id=tab.getAttribute('data-tab');if(ids.includes(id))show(id);}
+  const tab=e.target.closest('[data-tab]');
+  if(tab){
+   const id=tab.getAttribute('data-tab');
+   if(ids.includes(id)){e.preventDefault();e.stopImmediatePropagation();show(id);}
+  }
  },true);
- window.addEventListener('DOMContentLoaded',function(){const active=document.querySelector('[data-tab].active');if(active)show(active.getAttribute('data-tab'));});
- if(document.readyState!=='loading'){const active=document.querySelector('[data-tab].active');if(active)show(active.getAttribute('data-tab'));}
+ window.addEventListener('DOMContentLoaded',function(){
+  const active=document.querySelector('.teacher-nav [data-tab].active');
+  if(active)show(active.getAttribute('data-tab'));
+ });
+ if(document.readyState!=='loading'){
+  const active=document.querySelector('.teacher-nav [data-tab].active');
+  if(active)show(active.getAttribute('data-tab'));
+ }
  window.basmaTeacherShowFullscreen=show;
-})();
-</script>
+})();</script>
 
 </body></html>
