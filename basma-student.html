@@ -2104,7 +2104,6 @@ window.reviewExamAttempt=async function(examId){
   const {data,error}=await sb.rpc('get_my_exam_review',{_exam_id:examId});
   if(error)throw error;
   const attempt=data||{},questions=attempt.questions||[];
-  const exam=(data.exams||[]).find(x=>x.id===examId)||((data.attempts||[]).find(x=>x.exam_id===examId)||{}).exam;
   activeExam=null;pendingExam=null;pendingExamQuestions=[];examQuestions=[];examAnswers={};
   $('examConfirm').classList.add('hidden');$('runnerTitle').textContent='مراجعة إجاباتك';
   $('timerText').textContent='';
@@ -2113,13 +2112,13 @@ window.reviewExamAttempt=async function(examId){
    const selected=q.selected??'';
    const selectedIndex=/^\\d+$/.test(String(selected))?Number(selected):-1;
    const options=essay?'<div class="notice"><b>إجابتك:</b><p>'+esc(selected||'لم تكتب إجابة')+'</p></div>':
-    (q.options||[]).map((o,j)=>'<div class="exam-option" style="border-color:'+(j===Number(q.correct_index)?'#71945b':j===selectedIndex?'#b76b55':'#d7c19a')+'"><span>'+(j===selectedIndex?'إجابتك: ':'')+esc(o)+(j===Number(q.correct_index)?' ✓ الإجابة الصحيحة':'')+'</span></div>').join('');
+    (q.options||[]).map((o,j)=>'<div class="exam-option" style="border-color:'+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?'#71945b':j===selectedIndex?'#b76b55':'#d7c19a')+'"><span>'+(j===selectedIndex?'إجابتك: ':'')+esc(o)+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?' ✓ الإجابة الصحيحة':'')+'</span></div>').join('');
    return '<div class="item exam-single-question"><div class="muted">السؤال '+(i+1)+' · '+(essay?'مقالي':'اختياري')+' · '+Number(q.points||0)+' درجة</div><h3>'+esc(q.text)+'</h3>'+options+'</div>';
   }).join('');
   $('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('submitExam').classList.add('hidden');
   $('examResult').innerHTML=attempt.review_status==='pending_manual'
    ?'<b>درجة الاختياري:</b> '+Number(attempt.mcq_score||0)+' / '+Number(attempt.mcq_total||0)+'<p>في انتظار تصحيح المقالي من المستر، وستظهر النتيجة النهائية خلال 24 ساعة.</p>'
-   :'<b>الدرجة النهائية:</b> '+Number(attempt.score||0)+' / '+Number(attempt.total||0)+'<p>تعليق المدرس: '+esc(attempt.teacher_feedback||'لا يوجد')+'</p>';
+   :'<b>درجة الاختياري:</b> '+Number(attempt.mcq_score||0)+' / '+Number(attempt.mcq_total||0)+'<br><b>درجة المقالي:</b> '+Number(attempt.essay_score||0)+' / '+Number(attempt.essay_total||0)+'<br><b>الدرجة النهائية:</b> '+Number(attempt.score||0)+' / '+Number(attempt.total||0)+'<p>تعليق المدرس: '+esc(attempt.teacher_feedback||'لا يوجد')+'</p>';
   $('examResult').innerHTML+='<button type="button" class="tab active" onclick="closeExamAttemptReview()">العودة للامتحانات</button>';
   $('examResult').classList.remove('hidden');$('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
  }catch(e){showNotice('تعذر عرض مراجعة الامتحان: '+e.message)}
