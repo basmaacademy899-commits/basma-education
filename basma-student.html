@@ -2145,7 +2145,7 @@ async function init(){
  $('greeting').textContent='أهلاً يا '+(profile.full_name||'طالب بَصمة');
  $('studentMeta').textContent=`${displayGrade(profile.grade)||'الصف غير محدد'} · ${profile.phone||''}`;
  $('wallet').textContent=w.data?`${Number(w.data.balance).toFixed(2)} ${w.data.currency||'EGP'}`:'غير متاحة';
- if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')};else setTimeout(setupStudentPushPrompt,700)
+ if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')}else setTimeout(setupStudentPushPrompt,700)
  const [l,n,e,s]=await Promise.all([
   sb.from('lectures').select('id,title,subject,unit,minutes,video_url,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
   sb.from('notes').select('id,title,subject,pages,is_free,grade,file_path').eq('grade',profile.grade).eq('is_published',true).order('position'),
