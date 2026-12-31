@@ -966,7 +966,17 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co',SUPABASE_PUBLISHABLE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV',sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY),$=x=>document.getElementById(x);
 const TEACHER_VAPID_PUBLIC_KEY='BGEVrQ4Mbx-UCWJPj5wJqINJ8tGih1hkiGamvvQxa_Xvg0hbaDPpQ2r94nKvX5ywHGoH84zQ_9X1aHbV86cWJNU';
 let teacherId=null;
-function msg(t){$('notice').textContent=t;$('notice').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function msg(t){
+ const activePanel=Array.from(document.querySelectorAll('main .panel')).find(panel=>!panel.classList.contains('hidden')&&panel.style.display!=='none');
+ const host=activePanel||$('notice')?.parentElement;
+ if(!host)return;
+ let box=$('basmaTeacherInlineStatus');
+ if(!box){box=document.createElement('div');box.id='basmaTeacherInlineStatus';box.className='notice';box.setAttribute('role','status');box.setAttribute('aria-live','polite');}
+ const failed=/تعذر|لم يتم|خطأ|فشل|غير متاح/i.test(String(t));
+ box.textContent=String(t||'');
+ box.style.cssText='display:block!important;margin:0 0 14px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid '+(failed?'#c98b7a':'#c9a66c')+'!important;background:'+(failed?'#f8e6df':'#f5ecd9')+'!important;color:'+(failed?'#873d2d':'#53371f')+'!important;font-weight:800!important;line-height:1.7!important';
+ if(box.parentElement!==host)host.prepend(box);
+}
 function val(id){return $(id).value.trim()}
 const displayGrade=g=>g==='الأول الثانوي'?'أولى بكالوريا':g==='الثاني الثانوي'?'تانية بكالوريا':g;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
