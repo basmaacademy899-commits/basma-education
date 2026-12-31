@@ -1810,6 +1810,33 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <section class="panel"><h2>تنبيه</h2><div class="muted">المحتوى الظاهر بيتحدد حسب صفك وحالة حسابك وصلاحيات اشتراكك. لو حسابك لسه قيد المراجعة، اطلب من المدرس تفعيله.</div></section>
 </main>
 <script>
+/* BASMA_STUDENT_EARLY_DIAGNOSTICS_V1
+   Runs before the dashboard script so a startup error cannot hide itself. */
+(function(){
+  function report(message){
+    const box=document.getElementById('statusNotice');
+    if(box){box.textContent='تنبيه فني في لوحة الطالب: '+String(message||'خطأ غير معروف');box.classList.remove('hidden');}
+  }
+  window.addEventListener('error',function(event){
+    report((event.message||'تعذر تشغيل جزء من الصفحة')+(event.lineno?' — سطر '+event.lineno:''));
+  });
+  window.addEventListener('unhandledrejection',function(event){
+    const reason=event.reason;
+    report('تعذر إكمال عملية: '+(reason&&reason.message?reason.message:String(reason||'خطأ غير معروف')));
+  });
+  document.addEventListener('click',function(event){
+    const target=event.target;
+    const button=target&&typeof target.closest==='function'?target.closest('button[data-tab]'):null;
+    if(!button)return;
+    document.querySelectorAll('button[data-tab]').forEach(function(item){
+      item.classList.toggle('active',item===button);
+    });
+    const panel=document.getElementById('contentPanel');
+    if(panel)panel.classList.remove('hidden');
+  },false);
+})();
+</script>
+<script>
 const SUPABASE_URL='https://blczfnjszsppvxwsetpx.supabase.co';
 const SUPABASE_KEY='sb_publishable_3zS6YwXBdJksFk35CYw4mg_nG2kf0hV';
 const VAPID_PUBLIC_KEY='BJZRA3MEQAYBquc_cUwO6F_1AzKgmpspZ5q-gS8j8liU4avbXMKV5K2tWKt18WwPNyY0KG1-rEj2So4MMXRbgKQ';
