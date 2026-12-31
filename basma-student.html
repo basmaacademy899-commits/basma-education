@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بَصمة | حساب الطالب</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#f3eadb;--paper:#fffaf1;--ink:#3b281b;--muted:#806b55;--gold:#b8893d;--line:#dfceb2;--brown:#5a3823}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
@@ -1906,13 +1907,13 @@ function render(){
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.addEventListener('click',event=>{
- const button=event.target.closest('button[data-tab]');
- if(!button)return;
+ const button=event.target instanceof Element?event.target.closest('[data-tab]'):null;
+ if(!button||!button.matches('button[data-tab]'))return;
  event.preventDefault();
  document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
  current=button.dataset.tab;
  $('contentPanel').classList.remove('hidden');
- render();
+ try{render();}catch(tabError){showNotice('تعذر فتح القسم حاليًا: '+(tabError.message||tabError));}
 },true);
 
 async function loadWalletFeatures(uid){
@@ -2002,7 +2003,7 @@ async function init(){
  const {data:{session},error}=await sb.auth.getSession();
  if(error||!session){location.replace('basma-auth.html');return}
  const uid=session.user.id;currentStudentId=uid;
- await loadWardSettings(uid);
+ try{await loadWardSettings(uid);}catch(wardError){wardSettings=null;showNotice('تعذر تحميل إعدادات ورد بَصمة حاليًا، لكن تقدر تستخدم باقي أقسام المنصة. '+(wardError.message||''));}
  const [p,r,w]=await Promise.all([
   sb.from('profiles').select('full_name,phone,grade,status').eq('id',uid).single(),
   sb.from('user_roles').select('role').eq('user_id',uid).maybeSingle(),
