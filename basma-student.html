@@ -1949,7 +1949,8 @@ function render(){
 
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
- const arr=current==='exams'?(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at)>new Date()):(data[current]||[]);
+ const attemptedIds=new Set((data.attempts||[]).map(a=>a.exam_id));
+ const arr=current==='exams'?(data.exams||[]).filter(x=>(!x.expires_at||new Date(x.expires_at)>new Date())&&!attemptedIds.has(x.id)):(data[current]||[]);
  if(!arr.length&&!(current==='exams'&&data.attempts.length)){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
  $('items').innerHTML=arr.map(x=>{
   if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
@@ -1957,7 +1958,7 @@ function render(){
   const access=x.is_free?'<span class="pill">مجاني</span>':'<span class="pill">للمشتركين</span>';
   const action=current==='lectures'&&x.video_url?`<button class="tab active" onclick="openLectureVideo('${encodeURIComponent(x.video_url)}','${x.id}')">مشاهدة الفيديو</button>`:current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
- }).join('')+(current==='exams'?'<h3>نتائج امتحاناتك السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=a.exam;const pct=Number(a.total)>0?100*Number(a.score)/Number(a.total):0;const eligible=ex?.certificate_enabled&&a.review_status!=='pending_manual'&&pct>=Number(ex.certificate_min_percentage||80);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">إجاباتك المقالية قيد التصحيح</span>':'<b>النتيجة: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+(eligible?'<button class="tab active" onclick="downloadCertificateForAttempt(\''+a.exam_id+'\',\''+a.created_at+'\')">تنزيل شهادة التقدير</button>':'')+'</div>'}).join(''):'');
+ }).join('')+(current==='exams'?'<h3>امتحاناتي السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=a.exam;const pct=Number(a.total)>0?100*Number(a.score)/Number(a.total):0;const eligible=ex?.certificate_enabled&&a.review_status!=='pending_manual'&&pct>=Number(ex.certificate_min_percentage||80);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">الاختياري: '+Number(a.score||0)+' / '+Number(a.mcq_total||0)+' · في انتظار تصحيح المقالي من المستر، والنتيجة النهائية خلال 24 ساعة.</span>':'<b>النتيجة النهائية: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'<button class="tab active" onclick="reviewExamAttempt(\\''+a.exam_id+'\\')">راجع إجابتي</button>'+(eligible?'<button class="tab" onclick="downloadCertificateForAttempt(\\''+a.exam_id+'\\',\\''+a.created_at+'\\')">تنزيل شهادة التقدير</button>':'')+'</div>'}).join(''):'');
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.addEventListener('click',event=>{
@@ -2077,7 +2078,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at,certificate_enabled,certificate_min_percentage,certificate_style').eq('grade',profile.grade).eq('is_published',true).gt('question_count',0).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];render();await loadStudentQuestions(uid);await refreshNotifications(uid);const [attempts,mistakes,importantPoints]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes'),sb.from('important_points').select('id,title,content,subject,unit').eq('grade',profile.grade).eq('is_published',true).order('position')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;data.importantPoints=importantPoints.error?[]:(importantPoints.data||[]);data.importantPointsError=!!importantPoints.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject,grade,certificate_enabled,certificate_min_percentage,certificate_style').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];render();await loadStudentQuestions(uid);await refreshNotifications(uid);const [attempts,mistakes,importantPoints]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes'),sb.from('important_points').select('id,title,content,subject,unit').eq('grade',profile.grade).eq('is_published',true).order('position')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;data.importantPoints=importantPoints.error?[]:(importantPoints.data||[]);data.importantPointsError=!!importantPoints.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject,grade,certificate_enabled,certificate_min_percentage,certificate_style').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
@@ -2097,6 +2098,32 @@ window.beginExam=async function(id){
   $('examConfirm').classList.remove('hidden');$('examConfirm').scrollIntoView({behavior:'smooth'});
  }catch(e){showNotice('تعذر تجهيز الامتحان: '+e.message)}
 };
+window.reviewExamAttempt=async function(examId){
+ try{
+  if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+  const {data,error}=await sb.rpc('get_my_exam_review',{_exam_id:examId});
+  if(error)throw error;
+  const attempt=data||{},questions=attempt.questions||[];
+  activeExam=null;pendingExam=null;pendingExamQuestions=[];examQuestions=[];examAnswers={};
+  $('examConfirm').classList.add('hidden');$('runnerTitle').textContent='مراجعة إجاباتك';
+  $('timerText').textContent='';
+  $('questionArea').innerHTML=questions.map((q,i)=>{
+   const essay=q.question_type==='essay';
+   const selected=q.selected??'';
+   const selectedIndex=/^\\d+$/.test(String(selected))?Number(selected):-1;
+   const options=essay?'<div class="notice"><b>إجابتك:</b><p>'+esc(selected||'لم تكتب إجابة')+'</p></div>':
+    (q.options||[]).map((o,j)=>'<div class="exam-option" style="border-color:'+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?'#71945b':j===selectedIndex?'#b76b55':'#d7c19a')+'"><span>'+(j===selectedIndex?'إجابتك: ':'')+esc(o)+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?' ✓ الإجابة الصحيحة':'')+'</span></div>').join('');
+   return '<div class="item exam-single-question"><div class="muted">السؤال '+(i+1)+' · '+(essay?'مقالي':'اختياري')+' · '+Number(q.points||0)+' درجة</div><h3>'+esc(q.text)+'</h3>'+options+'</div>';
+  }).join('');
+  $('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('submitExam').classList.add('hidden');
+  $('examResult').innerHTML=attempt.review_status==='pending_manual'
+   ?'<b>درجة الاختياري:</b> '+Number(attempt.mcq_score||0)+' / '+Number(attempt.mcq_total||0)+'<p>في انتظار تصحيح المقالي من المستر، وستظهر النتيجة النهائية خلال 24 ساعة.</p>'
+   :'<b>درجة الاختياري:</b> '+Number(attempt.mcq_score||0)+' / '+Number(attempt.mcq_total||0)+'<br><b>درجة المقالي:</b> '+Number(attempt.essay_score||0)+' / '+Number(attempt.essay_total||0)+'<br><b>الدرجة النهائية:</b> '+Number(attempt.score||0)+' / '+Number(attempt.total||0)+'<p>تعليق المدرس: '+esc(attempt.teacher_feedback||'لا يوجد')+'</p>';
+  $('examResult').innerHTML+='<button type="button" class="tab active" onclick="closeExamAttemptReview()">العودة للامتحانات</button>';
+  $('examResult').classList.remove('hidden');$('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
+ }catch(e){showNotice('تعذر عرض مراجعة الامتحان: '+e.message)}
+};
+window.closeExamAttemptReview=function(){ $('examRunner').classList.add('hidden');$('examResult').classList.add('hidden');$('questionArea').innerHTML='';if(current==='exams')render(); };
 window.cancelExamConfirmation=function(){pendingExam=null;pendingExamQuestions=[];$('examConfirm').classList.add('hidden');};
 window.confirmBeginExam=async function(){
  if(!pendingExam)return;
@@ -2128,9 +2155,12 @@ async function submitCurrentExam(auto=false){
   if(result.error)throw result.error;
   const d=result.data||{};
   if(d.status==='time_expired')$('examResult').textContent='انتهى الوقت. تم تسجيل محاولة متأخرة للمراجعة من المدرس ولم تُحتسب درجة تلقائية.';
-  else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
+  else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس، وستظهر النتيجة النهائية خلال 24 ساعة.';
   else {$('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;const pct=Number(d.total)>0?100*Number(d.score)/Number(d.total):0;if(activeExam?.certificate_enabled&&pct>=Number(activeExam.certificate_min_percentage||80))$('examResult').innerHTML+=' <button type="button" class="tab active" onclick="downloadCurrentExamCertificate()">تنزيل شهادة التقدير</button>';window.lastCertificateResult={exam:activeExam,score:d.score,total:d.total,created_at:new Date().toISOString()};}
-  $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');
+  $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('examRunner').classList.add('hidden');
+  const fresh=await sb.from('exam_attempts').select('exam_id,score,total,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('exam_id',activeExam.id).maybeSingle();
+  if(!fresh.error&&fresh.data){data.attempts=(data.attempts||[]).filter(x=>x.exam_id!==fresh.data.exam_id);const ex=data.exams.find(x=>x.id===fresh.data.exam_id)||null;data.attempts.unshift({...fresh.data,exam:ex});}
+  if(current==='exams')render();
   const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes'||current==='rescue')render()}
   if(timerHandle)clearInterval(timerHandle);
  }catch(e){examSubmitting=false;$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false;renderExamQuestion()}
