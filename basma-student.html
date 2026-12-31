@@ -1777,6 +1777,14 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 }
 .student-content-body .tabs .tab:active{transform:translateY(1px) scale(.985)!important}
 </style>
+<style id="basma-exam-options-and-confirmation">
+/* Keep every MCQ option on its own clear row */
+#examRunner .exam-option{display:flex!important;align-items:flex-start!important;gap:10px!important;width:100%!important;margin:10px 0!important;padding:12px 14px!important;border:1px solid #d8c39e!important;border-radius:12px!important;background:#fffaf1!important;white-space:normal!important;line-height:1.8!important;text-align:right!important}
+#examRunner .exam-option input{flex:0 0 auto!important;margin:5px 0 0!important}
+#examRunner .exam-option span{display:block!important;flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#examConfirm{border:1px solid #c9a15e!important}
+#examConfirmDetails{line-height:2.1!important;font-size:16px!important}
+</style>
 </head>
 <body>
 <header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption" id="studentSubjectCaption"><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.9 5.4-.5 8 1.2v12c-2.6-1.7-5.3-2.1-8-1.2zM20 5.5c-2.7-.9-5.4-.5-8 1.2v12c2.6-1.7 5.3-2.1 8-1.2zM12 6.7v12"/></svg><span>التاريخ</span></span><span class="subject-divider" aria-hidden="true"></span><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.5 3.2 5.5 3.2 9s-1 6.5-3.2 9c-2.2-2.5-3.2-5.5-3.2-9S9.8 5.5 12 3z"/></svg><span>الجغرافيا</span></span></span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
@@ -1806,6 +1814,7 @@ main>section:last-child h2:before{content:"♧";display:inline-grid;place-items:
 <div class="tab-group"><h3 class="tab-group-title">حسابي</h3><button class="tab" data-tab="ward"><span class="tab-icon">☾</span><span class="tab-label">ورد بَصمة</span></button></div>
 </div></div></details></div>
 <section class="panel hidden" id="contentPanel"><h2 id="sectionTitle">الفيديوهات والمحاضرات</h2><div id="items"><div class="empty">جاري تحميل المحتوى...</div></div></section>
+<section class="panel hidden" id="examConfirm"><h2>تأكيد دخول الامتحان</h2><div id="examConfirmDetails" class="notice"></div><p class="muted">لن يبدأ حساب الوقت إلا بعد الضغط على زر التأكيد.</p><button type="button" class="tab active" onclick="confirmBeginExam()">تأكيد دخول الامتحان</button> <button type="button" class="tab" onclick="cancelExamConfirmation()">رجوع</button></section>
 <section class="panel hidden" id="examRunner"><h2 id="runnerTitle">الامتحان</h2><div class="muted" id="timerText"></div><div id="questionArea"></div><div id="examNavigation" class="exam-navigation"><button type="button" id="prevQuestion" class="tab">السؤال السابق</button><span id="questionCounter" class="muted"></span><button type="button" id="nextQuestion" class="tab active">السؤال التالي</button></div><div id="examReview" class="exam-review hidden"></div><button id="submitExam" class="tab active" style="margin-top:14px">تسليم الاختبار</button><div id="examResult" class="notice hidden"></div></section>
 <section class="panel"><h2>تنبيه</h2><div class="muted">المحتوى الظاهر بيتحدد حسب صفك وحالة حسابك وصلاحيات اشتراكك. لو حسابك لسه قيد المراجعة، اطلب من المدرس تفعيله.</div></section>
 </main>
@@ -2074,22 +2083,36 @@ async function init(){
  render();await loadWalletFeatures(uid);
 }
 
-let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null,currentQuestionIndex=0,examSubmitting=false;
+let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandle=null,currentQuestionIndex=0,examSubmitting=false,pendingExam=null,pendingExamQuestions=[];
 window.beginExam=async function(id){
  try{
   const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');if(exam.expires_at&&new Date(exam.expires_at)<=new Date())throw Error('انتهت مدة إتاحة هذا الامتحان ولم يعد متاحًا.');
-  const started=await sb.rpc('start_exam',{_exam_id:id}); if(started.error)throw started.error;
-  if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
   const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options,question_type,points').eq('exam_id',id).order('position');
   if(error)throw error;if(!qs?.length)throw Error('الامتحان لم تتم إضافة أسئلته بعد.');
-  activeExam=exam;examQuestions=qs;examAnswers={};
+  pendingExam=exam;pendingExamQuestions=qs;
+  const essayCount=qs.filter(q=>q.question_type==='essay').length;
+  const mcqCount=qs.length-essayCount;
+  const minutes=Number(exam.minutes||0);
+  $('examConfirmDetails').innerHTML='<b>اسم الامتحان:</b> '+esc(exam.title)+'<br><b>عدد أسئلة الاختيار من متعدد:</b> '+mcqCount+'<br><b>عدد الأسئلة المقالية:</b> '+essayCount+'<br><b>إجمالي الأسئلة:</b> '+qs.length+'<br><b>مدة الامتحان:</b> '+(minutes>0?minutes+' دقيقة':'غير محددة');
+  $('examConfirm').classList.remove('hidden');$('examConfirm').scrollIntoView({behavior:'smooth'});
+ }catch(e){showNotice('تعذر تجهيز الامتحان: '+e.message)}
+};
+window.cancelExamConfirmation=function(){pendingExam=null;pendingExamQuestions=[];$('examConfirm').classList.add('hidden');};
+window.confirmBeginExam=async function(){
+ if(!pendingExam)return;
+ const exam=pendingExam;
+ try{
+  const started=await sb.rpc('start_exam',{_exam_id:exam.id}); if(started.error)throw started.error;
+  if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
+  activeExam=exam;examQuestions=pendingExamQuestions;examAnswers={};pendingExam=null;pendingExamQuestions=[];
   const seconds=Number(started.data?.remaining_seconds||0);
   deadline=seconds>0?Date.now()+seconds*1000:null;
+  $('examConfirm').classList.add('hidden');
   $('runnerTitle').textContent=exam.title;$('examResult').classList.add('hidden');
-    currentQuestionIndex=0;examSubmitting=false;$("examReview").classList.add("hidden");renderExamQuestion();
+  currentQuestionIndex=0;examSubmitting=false;$("examReview").classList.add("hidden");renderExamQuestion();
   $('examRunner').classList.remove('hidden');$('examRunner').scrollIntoView({behavior:'smooth'});
   if(timerHandle)clearInterval(timerHandle);updateTimer();timerHandle=setInterval(updateTimer,1000);
- }catch(e){showNotice('تعذر بدء الامتحان: '+e.message)}
+ }catch(e){showNotice('تعذر دخول الامتحان: '+e.message)}
 };
 window.chooseAnswer=(qid,index)=>{examAnswers[qid]=index};
 window.writeEssayAnswer=(qid,value)=>{examAnswers[qid]=value};
