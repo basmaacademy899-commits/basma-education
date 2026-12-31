@@ -1,5 +1,5 @@
-const CACHE_NAME = 'basma-shell-v99';
-const CORE = ['/','/index.html?v=baccalaureate-labels1','/basma-student.html?v=vapid-key-rotation3','/basma-teacher.html?v=teacher-push-key3','/manifest.webmanifest?v=10','/icons/basma-icon-192.png?v=13'];
+const CACHE_NAME = 'basma-shell-v100';
+const CORE = ['./','./index.html?v=pwa-path-fix1','./basma-student.html?v=vapid-key-rotation3','./basma-teacher.html?v=teacher-push-key3','./manifest.webmanifest?v=11','./icons/basma-icon-192.png?v=14'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('push',event=>{
@@ -21,8 +21,8 @@ self.addEventListener('push',event=>{
  const target=String(payload.url||'/basma-student.html');
  event.waitUntil(self.registration.showNotification(title,{
   body,
-  icon:'/icons/basma-icon-192.png',
-  badge:'/icons/basma-icon-192.png',
+  icon:'./icons/basma-icon-192.png?v=14',
+  badge:'./icons/basma-icon-192.png?v=14',
   data:{url:target},
   dir:'rtl',
   lang:'ar',
