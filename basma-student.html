@@ -1923,7 +1923,7 @@ function render(){
  }
  if(current==='ward'){
   $('sectionTitle').textContent='ورد بَصمة';
-  const w=wardSettings||{enabled:true,prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_minutes:3};
+  const w=wardSettings||{enabled:true,prayer_enabled:true,adhkar_enabled:true,governorate:'',adhkar_interval_minutes:10};
   const opts=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','الدقهلية','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   $('items').innerHTML=`<div class="ward-intro"><div class="ward-moon">☾</div><div><h3>ورد بَصمة — لحظات تذكير وطمأنينة</h3><p>اختار اللي يناسبك. تقدر توقف الخاصية بالكامل أو تتحكم في كل تذكير لوحده.</p></div></div>
    <div class="ward-setting"><div><b>تفعيل ورد بَصمة بالكامل</b><small>لو مش حابب التذكيرات، اقفل الزر ده لإيقافها كلها.</small></div><label class="ward-switch"><input type="checkbox" ${w.enabled!==false?'checked':''} onchange="setWardToggle('enabled',this.checked)"><span></span></label></div>
