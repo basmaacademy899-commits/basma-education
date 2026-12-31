@@ -888,7 +888,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 <script>
 /* تبويبات لوحة المدرس تعمل بصورة مستقلة عن تحميل Supabase */
 (function(){
- const ids=['lectures','notes','importantPoints','exams','prices','topups','students','notifications','questions'];
+ const ids=['lectures','notes','importantPoints','exams','essayGrading','prices','topups','students','notifications','questions'];
  function openTab(id){
   if(!ids.includes(id)) return;
   document.querySelectorAll('[data-tab]').forEach(function(b){
@@ -949,7 +949,7 @@ function msg(t){$('notice').textContent=t;$('notice').classList.remove('hidden')
 function val(id){return $(id).value.trim()}
 const displayGrade=g=>g==='الأول الثانوي'?'أولى بكالوريا':g==='الثاني الثانوي'?'تانية بكالوريا':g;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTeacherTab(id){const allowed=['lectures','notes','importantPoints','exams','prices','topups','students','notifications','teacherWard','questions'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
+function showTeacherTab(id){const allowed=['lectures','notes','importantPoints','exams','essayGrading','prices','topups','students','notifications','teacherWard','questions'];if(!allowed.includes(id))return;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});allowed.forEach(key=>{const panel=$(key);const active=key===id;panel.classList.toggle('hidden',!active);panel.hidden=!active;panel.style.setProperty('display',active?'block':'none','important')});}document.querySelectorAll('[data-tab]').forEach(b=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>showTeacherTab(b.dataset.tab));});showTeacherTab('lectures');
 async function loadTeacherDashboardSummary(){
  const specs=[['lectures','teacherCountLectures'],['notes','teacherCountNotes'],['exams','teacherCountExams'],['student_questions','teacherCountQuestions']];
  await Promise.all(specs.map(async([table,id])=>{
@@ -1609,7 +1609,7 @@ if ('serviceWorker' in navigator) {
 <script>
 /* BASMA_TEACHER_FULL_SCREEN_SECTIONS_CONTROLLER_V1 */
 (function(){
- const ids=['lectures','notes','importantPoints','exams','prices','topups','students','notifications','teacherWard','questions'];
+ const ids=['lectures','notes','importantPoints','exams','essayGrading','prices','topups','students','notifications','teacherWard','questions'];
  function setVisible(el,visible){
   if(!el)return;
   el.classList.toggle('hidden',!visible);
