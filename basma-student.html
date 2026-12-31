@@ -2110,7 +2110,7 @@ window.reviewExamAttempt=async function(examId){
   $('questionArea').innerHTML=questions.map((q,i)=>{
    const essay=q.question_type==='essay';
    const selected=q.selected??'';
-   const selectedIndex=/^\\d+$/.test(String(selected))?Number(selected):-1;
+   const selectedIndex=/^\d+$/.test(String(selected))?Number(selected):-1;
    const options=essay?'<div class="notice"><b>إجابتك:</b><p>'+esc(selected||'لم تكتب إجابة')+'</p></div>':
     (q.options||[]).map((o,j)=>'<div class="exam-option" style="border-color:'+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?'#71945b':j===selectedIndex?'#b76b55':'#d7c19a')+'"><span>'+(j===selectedIndex?'إجابتك: ':'')+esc(o)+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?' ✓ الإجابة الصحيحة':'')+'</span></div>').join('');
    return '<div class="item exam-single-question"><div class="muted">السؤال '+(i+1)+' · '+(essay?'مقالي':'اختياري')+' · '+Number(q.points||0)+' درجة</div><h3>'+esc(q.text)+'</h3>'+options+'</div>';
