@@ -2155,7 +2155,7 @@ async function submitCurrentExam(auto=false){
   if(result.error)throw result.error;
   const d=result.data||{};
   if(d.status==='time_expired')$('examResult').textContent='انتهى الوقت. تم تسجيل محاولة متأخرة للمراجعة من المدرس ولم تُحتسب درجة تلقائية.';
-  else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس. ستظهر الدرجة النهائية بعد التصحيح.';
+  else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس، وستظهر النتيجة النهائية خلال 24 ساعة.';
   else {$('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;const pct=Number(d.total)>0?100*Number(d.score)/Number(d.total):0;if(activeExam?.certificate_enabled&&pct>=Number(activeExam.certificate_min_percentage||80))$('examResult').innerHTML+=' <button type="button" class="tab active" onclick="downloadCurrentExamCertificate()">تنزيل شهادة التقدير</button>';window.lastCertificateResult={exam:activeExam,score:d.score,total:d.total,created_at:new Date().toISOString()};}
   $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('examRunner').classList.add('hidden');
   const fresh=await sb.from('exam_attempts').select('exam_id,score,total,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('exam_id',activeExam.id).maybeSingle();
