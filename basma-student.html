@@ -2074,19 +2074,36 @@ window.replyStudentQuestion=async function(){try{const message=$('studentQuestio
 function base64UrlToUint8Array(value){const padding='='.repeat((4-value.length%4)%4);const raw=atob((value+padding).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
 window.enablePushNotifications=async function(){
  try{
-  if(!PUSH_READY)throw Error('إشعارات الهاتف تحتاج إعداد المفتاح الآمن أولًا. افتح صفحة إعداد إشعارات بَصمة واتبع الخطوات.');
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('المتصفح ده لا يدعم إشعارات الويب. جرّب Chrome وحدّث التطبيق.');
-  const permission=await Notification.requestPermission();
-  if(permission!=='granted')throw Error('لازم تسمح بالإشعارات من إعدادات المتصفح.');
+  if(!PUSH_READY)throw Error('إشعارات الهاتف غير جاهزة حاليًا.');
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('المتصفح ده لا يدعم إشعارات الويب. على iPhone أضف المنصة للشاشة الرئيسية واستخدم إصدار iOS المدعوم.');
+  let permission=Notification.permission;
+  if(permission==='default')permission=await Notification.requestPermission();
+  if(permission!=='granted')throw Error('لم تسمح بالإشعارات. تقدر تفعّلها لاحقًا من إعدادات المتصفح.');
   const registration=await navigator.serviceWorker.ready;
-  const existingSubscription=await registration.pushManager.getSubscription();if(existingSubscription)await existingSubscription.unsubscribe();const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlToUint8Array(VAPID_PUBLIC_KEY)});
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlToUint8Array(VAPID_PUBLIC_KEY)});
   const json=subscription.toJSON(),{data:{user}}=await sb.auth.getUser();
   if(!user)throw Error('سجّل الدخول مرة أخرى.');
   const {error}=await sb.rpc('save_my_push_subscription',{p_endpoint:json.endpoint,p256dh:json.keys.p256dh,p_auth:json.keys.auth,p_user_agent:navigator.userAgent});
   if(error)throw error;
-  showNotice('تم تفعيل إشعارات الموبايل على الجهاز ده.'); 
+  const banner=$('studentPushPrompt');if(banner)banner.remove();
+  showNotice('تم تفعيل الإشعارات. هيوصلك تنبيه عند اكتمال تصحيح امتحانك وظهور النتيجة.');
  }catch(e){showNotice('تعذر تفعيل الإشعارات: '+(e.message||String(e)));}
 };
+async function setupStudentPushPrompt(){
+ if(!profile||profile.status!=='active'||!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return;
+ if(Notification.permission==='denied')return;
+ if(Notification.permission==='granted'){
+  try{const reg=await navigator.serviceWorker.ready;if(!await reg.pushManager.getSubscription())await window.enablePushNotifications();}catch(e){}
+  return;
+ }
+ if($('studentPushPrompt'))return;
+ const banner=document.createElement('div');banner.id='studentPushPrompt';
+ banner.style.cssText='position:sticky;top:8px;z-index:1000;margin:10px 12px;padding:14px 16px;border:1px solid #c49a55;border-radius:16px;background:linear-gradient(135deg,#fff8e9,#ead9bb);box-shadow:0 5px 18px #4b2e1c22;color:#4b2e1c;text-align:right;direction:rtl';
+ banner.innerHTML='<b style="display:block;font-size:15px;margin-bottom:5px">فعّل إشعارات بَصمة</b><span style="display:block;line-height:1.7;font-size:13px">فعّل الإشعارات ليصلك تنبيه فور الانتهاء من تصحيح امتحانك وظهور نتيجتك.</span><button type="button" id="studentPushEnable" style="margin-top:10px;background:#4b2e1c;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700">تفعيل الإشعارات</button>';
+ const anchor=$('contentPanel')||document.body;anchor.parentNode.insertBefore(banner,anchor);
+ $('studentPushEnable').addEventListener('click',()=>window.enablePushNotifications());
+}
 
 async function refreshNotifications(uid){
  const userId=uid||(await sb.auth.getUser()).data.user?.id;
@@ -2128,7 +2145,7 @@ async function init(){
  $('greeting').textContent='أهلاً يا '+(profile.full_name||'طالب بَصمة');
  $('studentMeta').textContent=`${displayGrade(profile.grade)||'الصف غير محدد'} · ${profile.phone||''}`;
  $('wallet').textContent=w.data?`${Number(w.data.balance).toFixed(2)} ${w.data.currency||'EGP'}`:'غير متاحة';
- if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')}
+ if(profile.status!=='active'){showNotice('حسابك حاليًا قيد المراجعة أو غير نشط. هتظهر لك المحاضرات والامتحانات بعد تفعيل الحساب من المدرس.')};else setTimeout(setupStudentPushPrompt,700)
  const [l,n,e,s]=await Promise.all([
   sb.from('lectures').select('id,title,subject,unit,minutes,video_url,is_free,grade').eq('grade',profile.grade).eq('is_published',true).order('position'),
   sb.from('notes').select('id,title,subject,pages,is_free,grade,file_path').eq('grade',profile.grade).eq('is_published',true).order('position'),
