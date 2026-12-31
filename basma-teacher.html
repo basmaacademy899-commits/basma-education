@@ -850,7 +850,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
  <label><input id="teacherWardEnabled" type="checkbox" checked style="width:auto"> تفعيل ورد المدرس</label>
  <label><input id="teacherAdhkarEnabled" type="checkbox" checked style="width:auto"> تذكير الأذكار</label>
  <label for="teacherWardInterval">التذكير كل</label>
- <select id="teacherWardInterval"><option value="10">كل 10 دقائق</option><option value="30">كل 30 دقيقة</option><option value="60" selected>كل ساعة</option></select>
+ <select id="teacherWardInterval"><option value="10" selected>كل 10 دقائق</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
  <button type="button" class="primary" onclick="saveTeacherWardSettings()">حفظ إعدادات الورد</button>
  <button type="button" class="primary" onclick="enableTeacherWardPush()">تفعيل إشعارات الورد على الموبايل</button>
  <div id="teacherWardStatus" class="notice">جاري تحميل إعدادات الورد...</div>
@@ -940,8 +940,8 @@ function teacherBase64UrlToBytes(value){const padding='='.repeat((4-value.length
 async function loadTeacherWardSettings(){
  const {data,error}=await sb.from('teacher_ward_preferences').select('enabled,adhkar_enabled,adhkar_interval_minutes').eq('user_id',teacherId).maybeSingle();
  if(error)throw error;
- const pref=data||{enabled:true,adhkar_enabled:true,adhkar_interval_minutes:60};
- $('teacherWardEnabled').checked=!!pref.enabled;$('teacherAdhkarEnabled').checked=!!pref.adhkar_enabled;$('teacherWardInterval').value=String(pref.adhkar_interval_minutes||60);
+ const pref=data||{enabled:true,adhkar_enabled:true,adhkar_interval_minutes:10};
+ $('teacherWardEnabled').checked=!!pref.enabled;$('teacherAdhkarEnabled').checked=!!pref.adhkar_enabled;$('teacherWardInterval').value=String(pref.adhkar_interval_minutes||10);
  $('teacherWardStatus').textContent='إعدادات ورد المدرس جاهزة. فعّل إشعارات الهاتف من الزر إذا لم تكن فعّلتها من قبل.';
 }
 window.saveTeacherWardSettings=async function(){
