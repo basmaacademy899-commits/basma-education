@@ -2023,8 +2023,8 @@ function render(){
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.addEventListener('click',event=>{
- const back=event.target instanceof Element?event.target.closest('#basmaSectionBack'):null;
- if(back){event.preventDefault();$('contentPanel').classList.add('hidden');document.querySelector('main.wrap')?.classList.remove('section-mode');document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'});return;}
+ const backButton=event.target instanceof Element?event.target.closest('#basmaSectionBack'):null;
+ if(backButton){event.preventDefault();$('contentPanel').classList.add('hidden');document.querySelector('main.wrap')?.classList.remove('section-mode');document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'});return;}
  const button=event.target instanceof Element?event.target.closest('[data-tab]'):null;
  if(!button||!button.matches('button[data-tab]'))return;
  event.preventDefault();
