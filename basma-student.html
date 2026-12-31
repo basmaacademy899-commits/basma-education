@@ -2104,13 +2104,18 @@ let activeExam=null, examQuestions=[], examAnswers={}, deadline=null, timerHandl
 window.beginExam=async function(id){
  try{
   const exam=data.exams.find(x=>x.id===id); if(!exam)throw Error('الامتحان غير موجود في قائمتك.');if(exam.expires_at&&new Date(exam.expires_at)<=new Date())throw Error('انتهت مدة إتاحة هذا الامتحان ولم يعد متاحًا.');
-  const {data:qs,error}=await sb.from('exam_questions').select('id,position,text,options,question_type,points').eq('exam_id',id).order('position');
-  if(error)throw error;if(!qs?.length)throw Error('الامتحان لم تتم إضافة أسئلته بعد.');
-  pendingExam=exam;pendingExamQuestions=qs;
-  const essayCount=qs.filter(q=>q.question_type==='essay').length;
-  const mcqCount=qs.length-essayCount;
+  const {data:preview,error}=await sb.rpc('get_exam_preview',{_exam_id:id});
+  if(error)throw error;if(!preview)throw Error('تعذر تجهيز معاينة الامتحان.');
+  pendingExam=exam;pendingExamQuestions=[];
+  const essayCount=Number(preview.essay_count||0);
+  const mcqCount=Number(preview.mcq_count||0);
+  const total=Number(preview.total_questions||0);
   const minutes=Number(exam.minutes||0);
-  $('examConfirmDetails').innerHTML='<b>اسم الامتحان:</b> '+esc(exam.title)+'<br><b>عدد أسئلة الاختيار من متعدد:</b> '+mcqCount+'<br><b>عدد الأسئلة المقالية:</b> '+essayCount+'<br><b>إجمالي الأسئلة:</b> '+qs.length+'<br><b>مدة الامتحان:</b> '+(minutes>0?minutes+' دقيقة':'غير محددة');
+  const remaining=preview.remaining_seconds==null?null:Number(preview.remaining_seconds);
+  const timeLabel=preview.already_started&&remaining!==null
+   ?'<b>الوقت المتبقي:</b> '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')
+   :'<b>مدة الامتحان:</b> '+(minutes>0?minutes+' دقيقة':'غير محددة');
+  $('examConfirmDetails').innerHTML='<b>اسم الامتحان:</b> '+esc(exam.title)+'<br><b>عدد أسئلة الاختيار من متعدد:</b> '+mcqCount+'<br><b>عدد الأسئلة المقالية:</b> '+essayCount+'<br><b>إجمالي الأسئلة:</b> '+total+'<br>'+timeLabel;
   $('examConfirm').classList.remove('hidden');$('examConfirm').scrollIntoView({behavior:'smooth'});
  }catch(e){showNotice('تعذر تجهيز الامتحان: '+e.message)}
 };
@@ -2147,9 +2152,11 @@ window.confirmBeginExam=async function(){
  try{
   const started=await sb.rpc('start_exam',{_exam_id:exam.id}); if(started.error)throw started.error;
   if(started.data?.expired)throw Error('انتهى وقت هذا الامتحان بالفعل.');
-  activeExam=exam;examQuestions=pendingExamQuestions;examAnswers={};pendingExam=null;pendingExamQuestions=[];
+  const {data:qs,error:questionsError}=await sb.from('exam_questions').select('id,position,text,options,question_type,points').eq('exam_id',exam.id).order('position');
+  if(questionsError)throw questionsError;if(!qs?.length)throw Error('تعذر تحميل أسئلة الامتحان بعد تأكيد الدخول.');
+  activeExam=exam;examQuestions=qs;examAnswers={};pendingExam=null;pendingExamQuestions=[];
   const seconds=Number(started.data?.remaining_seconds||0);
-  deadline=seconds>0?Date.now()+seconds*1000:null;
+  deadline=Number(exam.minutes||0)>0?Date.now()+Math.max(0,seconds)*1000:null;
   $('examConfirm').classList.add('hidden');
   $('runnerTitle').textContent=exam.title;$('examResult').classList.add('hidden');
   currentQuestionIndex=0;examSubmitting=false;$("examReview").classList.add("hidden");renderExamQuestion();
