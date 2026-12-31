@@ -850,7 +850,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
  <label><input id="teacherWardEnabled" type="checkbox" checked style="width:auto"> تفعيل ورد المدرس</label>
  <label><input id="teacherAdhkarEnabled" type="checkbox" checked style="width:auto"> تذكير الأذكار</label>
  <label for="teacherWardInterval">التذكير كل</label>
- <select id="teacherWardInterval"><option value="2">ساعتين</option><option value="3" selected>3 ساعات</option><option value="4">4 ساعات</option><option value="5">5 ساعات</option><option value="6">6 ساعات</option></select>
+ <select id="teacherWardInterval"><option value="10" selected>كل 10 دقائق</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
  <button type="button" class="primary" onclick="saveTeacherWardSettings()">حفظ إعدادات الورد</button>
  <button type="button" class="primary" onclick="enableTeacherWardPush()">تفعيل إشعارات الورد على الموبايل</button>
  <div id="teacherWardStatus" class="notice">جاري تحميل إعدادات الورد...</div>
@@ -938,15 +938,15 @@ async function loadTeacherDashboardSummary(){
 
 function teacherBase64UrlToBytes(value){const padding='='.repeat((4-value.length%4)%4);const raw=atob((value+padding).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
 async function loadTeacherWardSettings(){
- const {data,error}=await sb.from('teacher_ward_preferences').select('enabled,adhkar_enabled,adhkar_interval_hours').eq('user_id',teacherId).maybeSingle();
+ const {data,error}=await sb.from('teacher_ward_preferences').select('enabled,adhkar_enabled,adhkar_interval_minutes').eq('user_id',teacherId).maybeSingle();
  if(error)throw error;
- const pref=data||{enabled:true,adhkar_enabled:true,adhkar_interval_hours:3};
- $('teacherWardEnabled').checked=!!pref.enabled;$('teacherAdhkarEnabled').checked=!!pref.adhkar_enabled;$('teacherWardInterval').value=String(pref.adhkar_interval_hours||3);
+ const pref=data||{enabled:true,adhkar_enabled:true,adhkar_interval_minutes:10};
+ $('teacherWardEnabled').checked=!!pref.enabled;$('teacherAdhkarEnabled').checked=!!pref.adhkar_enabled;$('teacherWardInterval').value=String(pref.adhkar_interval_minutes||10);
  $('teacherWardStatus').textContent='إعدادات ورد المدرس جاهزة. فعّل إشعارات الهاتف من الزر إذا لم تكن فعّلتها من قبل.';
 }
 window.saveTeacherWardSettings=async function(){
  try{
-  const row={user_id:teacherId,enabled:$('teacherWardEnabled').checked,adhkar_enabled:$('teacherAdhkarEnabled').checked,adhkar_interval_hours:Number($('teacherWardInterval').value),updated_at:new Date().toISOString()};
+  const row={user_id:teacherId,enabled:$('teacherWardEnabled').checked,adhkar_enabled:$('teacherAdhkarEnabled').checked,adhkar_interval_minutes:Number($('teacherWardInterval').value),updated_at:new Date().toISOString()};
   const {error}=await sb.from('teacher_ward_preferences').upsert(row,{onConflict:'user_id'});if(error)throw error;
   $('teacherWardStatus').textContent='تم حفظ إعدادات ورد المدرس.';
  }catch(e){$('teacherWardStatus').textContent='تعذر حفظ إعدادات الورد: '+e.message;}
