@@ -1853,7 +1853,7 @@ const PUSH_READY=true;
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let wardSettings=null;
-let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],mistakes:[],importantPoints:[],notifications:[],notificationReads:[]}, current='lectures';
+let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],examStarts:[],mistakes:[],importantPoints:[],notifications:[],notificationReads:[]}, current='lectures';
 let trainingAnswers={},trainingChecked=false,studentQuestions=[],currentStudentQuestion=null,studentQuestionMessages=[],currentStudentId=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
@@ -1950,15 +1950,30 @@ function render(){
  const titles={lectures:'الفيديوهات والمحاضرات',notes:'المذكرات والملفات',exams:'الامتحانات',subscriptions:'اشتراكاتي'};
  $('sectionTitle').textContent=titles[current];
  const attemptedIds=new Set((data.attempts||[]).map(a=>a.exam_id));
- const arr=current==='exams'?(data.exams||[]).filter(x=>(!x.expires_at||new Date(x.expires_at)>new Date())&&!attemptedIds.has(x.id)):(data[current]||[]);
- if(!arr.length&&!(current==='exams'&&data.attempts.length)){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
+ const timedOutStarts=(data.examStarts||[]).filter(st=>{
+  if(attemptedIds.has(st.exam_id))return false;
+  const exam=(data.exams||[]).find(x=>x.id===st.exam_id);
+  if(!exam)return false;
+  const due=Number(exam.minutes)>0?new Date(st.started_at).getTime()+Number(exam.minutes)*60000+15000:Infinity;
+  return !!st.late_submitted_at||Date.now()>due;
+ });
+ const timedOutIds=new Set(timedOutStarts.map(x=>x.exam_id));
+ const arr=current==='exams'?(data.exams||[]).filter(x=>(!x.expires_at||new Date(x.expires_at)>new Date())&&!attemptedIds.has(x.id)&&!timedOutIds.has(x.id)):(data[current]||[]);
+ if(!arr.length&&!(current==='exams'&&((data.attempts||[]).length||timedOutStarts.length))){$('items').innerHTML='<div class="empty">مفيش عناصر متاحة في القسم ده حاليًا.</div>';return}
  $('items').innerHTML=arr.map(x=>{
   if(current==='subscriptions')return `<div class="item"><strong>${esc(x.subject==='تاريخ'?'التاريخ':x.subject==='جغرافيا'?'الجغرافيا':x.subject)}</strong><span class="pill">اشتراك ${esc(x.status)}</span><div class="muted">من ${new Date(x.starts_at).toLocaleDateString('ar-EG')} إلى ${new Date(x.ends_at).toLocaleDateString('ar-EG')}</div></div>`;
   const meta=current==='lectures'?`${esc(basmaSubjectLabel(x.subject))} · ${esc(x.unit||'محاضرة')} · ${esc(x.minutes||0)} دقيقة`:current==='notes'?`${esc(x.subject)} · ${esc(x.pages||0)} صفحة`: `${esc(x.subject)} · ${esc(x.question_count||0)} سؤال · ${esc(x.minutes||0)} دقيقة`;
   const access=x.is_free?'<span class="pill">مجاني</span>':'<span class="pill">للمشتركين</span>';
   const action=current==='lectures'&&x.video_url?`<button class="tab active" onclick="openLectureVideo('${encodeURIComponent(x.video_url)}','${x.id}')">مشاهدة الفيديو</button>`:current==='exams'?`<button class="tab active" onclick="beginExam('${x.id}')">ابدأ الامتحان</button>`:`<button class="tab" onclick="openNote('${x.file_path||''}')">فتح المذكرة</button>`;
   return `<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${meta}</div>${access}<div class="muted" style="margin-top:8px">${action}</div></div>`;
- }).join('')+(current==='exams'?'<h3>امتحاناتي السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=a.exam;const pct=Number(a.total)>0?100*Number(a.score)/Number(a.total):0;const eligible=ex?.certificate_enabled&&a.review_status!=='pending_manual'&&pct>=Number(ex.certificate_min_percentage||80);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">الاختياري: '+Number(a.score||0)+' / '+Number(a.mcq_total||0)+' · في انتظار تصحيح المقالي من المستر، والنتيجة النهائية خلال 24 ساعة.</span>':'<b>النتيجة النهائية: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'<button class="tab active" onclick="reviewExamAttempt(&quot;'+a.exam_id+'&quot;)">راجع إجابتي</button>'+(eligible?'<button class="tab" onclick="downloadCertificateForAttempt(&quot;'+a.exam_id+'&quot;,&quot;'+a.created_at+'&quot;)">تنزيل شهادة التقدير</button>':'')+'</div>'}).join(''):'');
+ }).join('')+(current==='exams'?'<h3>امتحاناتي السابقة</h3>'+(data.attempts||[]).map(a=>{const ex=a.exam;const pct=Number(a.total)>0?100*Number(a.score)/Number(a.total):0;const eligible=ex?.certificate_enabled&&a.review_status!=='pending_manual'&&pct>=Number(ex.certificate_min_percentage||80);return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div>'+(a.review_status==='pending_manual'?'<span class="pill">الاختياري: '+Number(a.mcq_score??a.score??0)+' / '+Number(a.mcq_total||0)+' · في انتظار تصحيح المقالي من المستر، والنتيجة النهائية خلال 24 ساعة.</span>':'<b>النتيجة النهائية: '+a.score+' / '+a.total+'</b><div class="muted">تعليق المدرس: '+esc(a.teacher_feedback||'لا يوجد')+'</div>')+'<button class="tab active" onclick="reviewExamAttempt(&quot;'+a.exam_id+'&quot;)">راجع إجابتي</button>'+(eligible?'<button class="tab" onclick="downloadCertificateForAttempt(&quot;'+a.exam_id+'&quot;,&quot;'+a.created_at+'&quot;)">تنزيل شهادة التقدير</button>':'')+'</div>'}).join(''):'');
+ if(current==='exams'&&timedOutStarts.length){
+  $('items').innerHTML+='<h3>امتحانات في انتظار قرار المدرس</h3>'+timedOutStarts.map(st=>{
+   const ex=(data.exams||[]).find(x=>x.id===st.exam_id);
+   const message=st.late_submitted_at?'تم إرسال الإجابات المتأخرة للمستر، وفي انتظار قراره.':'انتهى وقت الامتحان، وفي انتظار قرار المستر بشأن المحاولة.';
+   return '<div class="item"><b>'+esc(ex?.title||'امتحان')+'</b><div class="muted">'+esc(message)+'</div></div>';
+  }).join('');
+ }
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.addEventListener('click',event=>{
@@ -1967,6 +1982,7 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
  current=button.dataset.tab;
+ if(current!=='exams'&&!activeExam){$('examRunner').classList.add('hidden');$('examResult').classList.add('hidden');$('questionArea').innerHTML='';}
  $('contentPanel').classList.remove('hidden');
  try{render();}catch(tabError){showNotice('تعذر فتح القسم حاليًا: '+(tabError.message||tabError));}
 },true);
@@ -2078,7 +2094,7 @@ async function init(){
   sb.from('exams').select('id,title,subject,minutes,question_count,is_free,grade,expires_at,certificate_enabled,certificate_min_percentage,certificate_style').eq('grade',profile.grade).eq('is_published',true).gt('question_count',0).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('position'),
   sb.from('course_subscriptions').select('subject,grade,starts_at,ends_at,status').eq('student_id',uid).eq('status','active').order('ends_at')
  ]);
- data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];render();await loadStudentQuestions(uid);await refreshNotifications(uid);const [attempts,mistakes,importantPoints]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.rpc('get_my_exam_mistakes'),sb.from('important_points').select('id,title,content,subject,unit').eq('grade',profile.grade).eq('is_published',true).order('position')]);if(attempts.error)throw attempts.error;data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;data.importantPoints=importantPoints.error?[]:(importantPoints.data||[]);data.importantPointsError=!!importantPoints.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject,grade,certificate_enabled,certificate_min_percentage,certificate_style').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
+ data.lectures=l.data||[];data.notes=n.data||[];data.exams=e.data||[];data.subscriptions=s.data||[];render();await loadStudentQuestions(uid);await refreshNotifications(uid);const [attempts,starts,mistakes,importantPoints]=await Promise.all([sb.from('exam_attempts').select('exam_id,score,total,mcq_score,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('student_id',uid).order('created_at',{ascending:false}),sb.from('exam_starts').select('exam_id,started_at,late_submitted_at').eq('student_id',uid),sb.rpc('get_my_exam_mistakes'),sb.from('important_points').select('id,title,content,subject,unit').eq('grade',profile.grade).eq('is_published',true).order('position')]);if(attempts.error)throw attempts.error;if(starts.error)throw starts.error;data.examStarts=starts.data||[];data.mistakes=mistakes.data||[];data.mistakesError=!!mistakes.error;data.importantPoints=importantPoints.error?[]:(importantPoints.data||[]);data.importantPointsError=!!importantPoints.error;const pastIds=[...new Set((attempts.data||[]).map(a=>a.exam_id).filter(Boolean))];let pastExams=[];if(pastIds.length){const old=await sb.from('exams').select('id,title,subject,grade,certificate_enabled,certificate_min_percentage,certificate_style').in('id',pastIds);if(old.error)throw old.error;pastExams=old.data||[]}data.attempts=(attempts.data||[]).map(a=>({...a,exam:pastExams.find(x=>x.id===a.exam_id)||data.exams.find(x=>x.id===a.exam_id)||null}));
  $('subsCount').textContent=data.subscriptions.filter(x=>new Date(x.ends_at)>=new Date()).length;
  $('contentCount').textContent=data.lectures.length+data.notes.length+data.exams.length;
  render();await loadWalletFeatures(uid);
@@ -2104,7 +2120,7 @@ window.reviewExamAttempt=async function(examId){
   const {data,error}=await sb.rpc('get_my_exam_review',{_exam_id:examId});
   if(error)throw error;
   const attempt=data||{},questions=attempt.questions||[];
-  activeExam=null;pendingExam=null;pendingExamQuestions=[];examQuestions=[];examAnswers={};
+  activeExam=null;examSubmitting=false;pendingExam=null;pendingExamQuestions=[];examQuestions=[];examAnswers={};
   $('examConfirm').classList.add('hidden');$('runnerTitle').textContent='مراجعة إجاباتك';
   $('timerText').textContent='';
   $('questionArea').innerHTML=questions.map((q,i)=>{
@@ -2149,6 +2165,7 @@ function updateTimer(){if(!deadline){$('timerText').textContent='لا يوجد �
 }
 async function submitCurrentExam(auto=false){
  if(!activeExam||examSubmitting)return;
+ const submittedExam=activeExam;
  examSubmitting=true;$('submitExam').disabled=true;$('prevQuestion').disabled=true;$('nextQuestion').disabled=true;
  try{
   const result=await sb.rpc('submit_exam',{_exam_id:activeExam.id,_answers:examAnswers});
@@ -2158,9 +2175,13 @@ async function submitCurrentExam(auto=false){
   else if(d.review_pending)$('examResult').textContent='تم تسليم الامتحان بنجاح. إجاباتك المقالية قيد المراجعة من المدرس، وستظهر النتيجة النهائية خلال 24 ساعة.';
   else {$('examResult').textContent=`تم تسليم الامتحان بنجاح. درجتك: ${d.score} من ${d.total}.`;const pct=Number(d.total)>0?100*Number(d.score)/Number(d.total):0;if(activeExam?.certificate_enabled&&pct>=Number(activeExam.certificate_min_percentage||80))$('examResult').innerHTML+=' <button type="button" class="tab active" onclick="downloadCurrentExamCertificate()">تنزيل شهادة التقدير</button>';window.lastCertificateResult={exam:activeExam,score:d.score,total:d.total,created_at:new Date().toISOString()};}
   $('examResult').classList.remove('hidden');$('submitExam').classList.add('hidden');$('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('examRunner').classList.add('hidden');
-  const fresh=await sb.from('exam_attempts').select('exam_id,score,total,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('exam_id',activeExam.id).maybeSingle();
+  const fresh=await sb.from('exam_attempts').select('exam_id,score,total,mcq_score,mcq_total,essay_score,essay_total,review_status,teacher_feedback,created_at').eq('exam_id',submittedExam.id).maybeSingle();
   if(!fresh.error&&fresh.data){data.attempts=(data.attempts||[]).filter(x=>x.exam_id!==fresh.data.exam_id);const ex=data.exams.find(x=>x.id===fresh.data.exam_id)||null;data.attempts.unshift({...fresh.data,exam:ex});}
+  const starts=await sb.from('exam_starts').select('exam_id,started_at,late_submitted_at').eq('student_id',currentStudentId);
+  if(!starts.error)data.examStarts=starts.data||[];
+  activeExam=null;examSubmitting=false;
   if(current==='exams')render();
+  if(d.status==='time_expired')showNotice('انتهى وقت الامتحان. تم تسجيل المحاولة للمراجعة من المدرس، ولن يظهر لك زر إعادة الحل قبل قرار المستر.');
   const refreshedMistakes=await sb.rpc('get_my_exam_mistakes');if(!refreshedMistakes.error){data.mistakes=refreshedMistakes.data||[];data.mistakesError=false;if(current==='mistakes'||current==='rescue')render()}
   if(timerHandle)clearInterval(timerHandle);
  }catch(e){examSubmitting=false;$('examResult').textContent='لم يتم تسليم الامتحان: '+e.message;$('examResult').classList.remove('hidden');$('submitExam').disabled=false;renderExamQuestion()}
