@@ -2187,7 +2187,8 @@ window.reviewExamAttempt=async function(examId){
    const selectedIndex=/^\d+$/.test(String(selected))?Number(selected):-1;
    const options=essay?'<div class="notice"><b>إجابتك:</b><p>'+esc(selected||'لم تكتب إجابة')+'</p></div>':
     (q.options||[]).map((o,j)=>'<div class="exam-option" style="border-color:'+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?'#71945b':j===selectedIndex?'#b76b55':'#d7c19a')+'"><span>'+(j===selectedIndex?'إجابتك: ':'')+esc(o)+(q.correct_index!==null&&q.correct_index!==undefined&&j===Number(q.correct_index)?' ✓ الإجابة الصحيحة':'')+'</span></div>').join('');
-   return '<div class="item exam-single-question"><div class="muted">السؤال '+(i+1)+' · '+(essay?'مقالي':'اختياري')+' · '+Number(q.points||0)+' درجة</div><h3>'+esc(q.text)+'</h3>'+options+'</div>';
+   const essayGrade=essay?(q.essay_score!==null&&q.essay_score!==undefined?'<div class="notice"><b>درجة السؤال:</b> '+Number(q.essay_score)+' / '+Number(q.points||0)+(q.essay_feedback?'<p>ملاحظة المستر: '+esc(q.essay_feedback)+'</p>':'')+'</div>':'<div class="notice">في انتظار تصحيح هذا السؤال من المستر.</div>'):'';
+   return '<div class="item exam-single-question"><div class="muted">السؤال '+(i+1)+' · '+(essay?'مقالي':'اختياري')+' · '+Number(q.points||0)+' درجة</div><h3>'+esc(q.text)+'</h3>'+options+essayGrade+'</div>';
   }).join('');
   $('examNavigation').classList.add('hidden');$('examReview').classList.add('hidden');$('submitExam').classList.add('hidden');
   $('examResult').innerHTML=attempt.review_status==='pending_manual'
