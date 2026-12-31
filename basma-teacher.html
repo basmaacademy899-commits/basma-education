@@ -1456,6 +1456,7 @@ async function loadEssayGrading(){
   return '<details class="essay-student-card"><summary><b>'+esc(p.full_name||'طالب')+'</b><span class="tag">'+esc(displayGrade(p.grade||''))+'</span><small>تم التسليم: '+fmt(a.created_at)+' · المقالي: '+graded+' / '+essayQs.length+' سؤال</small></summary><div class="essay-student-body"><div class="notice"><b>درجة الاختياري:</b> '+Number(a.mcq_score||0)+' / '+Number(a.mcq_total||0)+' · <b>حالة المقالي:</b> '+(essayQs.length===graded?'اكتمل التصحيح':'بانتظار استكمال التصحيح')+'</div>'+answerHtml+(essayQs.length?'':'<div class="notice">هذا الامتحان لا يحتوي على أسئلة مقالية.</div>')+'</div></details>';
  }).join('');
 }
+window.loadEssayGrading=loadEssayGrading;
 window.gradeEssayQuestion=async function(attemptId,questionId,max){
  try{
   const key=attemptId+'_'+questionId,scoreEl=$('essayScore_'+key),feedbackEl=$('essayFeedback_'+key),raw=scoreEl?.value;
