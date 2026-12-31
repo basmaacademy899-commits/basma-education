@@ -1888,7 +1888,7 @@ function render(){
        const border=trainingChecked&&j===correct?'#71945b':trainingChecked&&selected===j?'#b76b55':'#d7c19a';
        const disabled=trainingChecked?'disabled':'';
        const mark=j===selected?'◉ ':'○ ';
-       return '<button type="button" class="training-option" style="width:100%;text-align:right;border-color:'+border+'" '+disabled+' onclick="chooseTrainingAnswer(\\''+id+'\\','+j+');render()">'+mark+esc(o)+'</button>';
+       return '<button type="button" class="training-option" style="width:100%;text-align:right;border-color:'+border+'" '+disabled+' onclick="chooseTrainingAnswer('+JSON.stringify(id)+','+j+');render()">'+mark+esc(o)+'</button>';
       }).join('');
       const result=trainingChecked
        ? '<div class="training-result '+(selected===correct?'training-correct':'training-wrong')+'">'+(selected===correct?'إجابة صحيحة، ممتاز!':'الإجابة الصحيحة: '+esc(q.correct_answer||q.options?.[correct]||''))+'</div>'
