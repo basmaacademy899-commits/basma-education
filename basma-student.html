@@ -1910,7 +1910,16 @@ let wardSettings=null;
 let profile=null, data={lectures:[],notes:[],exams:[],subscriptions:[],attempts:[],examStarts:[],mistakes:[],importantPoints:[],notifications:[],notificationReads:[]}, current='lectures';
 let trainingAnswers={},trainingChecked=false,studentQuestions=[],currentStudentQuestion=null,studentQuestionMessages=[],currentStudentId=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showNotice(msg){$('statusNotice').textContent=msg;$('statusNotice').classList.remove('hidden')}
+function showNotice(msg){
+ const host=$('items')||$('contentPanel')||$('statusNotice');
+ if(!host)return;
+ let box=$('basmaInlineStatus');
+ if(!box){box=document.createElement('div');box.id='basmaInlineStatus';box.className='notice';box.setAttribute('role','status');box.setAttribute('aria-live','polite');}
+ const failed=/تعذر|لم يتم|خطأ|فشل|غير متاح/i.test(String(msg));
+ box.textContent=String(msg||'');
+ box.style.cssText='display:block!important;margin:0 0 14px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid '+(failed?'#c98b7a':'#c9a66c')+'!important;background:'+(failed?'#f8e6df':'#f5ecd9')+'!important;color:'+(failed?'#873d2d':'#53371f')+'!important;font-weight:800!important;line-height:1.7!important';
+ if(box.parentElement!==host)host.prepend(box);
+}
 function basmaIsPrepGrade(grade){return /الإعدادي/.test(grade||'');}
 function basmaSubjectLabel(subject){return subject==='دراسات'?'الدراسات الاجتماعية':subject==='تاريخ'?'التاريخ':subject==='جغرافيا'?'الجغرافيا':subject||'';}
 async function loadWardSettings(uid){
