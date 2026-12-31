@@ -846,13 +846,13 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 
 <section class="panel hidden" id="teacherWard">
  <h2>ورد بَصمة الخاص بالمدرس</h2>
- <div class="notice">فعّل تذكيرات وردك على هذا الهاتف. التذكير مستقل عن ورد الطلاب، ويصلك كإشعار حتى لو لم تكن لوحة المدرس مفتوحة، بشرط السماح بإشعارات Chrome وتشغيل جدولة الورد.</div>
+ <div class="notice">فعّل إشعارات بَصمة على هذا الهاتف مرة واحدة. ستصلك تنبيهات تسجيل الطلاب وتسليم الامتحانات والاشتراكات والشحن ورسائل الطلاب، بالإضافة إلى تذكيرات الورد، حتى لو كانت المنصة مقفولة، بشرط السماح بإشعارات Chrome.</div>
  <label><input id="teacherWardEnabled" type="checkbox" checked style="width:auto"> تفعيل ورد المدرس</label>
  <label><input id="teacherAdhkarEnabled" type="checkbox" checked style="width:auto"> تذكير الأذكار</label>
  <label for="teacherWardInterval">التذكير كل</label>
  <select id="teacherWardInterval"><option value="10" selected>كل 10 دقائق</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
  <button type="button" class="primary" onclick="saveTeacherWardSettings()">حفظ إعدادات الورد</button>
- <button type="button" class="primary" onclick="enableTeacherWardPush()">تفعيل إشعارات الورد على الموبايل</button>
+ <button type="button" class="primary" onclick="enableTeacherWardPush()">تفعيل كل إشعارات المنصة على الموبايل</button>
  <div id="teacherWardStatus" class="notice">جاري تحميل إعدادات الورد...</div>
 </section>
 <section class="panel hidden" id="questions">
