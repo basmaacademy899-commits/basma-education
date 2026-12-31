@@ -1880,7 +1880,25 @@ function render(){
   const mistakes=data.mistakes||[];
   if(data.mistakesError){$('items').innerHTML='<div class="notice">تعذر تحميل أخطائك حاليًا. جرّب تحديث الصفحة.</div>';return;}
   const ideas=data.importantPoints||[];
-  const mistakeHtml=mistakes.length?'<div class="notice rescue-intro"><b>راجع أخطاءك واتقنها</b><p>كل سؤال هنا من إجاباتك السابقة غير الصحيحة. اختار الإجابة الصح، وبعدها شوف نتيجتك.</p><span class="pill">'+mistakes.length+' سؤال يحتاج مراجعة</span></div>'+mistakes.map((q,i)=>{const id=q.question_id,selected=trainingAnswers[id],correct=Number(q.correct_index);return '<div class="training-question"><div class="muted">'+esc(q.exam_title||'امتحان سابق')+' · '+esc(basmaSubjectLabel(q.subject))+' · سؤال '+(q.question_position||i+1)+'</div><h3>'+esc(q.question_text)+'</h3>'+(q.options||[]).map((o,j)=>'<button type="button" class="training-option" style="width:100%;text-align:right;border-color:'+(trainingChecked&&j===correct?'#71945b':trainingChecked&&selected===j?'#b76b55':'#d7c19a')+'" '+(trainingChecked?'disabled':'')+' onclick="chooseTrainingAnswer(\''+id+'\','+j+');render()">'+(j===selected?'◉ ':'○ ')+esc(o)+'</button>').join('')+(trainingChecked?'<div class="training-result '+(selected===correct?'training-correct':'training-wrong')+'">'+(selected===correct?'إجابة صحيحة، ممتاز!':'الإجابة الصحيحة: '+esc(q.correct_answer||q.options?.[correct]||''))+'</div>':'')+'</div>'}).join('')+(trainingChecked&&mistakes.length?'<button class="tab active" onclick="resetMistakeTraining()">تدريب مرة تانية</button>':mistakes.length?'<button class="tab active" onclick="submitMistakeTraining()">صحّح إجاباتي</button>':'');
+  const mistakeHtml=mistakes.length
+   ? '<div class="notice rescue-intro"><b>راجع أخطاءك واتقنها</b><p>كل سؤال هنا من إجاباتك السابقة غير الصحيحة. اختار الإجابة الصح، وبعدها شوف نتيجتك.</p><span class="pill">'+mistakes.length+' سؤال يحتاج مراجعة</span></div>' +
+     mistakes.map((q,i)=>{
+      const id=q.question_id,selected=trainingAnswers[id],correct=Number(q.correct_index);
+      const options=(q.options||[]).map((o,j)=>{
+       const border=trainingChecked&&j===correct?'#71945b':trainingChecked&&selected===j?'#b76b55':'#d7c19a';
+       const disabled=trainingChecked?'disabled':'';
+       const mark=j===selected?'◉ ':'○ ';
+       return '<button type="button" class="training-option" style="width:100%;text-align:right;border-color:'+border+'" '+disabled+' onclick="chooseTrainingAnswer(\\''+id+'\\','+j+');render()">'+mark+esc(o)+'</button>';
+      }).join('');
+      const result=trainingChecked
+       ? '<div class="training-result '+(selected===correct?'training-correct':'training-wrong')+'">'+(selected===correct?'إجابة صحيحة، ممتاز!':'الإجابة الصحيحة: '+esc(q.correct_answer||q.options?.[correct]||''))+'</div>'
+       : '';
+      return '<div class="training-question"><div class="muted">'+esc(q.exam_title||'امتحان سابق')+' · '+esc(basmaSubjectLabel(q.subject))+' · سؤال '+(q.question_position||i+1)+'</div><h3>'+esc(q.question_text)+'</h3>'+options+result+'</div>';
+     }).join('') +
+     (trainingChecked
+      ? '<button class="tab active" onclick="resetMistakeTraining()">تدريب مرة تانية</button>'
+      : '<button class="tab active" onclick="submitMistakeTraining()">صحّح إجاباتي</button>')
+   : '';
   const ideasHtml='<div class="notice rescue-intro"><b>الأفكار والنقاط المهمة</b><p>مراجعة مركزة للنقاط التي حددها المدرس لكل درس.</p><span class="pill">'+ideas.length+' نقطة مهمة</span></div>'+ideas.map(x=>'<div class="training-question"><div class="muted">'+esc(basmaSubjectLabel(x.subject))+(x.unit?' · '+esc(x.unit):'')+'</div><h3>'+esc(x.title)+'</h3><p style="line-height:1.9;white-space:pre-wrap">'+esc(x.content)+'</p></div>').join('');
   $('items').innerHTML='<div class="notice rescue-intro"><b>بَصمة تنقذك</b><p>مكان واحد لمراجعة أخطائك وتجميع أهم الأفكار التي حددها المدرس.</p></div>'+(mistakes.length?mistakeHtml:'<div class="empty">مفيش أخطاء مسجلة لحد دلوقتي.</div>')+(ideas.length?ideasHtml:'<div class="empty">لسه مفيش أفكار مهمة منشورة لصفك. هتظهر هنا تلقائيًا لما المدرس يضيفها.</div>');
   return;
