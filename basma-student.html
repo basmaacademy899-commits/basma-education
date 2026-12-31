@@ -1794,7 +1794,44 @@ main.section-mode>.student-entry-grid{margin-top:0!important}
 main.section-mode>.student-entry-grid .student-content-accordion{margin-bottom:12px!important}
 main.section-mode>#contentPanel{display:block!important}
 </style>
-</head>
+<style>
+/* BASMA_STUDENT_TRUE_FULLSCREEN_SECTIONS_V1 */
+html,body{min-height:100%;width:100%}
+main.section-mode{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+main.section-mode>.student-entry-grid,main.section-mode>.welcome,main.section-mode>section:not(#contentPanel):not(#examConfirm):not(#examRunner){display:none!important}
+main.section-mode>#contentPanel:not(.hidden){
+ position:fixed!important;inset:0!important;z-index:10000!important;
+ display:block!important;width:100vw!important;max-width:none!important;
+ min-height:100vh!important;min-height:100dvh!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ box-shadow:none!important;background:linear-gradient(145deg,#f7ead2,#e9d2aa)!important;
+}
+#contentPanel #basmaSectionBack{
+ position:sticky!important;top:0!important;z-index:2!important;display:block!important;
+ width:100%!important;min-height:46px!important;margin:0 0 16px!important;
+ border:1px solid #bd9657!important;border-radius:12px!important;
+ background:linear-gradient(120deg,#79502e,#4b2d1c)!important;color:#fff8eb!important;
+ font:800 15px Tahoma,Arial,sans-serif!important;
+}
+#contentPanel #items{grid-template-columns:1fr!important}
+#examConfirm:not(.hidden),#examRunner:not(.hidden){
+ position:fixed!important;inset:0!important;z-index:11000!important;
+ display:block!important;width:100vw!important;max-width:none!important;
+ min-height:100vh!important;min-height:100dvh!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ background:#fff8e9!important;color:#352116!important;box-shadow:none!important;
+}
+#examRunner:not(.hidden) #questionArea{width:100%!important;max-width:100%!important}
+#examRunner:not(.hidden) #questionArea>*{max-width:100%!important}
+#examRunner:not(.hidden) #examNavigation{position:sticky!important;bottom:0!important;background:#fff8e9!important;padding:10px 0!important;z-index:1}
+#examRunner:not(.hidden) #submitExam{width:100%!important;min-height:50px!important}
+@media(max-width:620px){
+ #contentPanel #items{grid-template-columns:1fr!important}
+ #contentPanel:not(.hidden),#examConfirm:not(.hidden),#examRunner:not(.hidden){padding-left:12px!important;padding-right:12px!important}
+}
+</style>\n</head>
 <body>
 <header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption" id="studentSubjectCaption"><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.9 5.4-.5 8 1.2v12c-2.6-1.7-5.3-2.1-8-1.2zM20 5.5c-2.7-.9-5.4-.5-8 1.2v12c2.6-1.7 5.3-2.1 8-1.2zM12 6.7v12"/></svg><span>التاريخ</span></span><span class="subject-divider" aria-hidden="true"></span><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.5 3.2 5.5 3.2 9s-1 6.5-3.2 9c-2.2-2.5-3.2-5.5-3.2-9S9.8 5.5 12 3z"/></svg><span>الجغرافيا</span></span></span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
@@ -1986,6 +2023,8 @@ function render(){
 }
 let lastVisibleExamCount=-1;setInterval(()=>{const count=(data.exams||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).length;if(count!==lastVisibleExamCount){lastVisibleExamCount=count;if(current==='exams')render()}},30000);
 document.addEventListener('click',event=>{
+ const back=event.target instanceof Element?event.target.closest('#basmaSectionBack'):null;
+ if(back){event.preventDefault();$('contentPanel').classList.add('hidden');document.querySelector('main.wrap')?.classList.remove('section-mode');document.querySelectorAll('button[data-tab]').forEach(item=>item.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'});return;}
  const button=event.target instanceof Element?event.target.closest('[data-tab]'):null;
  if(!button||!button.matches('button[data-tab]'))return;
  event.preventDefault();
@@ -1996,6 +2035,8 @@ document.addEventListener('click',event=>{
  $('examConfirm').classList.add('hidden');
  if(current!=='exams'&&!activeExam){$('examRunner').classList.add('hidden');$('examResult').classList.add('hidden');$('questionArea').innerHTML='';}
  $('contentPanel').classList.remove('hidden');
+ let back=$('basmaSectionBack');
+ if(!back){back=document.createElement('button');back.type='button';back.id='basmaSectionBack';back.textContent='رجوع إلى أقسام الطالب';$('contentPanel').insertBefore(back,$('sectionTitle'));}
  try{render();}catch(tabError){showNotice('تعذر فتح القسم حاليًا: '+(tabError.message||tabError));}
 },true);
 
