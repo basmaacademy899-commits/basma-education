@@ -841,7 +841,7 @@ header .ghost:hover{background:rgba(255,248,232,.14)!important}
 </div></div></details>
 <div class="notice">الإجابات الصحيحة تُحفظ في جدول منفصل لا يستطيع الطالب قراءته. بعد إضافة الأسئلة، لا تنسَ التأكد من أن الامتحان منشور ومناسب للصف.</div></section>
 
-<section class="panel hidden" id="essayGrading"><h2>تصحيح الامتحانات</h2><div class="notice">اختر الامتحان. ستظهر أسماء الطلاب الذين سلّموا تحته، وكل طالب مغلق افتراضيًا. افتح اسم الطالب لعرض إجاباته فقط، وصحح كل سؤال مقالي واحفظ درجته بشكل مستقل.</div><label for="gradingExamSelect">اختر الامتحان</label><select id="gradingExamSelect" onchange="loadEssayGrading()"><option value="">اختر امتحانًا</option></select><div id="essayGradingList" class="muted">اختر امتحانًا لعرض الطلاب.</div></section>
+<section class="panel hidden" id="essayGrading"><h2>تصحيح الامتحانات</h2><div class="notice">اختر الامتحان. ستظهر أسماء الطلاب الذين سلّموا تحته، وكل طالب مغلق افتراضيًا. افتح اسم الطالب لعرض إجاباته فقط، وصحح كل سؤال مقالي واحفظ درجته بشكل مستقل.</div><label for="gradingExamSelect">اختر الامتحان</label><select id="gradingExamSelect" onchange="loadEssayGrading()"><option value="">اختر امتحانًا</option></select><div id="essayGradingList" class="muted">اختر امتحانًا لعرض الطلاب.</div><button type="button" class="primary" id="finishEssayGrading" onclick="finishEssayGrading()">إنهاء التصحيح</button></section>
 <section class="panel hidden" id="prices">
 <h2>إدارة أسعار الاشتراكات</h2><div class="notice">حدد سعر ومدة كل مادة لكل صف. لا توجد أسعار ثابتة مفروضة عليك.</div>
 <details class="teacher-accordion form-accordion"><summary><span>إعداد سعر اشتراك جديد</span><small>حدد الصف والمادة والسعر والمدة</small></summary><div class="grid"><div><label>الصف</label><select id="p_grade"><option value="">اختر الصف</option><option>الأول الإعدادي</option><option>الثاني الإعدادي</option><option>الثالث الإعدادي</option><option value="الأول الثانوي">أولى بكالوريا</option><option value="الثاني الثانوي">تانية بكالوريا</option><option>الثالث الثانوي</option></select></div>
@@ -1451,12 +1451,19 @@ async function loadEssayGrading(){
     return '<div class="essay-grade-question"><b>السؤال '+(i+1)+' — اختيار من متعدد</b><div class="essay-student-answer">'+esc(chosen||'لم يسجل اختيارًا')+'</div></div>';
    }
    const g=gmap.get(a.id+'_'+q.id),key=a.id+'_'+q.id;
-   return '<div class="essay-grade-question"><b>السؤال '+(i+1)+' — مقالي ('+Number(q.points)+' درجة)</b><div class="essay-student-answer">'+esc(answer||'لم يكتب الطالب إجابة')+'</div><label>درجة هذا السؤال فقط (من '+Number(q.points)+')</label><input id="essayScore_'+key+'" type="number" min="0" max="'+Number(q.points)+'" step="1" value="'+(g?Number(g.score):'')+'" placeholder="اكتب الدرجة"><label>ملاحظة على هذا السؤال (اختياري)</label><textarea id="essayFeedback_'+key+'" rows="2" placeholder="ملاحظتك للطالب">'+esc(g?.feedback||'')+'</textarea><div class="muted">'+(g?'تم حفظ الدرجة '+Number(g.score)+' / '+Number(q.points)+' · '+fmt(g.graded_at):'لم يتم تصحيح هذا السؤال بعد')+'</div><button type="button" class="primary small" onclick="gradeEssayQuestion(\''+a.id+'\',\''+q.id+'\','+Number(q.points)+')">حفظ درجة السؤال</button></div>';
+   return '<div class="essay-grade-question"><b>السؤال '+(i+1)+' — مقالي ('+Number(q.points)+' درجة)</b><div class="essay-student-answer">'+esc(answer||'لم يكتب الطالب إجابة')+'</div><label>درجة هذا السؤال فقط (من '+Number(q.points)+')</label><input id="essayScore_'+key+'" type="number" min="0" max="'+Number(q.points)+'" step="1" value="'+(g?Number(g.score):'')+'" placeholder="اكتب الدرجة"><label>ملاحظة على هذا السؤال (اختياري)</label><textarea id="essayFeedback_'+key+'" rows="2" placeholder="ملاحظتك للطالب">'+esc(g?.feedback||'')+'</textarea><div class="muted essay-grade-status">'+(g?'تم حفظ الدرجة '+Number(g.score)+' / '+Number(q.points)+' · '+fmt(g.graded_at):'لم يتم تصحيح هذا السؤال بعد')+'</div><button type="button" class="primary small" onclick="gradeEssayQuestion(\''+a.id+'\',\''+q.id+'\','+Number(q.points)+')">حفظ درجة السؤال</button></div>';
   }).join('');
   return '<details class="essay-student-card"><summary><b>'+esc(p.full_name||'طالب')+'</b><span class="tag">'+esc(displayGrade(p.grade||''))+'</span><small>تم التسليم: '+fmt(a.created_at)+' · المقالي: '+graded+' / '+essayQs.length+' سؤال</small></summary><div class="essay-student-body"><div class="notice"><b>درجة الاختياري:</b> '+Number(a.mcq_score||0)+' / '+Number(a.mcq_total||0)+' · <b>حالة المقالي:</b> '+(essayQs.length===graded?'اكتمل التصحيح':'بانتظار استكمال التصحيح')+'</div>'+answerHtml+(essayQs.length?'':'<div class="notice">هذا الامتحان لا يحتوي على أسئلة مقالية.</div>')+'</div></details>';
  }).join('');
 }
 window.loadEssayGrading=loadEssayGrading;
+window.finishEssayGrading=function(){
+ if(!confirm('هل انتهيت من تصحيح الأسئلة المقالية وتريد إنهاء جلسة التصحيح الحالية؟'))return;
+ document.querySelectorAll('#essayGradingList .essay-student-card[open]').forEach(card=>card.open=false);
+ const notice=document.createElement('div');notice.className='notice';notice.textContent='تم إنهاء جلسة التصحيح الحالية. الدرجات التي حفظتها محفوظة بالفعل.';
+ const list=$('essayGradingList');if(list)list.prepend(notice);
+ window.scrollTo({top:0,behavior:'smooth'});
+};
 window.gradeEssayQuestion=async function(attemptId,questionId,max){
  try{
   const key=attemptId+'_'+questionId,scoreEl=$('essayScore_'+key),feedbackEl=$('essayFeedback_'+key),raw=scoreEl?.value;
@@ -1465,8 +1472,11 @@ window.gradeEssayQuestion=async function(attemptId,questionId,max){
   if(!Number.isInteger(score)||score<0||score>max)throw Error('الدرجة يجب أن تكون عددًا صحيحًا من صفر إلى '+max+'.');
   const {data,error}=await sb.rpc('grade_exam_essay_question',{_attempt_id:attemptId,_question_id:questionId,_score:score,_feedback:feedbackEl?.value||null});
   if(error)throw error;
-  msg(data?.complete?'تم حفظ درجة السؤال واكتمل تصحيح المقالي للطالب.':'تم حفظ درجة السؤال. يتبقى '+Math.max(0,Number(data.essay_total||0)-Number(data.graded_count||0))+' سؤال مقالي.');
-  await loadEssayGrading();
+  const card=scoreEl.closest('.essay-grade-question');
+  const status=card?.querySelector('.essay-grade-status');
+  if(status)status.textContent='تم حفظ الدرجة '+score+' / '+max+' بنجاح.';
+  const remaining=Math.max(0,Number(data.essay_total||0)-Number(data.graded_count||0));
+  msg(data?.complete?'تم حفظ درجة السؤال واكتمل تصحيح المقالي لهذا الطالب.':'تم حفظ درجة السؤال بنجاح. يتبقى '+remaining+' سؤال مقالي. تقدر تكمل التصحيح من نفس الشاشة.');
  }catch(e){msg('تعذر حفظ درجة السؤال: '+(e.message||String(e)));}
 };
 
