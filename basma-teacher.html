@@ -1457,14 +1457,28 @@ async function loadEssayGrading(){
  }).join('');
 }
 window.loadEssayGrading=loadEssayGrading;
-window.finishEssayGrading=function(){
- if(!confirm('هل انتهيت من تصحيح الأسئلة المقالية وتريد إنهاء جلسة التصحيح الحالية؟'))return;
- document.querySelectorAll('#essayGradingList .essay-student-card[open]').forEach(card=>card.open=false);
- const notice=document.createElement('div');notice.className='notice';notice.textContent='تم إنهاء جلسة التصحيح الحالية. الدرجات التي حفظتها محفوظة بالفعل.';
- const list=$('essayGradingList');if(list)list.prepend(notice);
- window.scrollTo({top:0,behavior:'smooth'});
-};
-window.gradeEssayQuestion=async function(attemptId,questionId,max){
+window.finishEssayGrading=async function(){
+  const examId=$('gradingExamSelect')?.value;
+  if(!examId){msg('اختر الامتحان أولًا.');return;}
+  if(!confirm('هل انتهيت من تصحيح جميع الأسئلة المقالية لكل الطلاب؟ بعد التأكيد سيتم إرسال إشعار لكل طالب اكتمل تصحيح امتحانه.'))return;
+  const button=$('finishEssayGrading');if(button){button.disabled=true;button.textContent='جاري إنهاء التصحيح وإرسال الإشعارات...';}
+  try{
+   const {data,error}=await sb.rpc('finish_exam_essay_grading',{_exam_id:examId});
+   if(error)throw error;
+   document.querySelectorAll('#essayGradingList .essay-student-card[open]').forEach(card=>card.open=false);
+   const notice=document.createElement('div');notice.className='notice';
+   notice.textContent='تم إنهاء التصحيح بنجاح. تم تجهيز إشعارات للطلاب ('+Number(data?.notifications_queued||0)+' إشعار جديد). ستصل على هواتفهم عند توفر اشتراك إشعارات نشط.';
+   const list=$('essayGradingList');if(list)list.prepend(notice);
+   msg('اكتمل التصحيح وتم تجهيز إشعارات الطلاب.');
+   window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+   const message=e?.message||String(e);
+   msg(message.includes('essay_grading_incomplete')?'لا يمكن إنهاء التصحيح: ما زالت هناك إجابات مقالية لم تُحفظ درجاتها لكل الطلاب.':message.includes('exam_has_no_essay_questions')?'هذا الامتحان لا يحتوي على أسئلة مقالية.':('تعذر إنهاء التصحيح: '+message));
+  }finally{
+   if(button){button.disabled=false;button.textContent='إنهاء التصحيح';}
+  }
+ };
+ window.gradeEssayQuestion=async function(attemptId,questionId,max){
  try{
   const key=attemptId+'_'+questionId,scoreEl=$('essayScore_'+key),feedbackEl=$('essayFeedback_'+key),raw=scoreEl?.value;
   if(raw===''||raw===null)throw Error('اكتب درجة السؤال أولًا.');
