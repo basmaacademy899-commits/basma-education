@@ -1953,7 +1953,7 @@ window.setWardToggle=async function(field,value){
  if(!['enabled','prayer_enabled','adhkar_enabled'].includes(field))return;
  try{
   const {data,error}=await sb.from('student_ward_preferences').update({[field]:!!value,updated_at:new Date().toISOString()}).eq('user_id',currentStudentId).select('enabled,prayer_enabled,adhkar_enabled,governorate,city,adhkar_interval_minutes').single();
-  if(error)throw error;wardSettings=data;showNotice('تم تحديث اختيارك.');
+  if(error)throw error;wardSettings=data;const successMessage=field==='enabled'?(value?'تم تفعيل ورد بَصمة بنجاح. هتوصلك تذكيرات الورد حسب اختياراتك.':'تم إيقاف ورد بَصمة.'):(field==='prayer_enabled'?(value?'تم تفعيل تذكيرات مواقيت الصلاة.':'تم إيقاف تذكيرات مواقيت الصلاة.'):(value?'تم تفعيل الأذكار الدورية.':'تم إيقاف الأذكار الدورية.'));showNotice(successMessage);
  }catch(e){showNotice('تعذر تحديث الاختيار: '+e.message);render();}
 };
 function render(){
@@ -1995,7 +1995,7 @@ function render(){
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
    <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_minutes',Number(this.value))">${[{value:10,label:'10 دقائق'},{value:30,label:'30 دقيقة'},{value:60,label:'ساعة'}].map(x=>`<option value="${x.value}" ${Number(w.adhkar_interval_minutes||10)===x.value?'selected':''}>كل ${x.label}</option>`).join('')}</select></div>
-   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الهاتف</button></div>
+   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الامتحانات على الهاتف</button></div>
    <p class="ward-footnote">تفعيل ورد بَصمة اختياري بالكامل، وتقدر توقفه في أي وقت. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
   return;
  }
