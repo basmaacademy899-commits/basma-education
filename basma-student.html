@@ -1920,6 +1920,16 @@ function showNotice(msg){
  box.style.cssText='display:block!important;margin:0 0 14px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid '+(failed?'#c98b7a':'#c9a66c')+'!important;background:'+(failed?'#f8e6df':'#f5ecd9')+'!important;color:'+(failed?'#873d2d':'#53371f')+'!important;font-weight:800!important;line-height:1.7!important';
  if(box.parentElement!==host)host.prepend(box);
 }
+function showPushNotice(msg){
+ const box=$('statusNotice');
+ if(!box){return;}
+ const failed=/تعذر|لم يتم|خطأ|فشل|غير متاح/i.test(String(msg));
+ box.textContent=String(msg||'');
+ box.className='notice';
+ box.setAttribute('role','status');
+ box.setAttribute('aria-live','polite');
+ box.style.cssText='display:block!important;margin:0 0 14px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid '+(failed?'#c98b7a':'#c9a66c')+'!important;background:'+(failed?'#f8e6df':'#f5ecd9')+'!important;color:'+(failed?'#873d2d':'#53371f')+'!important;font-weight:800!important;line-height:1.7!important';
+}
 function basmaIsPrepGrade(grade){return /الإعدادي/.test(grade||'');}
 function basmaSubjectLabel(subject){return subject==='دراسات'?'الدراسات الاجتماعية':subject==='تاريخ'?'التاريخ':subject==='جغرافيا'?'الجغرافيا':subject||'';}
 async function loadWardSettings(uid){
@@ -2104,8 +2114,8 @@ window.enablePushNotifications=async function(){
   const {error}=await sb.rpc('save_my_push_subscription',{p_endpoint:json.endpoint,p256dh:json.keys.p256dh,p_auth:json.keys.auth,p_user_agent:navigator.userAgent});
   if(error)throw error;
   const banner=$('studentPushPrompt');if(banner)banner.remove();
-  showNotice('تم تفعيل الإشعارات. هيوصلك تنبيه عند اكتمال تصحيح امتحانك وظهور النتيجة.');
- }catch(e){showNotice('تعذر تفعيل الإشعارات: '+(e.message||String(e)));}
+  showPushNotice('تم تفعيل إشعارات الامتحانات. هيوصلك تنبيه عند اكتمال التصحيح وظهور النتيجة.');
+ }catch(e){showPushNotice('تعذر تفعيل إشعارات الامتحانات: '+(e.message||String(e)));}
 };
 async function setupStudentPushPrompt(){
  if(!profile||profile.status!=='active'||!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return;
