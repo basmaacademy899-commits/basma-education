@@ -1213,6 +1213,22 @@ async function deleteTeachingContent(table,id){
  }catch(e){msg('تعذر حذف '+label+': '+(e.message||String(e)));}
 }
 window.deleteTeachingContent=deleteTeachingContent;
+window.openTeacherLecture=async function(encodedPath){
+ const tab=window.open('about:blank','_blank');
+ try{
+  if(!tab)throw Error('اسمح بفتح نافذة جديدة لعرض المحاضرة.');
+  const path=decodeURIComponent(encodedPath||'');
+  if(!path)throw Error('ملف المحاضرة غير متاح.');
+  if(/^https?:\\/\\//i.test(path)){tab.location.href=path;return;}
+  const {data,error}=await sb.storage.from('basma-videos-private').createSignedUrl(path,3600);
+  if(error)throw error;
+  if(!data?.signedUrl)throw Error('تعذر إنشاء رابط مشاهدة للمحاضرة.');
+  tab.location.href=data.signedUrl;
+ }catch(e){
+  if(tab)tab.close();
+  msg('تعذر فتح المحاضرة: '+(e.message||String(e)));
+ }
+};
 
 /* BASMA QUESTION BANK — PDF text extraction + OCR + teacher review */
 let questionBankDraft=[], questionBankFile=null, questionBankSourceText='', questionBankSourceKind='pdf', aiQuestionDraft=[];
@@ -1568,7 +1584,7 @@ async function loadAll(){
    const result=await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة الاتصال بقاعدة البيانات. حدّث الصفحة وحاول مرة أخرى.')),12000))]);
    if(result.error)throw result.error;
    const rows=result.data||[];
-   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(basmaSubjectLabel(x.subject))} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div><button type="button" class="primary danger small" onclick="deleteTeachingContent('${table}','${x.id}')">حذف ${table==='lectures'?'المحاضرة':'المذكرة'}</button></div>`).join('')||'لا توجد عناصر بعد.';
+   el.innerHTML=rows.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(displayGrade(x.grade))} · ${esc(basmaSubjectLabel(x.subject))} <span class="tag">${x.is_free?'مجاني':'للمشتركين'}</span><span class="tag">${x.is_published?'منشور':'مسودة'}</span></div>${table==='lectures'&&x.video_url?`<button type="button" class="primary small" data-video-path="${encodeURIComponent(x.video_url)}" onclick="openTeacherLecture(this.dataset.videoPath)">فتح المحاضرة</button>`:''} <button type="button" class="primary danger small" onclick="deleteTeachingContent('${table}','${x.id}')">حذف ${table==='lectures'?'المحاضرة':'المذكرة'}</button></div>`).join('')||'لا توجد عناصر بعد.';
   }catch(e){el.textContent='تعذر تحميل القائمة: '+(e.message||String(e));}
  };
  await Promise.all([loadList('lectures','lectureList'),loadList('notes','noteList')]);
