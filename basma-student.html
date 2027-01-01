@@ -2011,7 +2011,7 @@ function render(){
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
    <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_minutes',Number(this.value))">${[{value:10,label:'10 دقائق'},{value:30,label:'30 دقيقة'},{value:60,label:'ساعة'}].map(x=>`<option value="${x.value}" ${Number(w.adhkar_interval_minutes||10)===x.value?'selected':''}>كل ${x.label}</option>`).join('')}</select></div>
-   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active" onclick="enablePushNotifications()">تفعيل إشعارات الامتحانات على الهاتف</button></div>
+   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active push-enable-action" onclick="enablePushNotifications()">تفعيل إشعارات الامتحانات على الهاتف</button></div>
    <p class="ward-footnote">تفعيل ورد بَصمة اختياري بالكامل، وتقدر توقفه في أي وقت. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
   return;
  }
@@ -2027,7 +2027,7 @@ function render(){
  }
  if(current==='notifications'){
   $('sectionTitle').textContent='تنبيهات المنصة';
-  const pushButton='<div class="notice"><b>إشعارات الموبايل</b><div style="margin:6px 0">فعّلها عشان توصلك تنبيهات بَصمة حتى لما تقفل المنصة.</div><button class="tab active" onclick="enablePushNotifications()">تجهيز إشعارات الموبايل</button></div>';
+  const pushButton='<div class="notice"><b>إشعارات الموبايل</b><div style="margin:6px 0">فعّلها عشان توصلك تنبيهات بَصمة حتى لما تقفل المنصة.</div><button class="tab active push-enable-action" onclick="enablePushNotifications()">تجهيز إشعارات الموبايل</button></div>';
   if(data.notificationError){$('items').innerHTML='<div class="notice">تعذر تحميل التنبيهات حاليًا. حدّث الصفحة وحاول مرة أخرى.</div>';return;}
   const notices=data.notifications||[],reads=data.notificationReads||[];
   const unread=notices.filter(n=>!reads.includes(n.id)).length;
@@ -2142,15 +2142,35 @@ window.enablePushNotifications=async function(){
   if(!user)throw Error('سجّل الدخول مرة أخرى.');
   const {error}=await sb.rpc('save_my_push_subscription',{p_endpoint:json.endpoint,p256dh:json.keys.p256dh,p_auth:json.keys.auth,p_user_agent:navigator.userAgent});
   if(error)throw error;
+  try{localStorage.setItem('basma_exam_push_enabled_'+user.id,'1');}catch(storageError){}
+  setStudentPushActivatedUI();
   const banner=$('studentPushPrompt');if(banner)banner.remove();
   showPushNotice('تم تفعيل إشعارات الامتحانات. هيوصلك تنبيه عند اكتمال التصحيح وظهور النتيجة.');
  }catch(e){showPushNotice('تعذر تفعيل إشعارات الامتحانات: '+(e.message||String(e)));}
 };
+function setStudentPushActivatedUI(){
+ document.querySelectorAll('.push-enable-action').forEach(button=>{
+  button.textContent='إشعارات الامتحانات مفعّلة بالفعل';
+  button.disabled=true;
+  button.setAttribute('aria-disabled','true');
+  button.style.opacity='.75';
+  button.style.cursor='default';
+ });
+}
 async function setupStudentPushPrompt(){
  if(!profile||profile.status!=='active'||!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return;
  if(Notification.permission==='denied')return;
+ let pushUserId=currentStudentId;
+ if(!pushUserId){try{pushUserId=(await sb.auth.getUser()).data.user?.id;}catch(e){}}
+ if(pushUserId){try{if(localStorage.getItem('basma_exam_push_enabled_'+pushUserId)==='1'){setStudentPushActivatedUI();return;}}catch(e){}}
  if(Notification.permission==='granted'){
-  try{const reg=await navigator.serviceWorker.ready;if(await reg.pushManager.getSubscription())return;}catch(e){}
+  try{
+   const reg=await navigator.serviceWorker.ready,subscription=await reg.pushManager.getSubscription();
+   if(subscription){
+    const {data:{user}}=await sb.auth.getUser();
+    if(user){const json=subscription.toJSON();const {error}=await sb.rpc('save_my_push_subscription',{p_endpoint:json.endpoint,p256dh:json.keys.p256dh,p_auth:json.keys.auth,p_user_agent:navigator.userAgent});if(!error){try{localStorage.setItem('basma_exam_push_enabled_'+user.id,'1');}catch(e){}setStudentPushActivatedUI();return;}}
+   }
+  }catch(e){}
  }
  if($('studentPushPrompt'))return;
  const banner=document.createElement('div');banner.id='studentPushPrompt';
