@@ -1957,6 +1957,22 @@ window.setWardToggle=async function(field,value){
  }catch(e){showNotice('تعذر تحديث الاختيار: '+e.message);render();}
 };
 function render(){
+ if(current==='report'){
+  $('sectionTitle').textContent='تقريري — متابعة مستوايا';
+  const attempts=data.attempts||[];
+  const completed=attempts.filter(a=>a.review_status!=='pending_manual'&&Number(a.total)>0);
+  const percent=a=>Math.max(0,Math.min(100,(Number(a.score||0)/Number(a.total||1))*100));
+  const average=completed.length?Math.round(completed.reduce((sum,a)=>sum+percent(a),0)/completed.length):0;
+  const best=completed.length?Math.max(...completed.map(percent)):0;
+  const totalScore=completed.reduce((sum,a)=>sum+Number(a.score||0),0);
+  const totalPossible=completed.reduce((sum,a)=>sum+Number(a.total||0),0);
+  const subjectStats={};
+  completed.forEach(a=>{const subject=a.exam?.subject||'غير محدد';if(!subjectStats[subject])subjectStats[subject]={score:0,total:0,count:0};subjectStats[subject].score+=Number(a.score||0);subjectStats[subject].total+=Number(a.total||0);subjectStats[subject].count++;});
+  const subjectHtml=Object.entries(subjectStats).map(([subject,v])=>{const p=v.total?Math.round(v.score/v.total*100):0;return '<div class="subject-progress"><div><b>'+esc(basmaSubjectLabel(subject))+'</b><b>'+p+'%</b></div><div class="progress-track"><i style="width:'+p+'%"></i></div><span>'+v.count+' امتحان · '+v.score+' من '+v.total+'</span></div>';}).join('');
+  const recentHtml=attempts.slice(0,10).map(a=>{const pending=a.review_status==='pending_manual';const score=pending?Number(a.mcq_score||0):Number(a.score||0);const total=pending?Number(a.mcq_total||0):Number(a.total||0);const p=total?Math.round(score/total*100):0;return '<div class="report-block"><div class="report-line"><b>'+esc(a.exam?.title||'امتحان سابق')+'</b><span class="muted">'+new Date(a.created_at).toLocaleDateString('ar-EG')+'</span></div><div class="report-line"><span>'+esc(basmaSubjectLabel(a.exam?.subject||''))+'</span><b>'+score+' / '+total+'</b></div>'+(pending?'<p class="report-note muted">الاختياري فقط — في انتظار تصحيح المقالي.</p>':'<div class="progress-track"><i style="width:'+p+'%"></i></div><p class="report-note muted">نسبة النجاح في الامتحان: '+p+'%</p>')+'</div>';}).join('');
+  $('items').innerHTML='<div class="report-grid"><div class="report-stat"><span>إجمالي الامتحانات</span><b>'+attempts.length+'</b></div><div class="report-stat"><span>متوسط النتائج النهائية</span><b>'+average+'%</b></div><div class="report-stat"><span>أفضل نتيجة</span><b>'+best+'%</b></div><div class="report-stat"><span>مجموع الدرجات النهائية</span><b>'+totalScore+' / '+totalPossible+'</b></div></div>'+(attempts.length?'<div class="report-block"><h3>مستوايا في المواد</h3>'+(subjectHtml||'<p class="muted">ستظهر إحصائيات المواد بعد اعتماد النتائج النهائية.</p>')+'</div><h3>آخر امتحاناتي</h3>'+recentHtml:'<div class="empty">لسه مفيش امتحانات مسلّمة. أول ما تدخل امتحان وتسلمه، تقرير مستواك هيظهر هنا.</div>')+'<p class="muted report-note">التقرير بيتحدّث تلقائيًا بعد تسجيل نتيجة الامتحان واعتماد تصحيح المقالي.</p>';
+  return;
+ }
  if(current==='rescue'){
   $('sectionTitle').textContent='بَصمة تنقذك';
   const mistakes=data.mistakes||[];
