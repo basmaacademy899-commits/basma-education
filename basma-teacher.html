@@ -510,6 +510,68 @@ body.teacher-section-open main.wrap>section.teacher-fullscreen-panel{
  font:inherit!important;font-weight:900!important;cursor:pointer!important}
 body.teacher-section-open{overflow:hidden!important}
 
+
+/* BASMA_TEACHER_POLISHED_BRAND_AND_DASHBOARD_V1 */
+header .brand-seal{
+ width:88px!important;height:88px!important;flex:0 0 88px!important;
+ border-radius:25px!important;
+ background:linear-gradient(145deg,#fff4d7 0%,#e8cf9c 100%)!important;
+ border:2px solid #e4c17b!important;
+ box-shadow:0 0 0 5px #d9b66c20,0 12px 26px #160d0870,inset 0 2px 3px #fff!important;
+ transform:none!important;
+}
+header .brand-seal:before{border-radius:18px!important;border-color:#9b7848!important}
+header .brand-seal:after{border-radius:29px!important}
+header .brand-seal .fingerprint-logo{
+ display:block!important;width:68px!important;height:68px!important;
+ object-fit:contain!important;color:initial!important;filter:none!important;
+}
+header .brand.basma-brand{border-bottom-color:#e4c17b55!important;padding-bottom:18px!important}
+.teacher-dashboard-overview{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#fff8e9 0%,#f0dfbd 100%)!important;
+ border:1px solid #d8bd8e!important;border-radius:26px!important;
+ box-shadow:0 16px 38px #160d0825,inset 0 1px 0 #fff!important;
+}
+.teacher-dashboard-overview:after{
+ content:"";position:absolute;left:-65px;bottom:-95px;width:210px;height:210px;
+ border:1px solid #b9956833;border-radius:50%;
+ box-shadow:0 0 0 18px #b995680b,0 0 0 38px #b9956808;
+ pointer-events:none;
+}
+.teacher-dashboard-overview>*{position:relative;z-index:1}
+.overview-eyebrow{
+ display:inline-flex!important;align-items:center!important;
+ padding:6px 12px!important;border-radius:99px!important;
+ background:#e7d4ae!important;border:1px solid #c8a675!important;
+ color:#65472f!important;font-weight:900!important;letter-spacing:.1px!important;
+}
+.overview-heading h1{letter-spacing:-.5px!important;text-shadow:0 1px 0 #fff8e9!important}
+.overview-heading p{max-width:620px!important;line-height:1.9!important}
+.overview-stat{
+ border:1px solid #d5bd94!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#fffaf0,#ead8b7)!important;
+ box-shadow:0 7px 17px #4b2d1c12!important;
+}
+.overview-stat-icon{border:1px solid #d0b27b!important;box-shadow:inset 0 1px 0 #fff8e8!important}
+.teacher-nav-group{
+ border:1px solid #cdb58b!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#f8edda,#e7d1a8)!important;
+ box-shadow:0 8px 20px #28170f12!important;
+}
+.teacher-nav-group h3{color:#563720!important}
+.teacher-nav .tab{
+ border-radius:14px!important;box-shadow:0 4px 10px #28170f0c!important;
+}
+.teacher-nav .tab.active{
+ box-shadow:0 8px 17px #28170f30!important;
+}
+@media(max-width:620px){
+ header .brand-seal{width:78px!important;height:78px!important;flex-basis:78px!important}
+ header .brand-seal .fingerprint-logo{width:60px!important;height:60px!important}
+ .teacher-dashboard-overview{border-radius:22px!important}
+}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=15">
@@ -750,7 +812,7 @@ header .brand-seal .fingerprint-logo{
 }
 </style>
 </head><body>
-<header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><svg class="fingerprint-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span><span>بَصمة</span></div><div class="teacher-welcome"><span class="teacher-greeting">أهلاً بيك في لوحة التحكم</span><span class="teacher-role">مساحة المدرس</span><strong class="teacher-name-marker">مستر أحمد سمير</strong></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
+<header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><img class="fingerprint-logo" src="icons/basma-fingerprint.svg?v=16" alt="" aria-hidden="true"></span><span>بَصمة</span></div><div class="teacher-welcome"><span class="teacher-greeting">أهلاً بيك في لوحة التحكم</span><span class="teacher-role">مساحة المدرس</span><strong class="teacher-name-marker">مستر أحمد سمير</strong></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div>
 <section class="teacher-dashboard-overview" aria-label="ملخص لوحة التحكم">
  <div class="overview-heading"><div><span class="overview-eyebrow">مساحة إدارة بصمة</span><h1>إدارة منصتك بسهولة</h1><p>كل أدواتك التعليمية في مكان واحد. اختار القسم اللي عايز تشتغل عليه.</p></div><span class="overview-seal" aria-hidden="true"><svg class="overview-fingerprint" viewBox="0 0 512 512" focusable="false"><g fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span></div>
