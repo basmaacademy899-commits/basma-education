@@ -1219,7 +1219,7 @@ window.openTeacherLecture=async function(encodedPath){
   if(!tab)throw Error('اسمح بفتح نافذة جديدة لعرض المحاضرة.');
   const path=decodeURIComponent(encodedPath||'');
   if(!path)throw Error('ملف المحاضرة غير متاح.');
-  if(/^https?:\\/\\//i.test(path)){tab.location.href=path;return;}
+  if(/^https?:\/\//i.test(path)){tab.location.href=path;return;}
   const {data,error}=await sb.storage.from('basma-videos-private').createSignedUrl(path,3600);
   if(error)throw error;
   if(!data?.signedUrl)throw Error('تعذر إنشاء رابط مشاهدة للمحاضرة.');
