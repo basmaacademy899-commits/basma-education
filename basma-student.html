@@ -2111,8 +2111,7 @@ async function setupStudentPushPrompt(){
  if(!profile||profile.status!=='active'||!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return;
  if(Notification.permission==='denied')return;
  if(Notification.permission==='granted'){
-  try{const reg=await navigator.serviceWorker.ready;if(!await reg.pushManager.getSubscription())await window.enablePushNotifications();}catch(e){}
-  return;
+  try{const reg=await navigator.serviceWorker.ready;if(await reg.pushManager.getSubscription())return;}catch(e){}
  }
  if($('studentPushPrompt'))return;
  const banner=document.createElement('div');banner.id='studentPushPrompt';
