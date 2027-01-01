@@ -2062,7 +2062,7 @@ function render(){
    <div class="ward-setting"><div><b>الأذكار الدورية</b><small>تذكير بالصلاة على النبي والتسبيح والحمد والاستغفار.</small></div><label class="ward-switch"><input type="checkbox" ${w.adhkar_enabled?'checked':''} onchange="setWardToggle('adhkar_enabled',this.checked)"><span></span></label></div>
    <div class="ward-location"><label for="wardGovernorate">المحافظة لحساب مواقيت الصلاة</label><select id="wardGovernorate" onchange="saveWardSetting('governorate',this.value)"><option value="">اختار المحافظة</option>${opts.map(x=>`<option value="${x}" ${w.governorate===x?'selected':''}>${x}</option>`).join('')}</select><p>هنستخدم المحافظة فقط، ومش محتاجين موقعك الدقيق.</p></div>
    <div class="ward-location"><label for="wardInterval">تكرار تذكير الأذكار</label><select id="wardInterval" onchange="saveWardSetting('adhkar_interval_minutes',Number(this.value))">${[{value:10,label:'10 دقائق'},{value:30,label:'30 دقيقة'},{value:60,label:'ساعة'}].map(x=>`<option value="${x.value}" ${Number(w.adhkar_interval_minutes||10)===x.value?'selected':''}>كل ${x.label}</option>`).join('')}</select></div>
-   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active push-enable-action" onclick="enablePushNotifications()">تفعيل إشعارات الامتحانات على الهاتف</button></div>
+   <div class="notice ward-push"><b>إشعارات الهاتف</b><p>عشان التذكيرات توصلك حتى لو قفلت المنصة، اضغط تفعيل الإشعارات واسمح بها من المتصفح.</p><button class="tab active ward-push-enable-action" onclick="enableWardPushNotifications()">تفعيل إشعارات الورد على الهاتف</button></div>
    <p class="ward-footnote">تفعيل ورد بَصمة اختياري بالكامل، وتقدر توقفه في أي وقت. السماح بإشعارات الهاتف خطوة منفصلة حسب اختيارك.</p>`;
   return;
  }
@@ -2166,7 +2166,7 @@ window.replyStudentQuestion=async function(){try{const message=$('studentQuestio
 
 
 function base64UrlToUint8Array(value){const padding='='.repeat((4-value.length%4)%4);const raw=atob((value+padding).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));}
-window.enablePushNotifications=async function(){
+window.enablePushNotifications=async function(source='exam'){
  try{
   if(!PUSH_READY)throw Error('إشعارات الهاتف غير جاهزة حاليًا.');
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('المتصفح ده لا يدعم إشعارات الويب. على iPhone أضف المنصة للشاشة الرئيسية واستخدم إصدار iOS المدعوم.');
@@ -2196,11 +2196,19 @@ window.enablePushNotifications=async function(){
   try{localStorage.setItem('basma_exam_push_enabled_'+user.id,'1');}catch(storageError){}
   setStudentPushActivatedUI();
   const banner=$('studentPushPrompt');if(banner)banner.remove();
-  showPushNotice('تم تفعيل إشعارات الامتحانات. هيوصلك تنبيه عند اكتمال التصحيح وظهور النتيجة.');
- }catch(e){showPushNotice('تعذر تفعيل إشعارات الامتحانات: '+(e.message||String(e)));}
+  showPushNotice(source==='ward'?'تم تفعيل إشعارات الورد على الهاتف. هتوصلك تذكيرات الورد حسب إعداداتك.':'تم تفعيل إشعارات الامتحانات. هيوصلك تنبيه عند اكتمال التصحيح وظهور النتيجة.');
+ }catch(e){showPushNotice((source==='ward'?'تعذر تفعيل إشعارات الورد: ':'تعذر تفعيل إشعارات الامتحانات: ')+(e.message||String(e)));}
 };
+window.enableWardPushNotifications=()=>window.enablePushNotifications('ward');
 function setStudentPushActivatedUI(){
- document.querySelectorAll('.push-enable-action').forEach(button=>{
+ document.querySelectorAll('.ward-push-enable-action').forEach(button=>{
+  button.textContent='إشعارات الورد مفعّلة بالفعل';
+  button.disabled=true;
+  button.setAttribute('aria-disabled','true');
+  button.style.opacity='.75';
+  button.style.cursor='default';
+ });
+ document.querySelectorAll('.exam-push-enable-action').forEach(button=>{
   button.textContent='إشعارات الامتحانات مفعّلة بالفعل';
   button.disabled=true;
   button.setAttribute('aria-disabled','true');
