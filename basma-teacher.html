@@ -572,6 +572,47 @@ header .brand.basma-brand{border-bottom-color:#e4c17b55!important;padding-bottom
  .teacher-dashboard-overview{border-radius:22px!important}
 }
 
+
+/* BASMA TEACHER HEADER REFINEMENT V2 */
+header .brand.basma-brand{position:relative!important;gap:14px!important;padding:8px 0 23px!important}
+header .brand.basma-brand:after{content:"✦  هويتك التعليمية  ✦";display:block;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e8c987;font-size:11px;font-weight:800;letter-spacing:2px;opacity:.9}
+header .brand.basma-brand>span:last-child{
+ position:relative!important;display:inline-block!important;padding:0 20px 7px!important;
+ font-family:'Amiri',serif!important;font-size:clamp(54px,12vw,70px)!important;
+ font-weight:900!important;letter-spacing:1px!important;color:#ffdfa0!important;
+ text-shadow:0 2px 0 #8a6032,0 5px 18px #120a06!important;
+}
+header .brand.basma-brand>span:last-child:before,
+header .brand.basma-brand>span:last-child:after{
+ content:"";position:absolute;top:48%;width:19px;height:1px;
+ background:linear-gradient(90deg,transparent,#e7c77f);
+}
+header .brand.basma-brand>span:last-child:before{right:-4px}
+header .brand.basma-brand>span:last-child:after{left:-4px;transform:scaleX(-1)}
+header .brand-seal{
+ width:106px!important;height:106px!important;flex-basis:106px!important;
+ background:linear-gradient(145deg,#fff6df,#e6c989 55%,#bd914d)!important;
+ border:2px solid #f5dfa9!important;box-shadow:0 0 0 5px #d9b66c22,0 12px 28px #120a0670,inset 0 2px 5px #fff!important;
+}
+header .brand-seal .fingerprint-logo{width:78px!important;height:78px!important;object-fit:contain!important}
+.teacher-welcome{padding:19px 22px!important;background:linear-gradient(135deg,#fff8e91c,#fff8e908)!important}
+.teacher-greeting,.teacher-role{color:#f3dfb6!important}
+.teacher-name-marker{box-shadow:0 5px 15px #140b0630!important}
+.overview-seal{
+ width:78px!important;height:78px!important;flex:0 0 78px!important;
+ display:grid!important;place-items:center!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#fff5d8,#e6c783 55%,#b98743)!important;
+ border:2px solid #f1d99e!important;box-shadow:0 0 0 5px #d9b66c24,0 9px 20px #3b261522!important;
+}
+.overview-fingerprint{display:block!important;width:58px!important;height:58px!important;object-fit:contain!important}
+@media(max-width:620px){
+ header .brand.basma-brand>span:last-child{font-size:56px!important}
+ header .brand-seal{width:94px!important;height:94px!important;flex-basis:94px!important}
+ header .brand-seal .fingerprint-logo{width:70px!important;height:70px!important}
+ .overview-seal{width:65px!important;height:65px!important;flex-basis:65px!important}
+ .overview-fingerprint{width:49px!important;height:49px!important}
+}
+
 </style>
 <meta name="theme-color" content="#4a3426">
 <link rel="manifest" href="manifest.webmanifest?v=15">
@@ -815,7 +856,7 @@ header .brand-seal .fingerprint-logo{
 <header><div class="wrap"><div class="brand basma-brand"><span class="brand-seal"><img class="fingerprint-logo" src="icons/basma-fingerprint.svg?v=16" alt="" aria-hidden="true"></span><span>بَصمة</span></div><div class="teacher-welcome"><span class="teacher-greeting">أهلاً بيك في لوحة التحكم</span><span class="teacher-role">مساحة المدرس</span><strong class="teacher-name-marker">مستر أحمد سمير</strong></div><button class="ghost" id="logout">تسجيل الخروج</button></div></header>
 <main class="wrap"><div id="notice" class="notice hidden"></div>
 <section class="teacher-dashboard-overview" aria-label="ملخص لوحة التحكم">
- <div class="overview-heading"><div><span class="overview-eyebrow">مساحة إدارة بصمة</span><h1>إدارة منصتك بسهولة</h1><p>كل أدواتك التعليمية في مكان واحد. اختار القسم اللي عايز تشتغل عليه.</p></div><span class="overview-seal" aria-hidden="true"><svg class="overview-fingerprint" viewBox="0 0 512 512" focusable="false"><g fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62C143 62 70 137 70 246c0 78-13 143-39 198"/><path d="M256 104c-88 0-144 57-144 142 0 77-12 132-35 181"/><path d="M256 146c-62 0-102 40-102 101 0 69-10 119-29 163"/><path d="M256 188c-37 0-60 24-60 59 0 58-8 103-23 143"/><path d="M256 62c113 0 186 75 186 184 0 78 13 143 39 198"/><path d="M256 104c88 0 144 57 144 142 0 77 12 132 35 181"/><path d="M256 146c62 0 102 40 102 101 0 69 10 119 29 163"/><path d="M256 188c37 0 60 24 60 59 0 58 8 103 23 143"/><path d="M256 230c15 0 25 10 25 25 0 47-5 87-16 120"/><path d="M256 272c-2 31-5 58-12 83"/></g></svg></span></div>
+ <div class="overview-heading"><div><span class="overview-eyebrow">مساحة إدارة بصمة</span><h1>إدارة منصتك بسهولة</h1><p>كل أدواتك التعليمية في مكان واحد. اختار القسم اللي عايز تشتغل عليه.</p></div><span class="overview-seal" aria-hidden="true"><img class="overview-fingerprint" src="icons/basma-fingerprint.svg?v=17" alt=""></span></div>
  <div class="overview-stats">
   <div class="overview-stat"><span class="overview-stat-icon">▶</span><div><b id="teacherCountLectures">—</b><small>محاضرة</small></div></div>
   <div class="overview-stat"><span class="overview-stat-icon">▤</span><div><b id="teacherCountNotes">—</b><small>مذكرة</small></div></div>
