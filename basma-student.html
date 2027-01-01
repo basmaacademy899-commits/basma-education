@@ -1839,7 +1839,46 @@ main.section-mode>#contentPanel:not(.hidden){
  #contentPanel #items{grid-template-columns:1fr!important}
  #contentPanel:not(.hidden),#examConfirm:not(.hidden),#examRunner:not(.hidden){padding-left:12px!important;padding-right:12px!important}
 }
-</style>\n</head>
+</style>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style id="basma-unified-wordmark-v1">
+/* Unified BASMA wordmark — embossed Arabic outline, adaptive contrast */
+.brand h1,
+.brand.basma-brand > span:last-child{
+  display:inline-block!important;
+  font-family:'Amiri','Noto Naskh Arabic',serif!important;
+  font-weight:700!important;
+  letter-spacing:-1.1px!important;
+  line-height:1.18!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:1.65px #f5dfaa!important;
+  text-shadow:
+    0 1px 0 #fff4d1,
+    0 2px 0 #d9b66c,
+    0 4px 0 #8c6135,
+    0 7px 15px #120a0670!important;
+  filter:drop-shadow(0 2px 5px #120a0640)!important;
+}
+/* Same signature on cream/light surfaces: reverse the contrast */
+.basma-wordmark-light .brand h1,
+.basma-wordmark-light .brand.basma-brand > span:last-child,
+.brand.basma-brand.basma-wordmark-light > span:last-child,
+.brand.basma-wordmark-light h1{
+  -webkit-text-stroke:1.65px #694323!important;
+  text-shadow:
+    0 1px 0 #fff8e8,
+    0 2px 0 #d6b16f,
+    0 4px 0 #a17a45,
+    0 7px 13px #5a3a201c!important;
+  filter:drop-shadow(0 2px 4px #b58b4b38)!important;
+}
+@media(max-width:620px){
+ .brand h1{font-size:clamp(46px,12vw,62px)!important}
+ .brand.basma-brand > span:last-child{font-size:clamp(44px,11vw,60px)!important}
+}
+</style>
+</head>
 <body>
 <header class="student-hero"><div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div><div class="wrap hero-wrap"><div class="hero-topline"><div class="brand basma-brand"><span class="brand-seal"><img class="fingerprint-logo" src="icons/basma-fingerprint.svg?v=16" alt="" aria-hidden="true"></span><span>بَصمة</span></div></div><div class="hero-message"><div class="hero-kicker"><span></span> هنا تبدأ الحكاية</div><div class="sub"><span class="hero-welcome">أهلاً بك في عالم المعرفة</span><span class="hero-teacher-label">معلمك في رحلة المعرفة</span><span class="teacher-name-marker">م/ أحمد سمير</span><span class="teacher-caption" id="studentSubjectCaption"><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.9 5.4-.5 8 1.2v12c-2.6-1.7-5.3-2.1-8-1.2zM20 5.5c-2.7-.9-5.4-.5-8 1.2v12c2.6-1.7 5.3-2.1 8-1.2zM12 6.7v12"/></svg><span>التاريخ</span></span><span class="subject-divider" aria-hidden="true"></span><span class="subject-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.5 3.2 5.5 3.2 9s-1 6.5-3.2 9c-2.2-2.5-3.2-5.5-3.2-9S9.8 5.5 12 3z"/></svg><span>الجغرافيا</span></span></span></div><div class="hero-footnote">افهم الماضي، واكتشف العالم، واصنع بصمتك.</div></div><button class="logout" id="logout">تسجيل الخروج <span aria-hidden="true">↗</span></button></div></header>
 <main class="wrap">
